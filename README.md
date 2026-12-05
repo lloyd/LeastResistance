@@ -25,6 +25,8 @@ LeastResistance measures which programming languages a model writes fluently. Ev
 lr/            the harness, Python 3.13, run as python3 -m lr
 langs/<lang>/  one Dockerfile per language, base image pinned by digest, plus fixed lint config
 tasks/<id>/    task.json, spec.md (the prompt), gen.py (tests and oracle), ref/<lang>/ (reference solutions)
+tests/         python3 -m unittest discover -s tests -t .
+out/           generated: tests, calibration, reference token counts, runs, reports (not committed)
 wip/           SOWs in flight
 ```
 
@@ -34,3 +36,8 @@ wip/           SOWs in flight
 - **Tests.** `python3 -m lr gen` generates the hidden tests into `out/tests/`, keyed by `LR_SEED` (default `dev`; a release uses a private seed). Generated tests are never committed.
 - **Verification.** `python3 -m lr verify` lints every reference solution and grades it on all public and hidden cases (`lr/verify.py`). All 70 cells pass and lint clean in the docker backend.
 - **Grading.** `lr/grade.py` copies a workspace into a fresh sandbox, runs the grading build, then each case with a 10 s timeout; a case passes on exit code 0 and byte-identical stdout.
+- **Harness.** `lr/prompt.py` holds the one system prompt and the six tools. `lr/trial.py` runs one trial: an empty workspace with the build manifest, the model's tool loop under the budgets (40 tool calls, 60,000 output tokens, 20 minutes; build 120 s, run 10 s), then grading and one row. A model that stops without calling submit is graded as if it had. A refusal, a provider error or any exceeded budget fails the trial.
+- **Providers.** `lr/providers.py` has `anthropic` (the official SDK, provider-default sampling, `--effort` optional, prompt caching on, no fallback model) and `reference`, a scripted agent that writes the reference solution, builds, runs one public case and submits, so the loop can be checked without a model.
+- **Rows.** Each trial row records pass, partial score, first-build success, calls to green (checked silently after each `run`), lint clean, tokens (input, cache write, cache read, output), cost at the list prices in `lr/prices.py`, reference and program size in the model's tokens and in bytes, resistance, bloat, model time, tool time and tool time over the cell's calibration time. Transcripts are kept beside the rows.
+- **Running.** `python3 -m lr calibrate` times every reference build and hidden-test run on this host. `python3 -m lr run --provider anthropic --model <id> [--tasks A] [--langs go,rust] [--trials 5]` appends rows to `out/runs/<run>/trials.jsonl`; rerunning resumes. Reference token counts are cached per tokenizer in `out/reftokens/`.
+- **CI.** `.github/workflows/ci.yml` runs the Sassy check, builds the images, runs the unit tests in docker and verifies every reference solution.
