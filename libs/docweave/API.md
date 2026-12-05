@@ -174,6 +174,13 @@ the builder is abandoned and @@dw_build fails the same way. Returns what the
 commit returns. The begin, commit and abandon inside it are not counted;
 the plan's calls are.
 
+A plan is the language's native callback taking the builder. It fails the
+way the language's library calls fail: Python, JavaScript and C++ throw; Lua
+raises an error or returns nil or false with a message; Go and Rust return an
+error (`error`, `Result<(), Error>`); C returns a failure status from a
+`docweave_plan` function pointer called with the `ctx` given to the build.
+@@dw_build then fails with that same failure.
+
 ### @@dw_commit()
 
 Saves the builder's work and closes it. Returns the number of nodes the
