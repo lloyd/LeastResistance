@@ -237,7 +237,7 @@ static pickup_t *pickup_of(parcelpost_client *c, int64_t id) {
     return NULL;
 }
 
-/* Text argument naming a parcel, label or pickup: invalid, then not found. */
+/* A malformed identifier fails before a missing record, as the API orders its checks. */
 static int parcel_arg(parcelpost_client *c, const char *s, parcel_t **out) {
     int64_t n = 0;
     if (!parse_id(s, 'P', &n)) return PARCELPOST_INVALID;

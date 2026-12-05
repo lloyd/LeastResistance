@@ -31,12 +31,17 @@ class World:
     c and the tokens in tok, then take its fixture with text()."""
 
     def __init__(self, rng, athletes=6, exercises=8, workouts=(0, 6), days=(0, 60), sets=(1, 6), clubs=0,
-                 club_size=(1, 6), follow=0.3, hidden=0.25, today=None):
+                 club_size=(1, 6), follow=0.3, hidden=0.25, today=None, names=None):
         self.rng = rng
         self.today = today if today is not None else days[1] + rng.randint(0, 5)
         self.lib = oracle("liftlog", "")
         self.c = c = self.lib.connect()
-        self.handles = sorted(rng.sample(handles(max(athletes, 26)), athletes)) if athletes <= 26 else handles(athletes)
+        if names:
+            self.handles = list(names)
+        elif athletes <= len(NAMES):
+            self.handles = sorted(rng.sample(NAMES, athletes))
+        else:
+            self.handles = handles(athletes)
         self.ids, self.tok, self.pw = {}, {}, {}
         for h in self.handles:
             self.pw[h] = f"{h}-pw{rng.randint(1, 99)}"

@@ -47,7 +47,9 @@ local function run(f)
   elseif cmd == "in" then
     return a .. " = " .. fmt(must(client:@@qu_rebase(«a, f[3], f[4]»)))
   elseif cmd == "scale" then
-    local q = must(client:@@qu_scale(«must(client:@@qu_load(«a»)), math.tointeger(tonumber(f[3])), math.tointeger(tonumber(f[4])), f[5]»))
+    local cur = must(client:@@qu_load(«a»))
+    local num, den = math.tointeger(tonumber(f[3])), math.tointeger(tonumber(f[4]))
+    local q = must(client:@@qu_scale(«cur, num, den, f[5]»))
     must(client:@@qu_store(«a, q»))
     return a .. " = " .. fmt(q)
   elseif cmd == "drop" then

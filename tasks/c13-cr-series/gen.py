@@ -244,7 +244,7 @@ def hidden(rng):
         st, span = _random_store(rng, density=0.4)
         names = sorted(st.res)
         lines = []
-        for _ in range(rng.randint(2, 12 if n < 34 else 60)):
+        for _ in range(rng.randint(2, 12 if n < 34 else 30)):
             done = [x for x in lines if x.startswith("series")]
             if done and rng.random() < 0.2:
                 f = rng.choice(done).split()

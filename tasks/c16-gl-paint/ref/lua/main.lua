@@ -41,8 +41,8 @@ local function command(f, n)
     if v == nil then return nil, e end
     return "was " .. v
   elseif cmd == "rect" then
-    local w, h = math.abs(n[3] - n[1]) + 1, math.abs(n[4] - n[2]) + 1
-    local r = gridline.rect(math.min(n[1], n[3]), math.min(n[2], n[4]), w, h)
+    local rw, rh = math.abs(n[3] - n[1]) + 1, math.abs(n[4] - n[2]) + 1
+    local r = gridline.rect(math.min(n[1], n[3]), math.min(n[2], n[4]), rw, rh)
     return changed(client:@@gl_fill_rect(«m, layer, r, n[5]»))
   elseif cmd == "frame" then
     local pts = points({ n[1], n[2], n[3], n[2], n[3], n[4], n[1], n[4], n[1], n[2] }, 1, 10)

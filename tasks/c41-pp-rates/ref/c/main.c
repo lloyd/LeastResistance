@@ -33,24 +33,21 @@ static int cmp_quote(const void *a, const void *b) {
 int main(void) {
     parcelpost_client *c = parcelpost_connect();
     parcelpost_text carriers[CAP], services[CAP];
+    static offer offers[CAP * CAP];
+    static quote quotes[CAP * CAP];
     int64_t ncarriers = 0, noffers = 0;
-    offer *offers = NULL;
     must(parcelpost_@@pp_list_carriers(c, carriers, CAP, &ncarriers));
-    for (int64_t i = 0; i < ncarriers; i++) {
+    for (int64_t i = 0; i < ncarriers && i < CAP; i++) {
         bool up = false;
         must(parcelpost_@@pp_carrier_up(c, «carriers[i].text», &up));
         if (!up) continue;
         int64_t n = 0;
         must(parcelpost_@@pp_list_services(c, «carriers[i].text», services, CAP, &n));
-        offers = realloc(offers, (size_t)(noffers + n + 1) * sizeof *offers);
-        if (!offers) return 1;
-        for (int64_t j = 0; j < n; j++, noffers++) {
+        for (int64_t j = 0; j < n && j < CAP; j++, noffers++) {
             snprintf(offers[noffers].carrier, PARCELPOST_TEXT_MAX, "%s", carriers[i].text);
             snprintf(offers[noffers].service, PARCELPOST_TEXT_MAX, "%s", services[j].text);
         }
     }
-    quote *quotes = malloc((size_t)(noffers + 1) * sizeof *quotes);
-    if (!quotes) return 1;
 
     static char line[4096];
     while (fgets(line, sizeof line, stdin)) {
@@ -94,8 +91,6 @@ int main(void) {
         for (int64_t i = 0; i < n; i++)
             printf("  %s %s %" PRId64 "\n", quotes[i].o->carrier, quotes[i].o->service, quotes[i].price);
     }
-    free(quotes);
-    free(offers);
     parcelpost_disconnect(c);
     return 0;
 }

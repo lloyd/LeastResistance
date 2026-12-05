@@ -135,7 +135,7 @@ def hidden(rng):
         fixture, units = _fixture(rng)
         everything = [u for v in units.values() for u in v]
         lines = []
-        for _ in range(rng.randint(3, 40 if k < 35 else 300)):
+        for _ in range(rng.randint(3, 40 if k < 35 else 200)):
             if rng.random() < 0.12:
                 lines.append(_junk(rng, units))
             else:

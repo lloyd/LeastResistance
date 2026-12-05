@@ -38,7 +38,7 @@ def _date(rng, months, i, n):
     return m * 100 + rng.randint(1, 28)
 
 
-def random_book(rng, entries=None, extra_currencies=None, leaves=None, fx=True, reversals=True):
+def random_book(rng, entries=None, extra_currencies=None, leaves=None, fx=True, reversals=True, fx_accounts=True):
     b = _Book()
     c = b.c
     cur = [("USD", 2)] + rng.sample(_EXTRA, rng.randint(1, 3) if extra_currencies is None else extra_currencies)
@@ -71,7 +71,8 @@ def random_book(rng, entries=None, extra_currencies=None, leaves=None, fx=True, 
             c.lg_open_account(name, kind, code)
         other[code] = [f"{low}_cash", f"{low}_opening", f"{low}_spend"]
     for code in codes:
-        c.lg_open_account(f"fx_{code.lower()}", "equity", code)
+        if fx_accounts:
+            c.lg_open_account(f"fx_{code.lower()}", "equity", code)
     n = rng.randint(20, 160) if entries is None else entries
     months = [202511, 202512, 202601, 202602, 202603]
     seqs = []
@@ -86,7 +87,7 @@ def random_book(rng, entries=None, extra_currencies=None, leaves=None, fx=True, 
             if not c.lg_entry_reversed_by(s) and c.lg_entry_date(s) <= date:
                 seqs.append(c.lg_reverse(s, key, date))
                 continue
-        if fx and r < 0.17 and len(codes) > 1:
+        if fx and fx_accounts and r < 0.17 and len(codes) > 1:
             a, q = rng.sample(codes, 2)
             if (a, q) in c._rates:
                 src = rng.choice([x for x in (usd["asset"] if a == "USD" else other[a][:1])])
