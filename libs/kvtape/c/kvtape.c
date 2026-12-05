@@ -97,7 +97,7 @@ static int cmp_names(const void *a, const void *b) {
 
 static void save(kvtape_client *c) {
     if (!c->save) return;
-    qsort(c->tapes, c->ntapes, sizeof *c->tapes, cmp_names);
+    if (c->ntapes) qsort(c->tapes, c->ntapes, sizeof *c->tapes, cmp_names);
     FILE *f = fopen("kvtape_state.txt", "w");
     if (!f) return;
     for (size_t i = 0; i < c->ntapes; i++) {
@@ -269,7 +269,7 @@ int kvtape_@@scan(kvtape_client *c, «const char *tape, const char *prefix, cons
         if (strncmp(k, prefix, plen) == 0 && strcmp(k, after) > 0) idx[m++] = idx[i];
     }
     sort_tape = t;
-    qsort(idx, m, sizeof *idx, cmp_idx_key);
+    if (m) qsort(idx, m, sizeof *idx, cmp_idx_key);
     int64_t k = 0;
     for (; k < limit && (size_t)k < m; k++) {
         snprintf(out[k].key, sizeof out[k].key, "%s", t->recs[idx[k]].key);

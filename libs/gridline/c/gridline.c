@@ -231,7 +231,7 @@ gridline_client *gridline_connect(void) {
     parse(c, text);
     free(text);
     for (int64_t i = 0; i < c->nmaps; i++)
-        qsort(c->maps[i].locks, (size_t)c->maps[i].nlocks, sizeof c->maps[i].locks[0], cmp_locks);
+        if (c->maps[i].nlocks) qsort(c->maps[i].locks, (size_t)c->maps[i].nlocks, sizeof c->maps[i].locks[0], cmp_locks);
     return c;
 }
 
