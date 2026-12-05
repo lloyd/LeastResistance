@@ -60,8 +60,8 @@ class Sync:
         self.site, self.books, self.date = site, books, date
         self.posted = self.found = self.total = 0
 
-    def book(self, s, account, workout, load):
-        key = f"lift:{s.handle}:{workout.key}"
+    def post_load(self, s, account, workout, load):
+        key = f"train:{s.handle}:{workout.key}"
         draft = self.books.@@lg_new_draft(«f"w{workout.id}"»)
         try:
             self.books.@@lg_draft_add(«draft, account, load»)
@@ -109,7 +109,7 @@ class Sync:
                 result[w.id] = "booked"
                 continue
             try:
-                seq = books.@@lg_entry_by_key(«f"lift:{handle}:{w.key}"»)
+                seq = books.@@lg_entry_by_key(«f"train:{handle}:{w.key}"»)
             except ledger.Invalid:
                 result[w.id] = "invalid"
                 continue
@@ -127,7 +127,7 @@ class Sync:
                 volume[st.workout] += st.grams * st.reps
         for w in todo:
             load = volume[w.id] // 1000
-            result[w.id] = self.book(s, account, w, load) if load else "no load"
+            result[w.id] = self.post_load(s, account, w, load) if load else "no load"
         out += [f"{handle} {w.key}: {result[w.id]}" for w in workouts]
 
 

@@ -7,7 +7,7 @@ NAMES = ["ann", "bo", "cy", "dee", "eve", "fay", "gus", "hal", "ivy", "jo", "kim
 EXERCISES = [("squat", "legs"), ("bench", "chest"), ("deadlift", "back"), ("row", "back"), ("press", "shoulders"),
              ("curl", "arms"), ("lunge", "legs"), ("dip", "chest"), ("pullup", "back"), ("snatch", "full"),
              ("clean", "full"), ("carry", "core"), ("step_up", "legs"), ("shrug", "back")]
-TITLES = ["Legs", "Push", "Pull", "Full", "Easy", "Heavy", "Test", "Volume", "Deload", "Am.Session"]
+TITLES = ["Legs", "Push", "Pull", "Full", "Easy", "Heavy", "Test", "Bulk", "Deload", "Am.Session"]
 OTHER_TAGS = ["legs", "pr", "travel", "gym", "home"]
 TAG = "booked"
 UNIT = "KGR"
@@ -157,7 +157,7 @@ def solve(case):
                 result[w.id] = "booked"
                 continue
             try:
-                seq = g.lg_entry_by_key(f"lift:{handle}:{w.key}")
+                seq = g.lg_entry_by_key(f"train:{handle}:{w.key}")
             except lg.Invalid:
                 result[w.id] = "invalid"
                 continue
@@ -177,7 +177,7 @@ def solve(case):
             if amount == 0:
                 result[w.id] = "no load"
                 continue
-            key = f"lift:{handle}:{w.key}"
+            key = f"train:{handle}:{w.key}"
             draft = g.lg_new_draft(f"w{w.id}")
             try:
                 g.lg_draft_add(draft, account, amount)
@@ -228,7 +228,7 @@ def _history(rng, w, b, h, keyed, booked_share=0.4, found_share=0.2):
         amount = w.load(wid)
         if not amount or r > booked_share + found_share or not key.startswith("dev-"):
             continue
-        b.post(20260201 + rng.randint(0, 27), f"lift:{h}:{key}", f"w{wid}", (f"load:{h}", amount), (POOL, -amount))
+        b.post(20260201 + rng.randint(0, 27), f"train:{h}:{key}", f"w{wid}", (f"load:{h}", amount), (POOL, -amount))
         if r < booked_share:
             w.c.ll_workout_tag(w.tok[h], wid, TAG)
 
@@ -242,7 +242,7 @@ def _default():
                 ("garmin-04", 13, 0), ("garmin-05", 15, 3), ("garmin-06", 18, 2), ("garmin-07", 22, 4),
                 ("garmin-08", 27, 1)],
         "bo": [("polar-1", 5, 2), ("polar-2", 8, 3), ("", 9, 1), ("polar-3", 12, 2)],
-        "cy": [("watch-1", 7, 2), ("watch-2", 14, 1)],
+        "cy": [("band-1", 7, 2), ("band-2", 14, 1)],
         "dee": [("dee-1", 10, 2)],
     }
     for h, rows in plan.items():
@@ -253,7 +253,7 @@ def _default():
     ann = dict((k, i) for i, k in keys["ann"])
     for key, tag in (("garmin-01", True), ("garmin-02", True), ("garmin-03", False)):
         wid = ann[key]
-        b.post(20260301, f"lift:ann:{key}", f"w{wid}", ("load:ann", w.load(wid)), (POOL, -w.load(wid)))
+        b.post(20260301, f"train:ann:{key}", f"w{wid}", ("load:ann", w.load(wid)), (POOL, -w.load(wid)))
         if tag:
             w.c.ll_workout_tag(w.tok["ann"], wid, TAG)
     d = b.c.lg_new_draft("stale")
@@ -349,5 +349,8 @@ def hidden(rng):
             if rng.random() < 0.04:
                 first, last = last + 1, first
             rows.append(f"athlete {h} {pw} {first} {last}")
+        # A run that never reaches the books leaves no ledger state to compare.
+        h = rng.choice(names)
+        rows.insert(rng.randint(1, len(rows)), f"athlete {h} {w.pw[h]} 0 90")
         cases.append(_case(_lines(rows), {"liftlog": w.text(config), "ledger": b.text(faults)}))
     return cases

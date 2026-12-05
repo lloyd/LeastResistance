@@ -23,7 +23,7 @@ days. Handles and passwords are single words, not necessarily valid ones.
 
 Only workouts with a key take part; the others are ignored. A workout's
 load is the sum of grams times reps over its sets, divided by 1000 and
-rounded down. Its entry has the idempotency key `lift:HANDLE:KEY` (the
+rounded down. Its entry has the idempotency key `train:HANDLE:KEY` (the
 athlete's handle and the workout's key), the memo `wID` with the workout's
 id, the date DATE, and two lines in this order: `load:HANDLE` the load,
 then `pool` minus the load. A booked workout carries the tag `booked` on
@@ -120,8 +120,8 @@ bo: opened load:bo
 bo polar-1: posted 7 tries 1
 bo polar-2: posted 8 tries 3
 bo polar-3: posted 9 tries 1
-cy watch-1: no load
-cy watch-2: closed
+cy band-1: no load
+cy band-2: closed
 dee: login denied
 ann Strava-9: invalid
 ann garmin-04: no load
