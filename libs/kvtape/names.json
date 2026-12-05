@@ -1,0 +1,14 @@
+{
+  "create": ["mint", "spawn", "found", "provision"],
+  "open": ["attach", "acquire", "mount", "summon"],
+  "put": ["stow", "record", "inscribe", "lay"],
+  "get": ["fetch", "peek", "lookup", "retrieve"],
+  "remove": ["erase", "strike", "expunge", "drop"],
+  "contains": ["holds", "knows", "covers", "includes"],
+  "size": ["live_count", "headcount", "population", "tally"],
+  "records": ["depth", "span", "extent", "log_length"],
+  "scan": ["sweep", "browse", "survey", "page"],
+  "compact": ["squash", "condense", "prune", "tidy"],
+  "mark": ["bookmark", "checkpoint", "notch", "pin"],
+  "rewind": ["unwind", "roll_back", "truncate_to", "restore"]
+}

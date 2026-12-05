@@ -56,7 +56,7 @@ def calibrate(tasks, langs, backend, jobs=4) -> dict:
 
 def ref_tokens(provider, task, lang) -> int:
     """Reference size in the model's own tokens, cached per tokenizer."""
-    src = task.reference(lang).read_text()
+    src = task.reference_text(lang)
     sha = hashlib.sha256(src.encode()).hexdigest()[:16]
     name = provider.tokenizer.replace("/", "_").replace(":", "_")
     path = OUT_DIR / "reftokens" / f"{name}.json"
