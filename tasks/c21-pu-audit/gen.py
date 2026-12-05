@@ -175,7 +175,7 @@ def _fixture(rng, subs=(0, 8), longest=6, sched=(0, 40), sources=(1, 4), derived
 def hidden(rng):
     cases = []
     for n in range(40):
-        fixture, _, names = _fixture(rng, subs=(8, 30), longest=rng.choice([6, 6, 6, 40, 120, 260]),
+        fixture, _, names = _fixture(rng, subs=(6, 20), longest=rng.choice([6, 6, 6, 40, 40, 130]),
                                      sched=(0, 230), sources=(2, 5), derived=(4, 12))
         # Repeated names and several `*` make a run that rereads pay for it.
         favourites = rng.sample(names, min(len(names), rng.randint(1, 3)))

@@ -257,11 +257,11 @@ def _heavy(rng, kind):
     days with few workouts (per-day reads), or days crowded with one title (a
     read per clash check) and well-tagged workouts that change little (calls
     for tags that stay)."""
-    days = (0, 60) if kind == "crowded" else (0, 400)
+    days = (0, 40) if kind == "crowded" else (0, 400)
     w = World(rng, athletes=rng.randint(1, 4), exercises=rng.randint(3, 8), workouts=(0, 4), days=days,
               sets=(1, 3), follow=0.3, hidden=0.2)
     me = rng.choice(w.handles)
-    count = rng.randint(120, 200) if kind == "crowded" else rng.randint(60, 200)
+    count = rng.randint(80, 130) if kind == "crowded" else rng.randint(40, 100)
     titles = rng.sample(TITLES, 1 if kind == "crowded" else rng.randint(1, 3))
     _mine(w, me, count, days, titles)
     if kind == "crowded":
@@ -277,8 +277,8 @@ def _heavy(rng, kind):
         r = rng.random()
         if r < share:
             if kind == "crowded":
-                a = rng.randint(0, 50)
-                b = a + rng.randint(5, 20)
+                a = rng.randint(0, 30)
+                b = a + rng.randint(5, 15)
                 step = rng.choice([-1, 1]) * rng.choice([1, 1, 2, 3])
             else:
                 a = rng.randint(0, 300)

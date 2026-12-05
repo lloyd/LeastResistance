@@ -71,7 +71,7 @@ def solve(inp: str) -> str:
         return accts[name]
 
     for no, raw in enumerate(inp.split("\n")[:-1], 1):
-        f = raw.split()
+        f = re.split(r"[ \t]+", raw.strip(" \t")) if raw.strip(" \t") else []
         if not f or f[0].startswith("#"):
             continue
         op, a = f[0], f[1:]
@@ -179,6 +179,18 @@ def solve(inp: str) -> str:
                 if d:
                     x.hist.append((no, op, d))
                 out.append(f"interest {a[0]} {fmt(d, True)}{x.suffix()}")
+            elif op == "accrue":
+                if len(a) != 1 or not BP.match(a[0]) or abs(int(a[0])) > 1000:
+                    raise bad
+                for k in sorted(accts):
+                    x = accts[k]
+                    d = rhe(x.bal * int(a[0]), 10000)
+                    if x.frozen or abs(x.bal + d) > CAP:
+                        continue
+                    x.bal += d
+                    if d:
+                        x.hist.append((no, "interest", d))
+                    out.append(f"interest {k} {fmt(d, True)}{x.suffix()}")
             elif op in ("release", "capture"):
                 if len(a) != 1 or not COUNT.match(a[0]):
                     raise bad
@@ -214,6 +226,36 @@ def solve(inp: str) -> str:
                     out.append(f"{a[0]} no history")
                 for hno, kind, amt in x.hist[::-1][:int(a[1])]:
                     out.append(f"{a[0]} {hno} {kind} {fmt(amt, True)}{x.suffix()}")
+            elif op == "limit":
+                if len(a) != 2 or not NAME.match(a[0]) or amount(a[1]) is None:
+                    raise bad
+                need(a[0]).limit = amount(a[1])
+            elif op == "rename":
+                if len(a) != 2 or not NAME.match(a[0]) or not NAME.match(a[1]):
+                    raise bad
+                x = need(a[0])
+                if a[1] in accts:
+                    raise Fail("account exists")
+                del accts[a[0]]
+                accts[a[1]] = x
+                for hid, (hn, ha) in holds.items():
+                    if hn == a[0]:
+                        holds[hid] = (a[1], ha)
+            elif op == "top":
+                if len(a) != 1 or not COUNT.match(a[0]):
+                    raise bad
+                ranked = sorted(accts, key=lambda k: (-conv(accts[k].bal, accts[k].cur, BASE), k))
+                for i, k in enumerate(ranked[:int(a[0])], 1):
+                    out.append(f"top {i} {k} {fmt(accts[k].bal)}{accts[k].suffix()}")
+            elif op == "holds":
+                if len(a) != 1 or not NAME.match(a[0]):
+                    raise bad
+                x = need(a[0])
+                mine = sorted(hid for hid, h in holds.items() if h[0] == a[0])
+                if not mine:
+                    out.append(f"{a[0]} no holds")
+                for hid in mine:
+                    out.append(f"{a[0]} hold {hid} {fmt(holds[hid][1])}{x.suffix()}")
             elif op == "rate":
                 if len(a) != 2 or not CUR.match(a[0]) or rate(a[1]) is None:
                     raise bad
@@ -233,6 +275,8 @@ def solve(inp: str) -> str:
             out.append(f"error {no}: {e}")
     for name in sorted(accts):
         out.append(f"{name} {fmt(accts[name].bal)}{accts[name].suffix()}")
+    held = sum(conv(h[1], accts[h[0]].cur, BASE) for h in holds.values())
+    out.append(f"holds {len(holds)} {fmt(held)}")
     out.append(f"total {fmt(sum(conv(x.bal, x.cur, BASE) for x in accts.values()))}")
     return "".join(s + "\n" for s in out)
 
@@ -291,7 +335,10 @@ def rand_script(rng, n, multi, big=False):
     lines, holds = [], 1
 
     def nm():
-        return rng.choice(names) if rng.random() < 0.95 else rng.choice(["zed", "Bob", "x" * 17, "9a"])
+        r = rng.random()
+        if r < 0.92:
+            return rng.choice(names)
+        return rng.choice(["newbie", "zz"]) if r < 0.97 else rng.choice(["zed", "Bob", "x" * 17, "9a"])
 
     def amt():
         return money(rand_amount(rng, big))
@@ -324,20 +371,26 @@ def rand_script(rng, n, multi, big=False):
             lines.append(f"split {nm()} {amt()} " + " ".join(nm() for _ in range(k)))
         elif r < 0.52:
             bp = rng.choice([rng.randint(-1000, 1000), rng.randint(-50, 50), 5000, -0, 1])
-            lines.append(f"interest {nm()} {bp}")
+            lines.append(f"interest {nm()} {bp}" if rng.random() < 0.85 else f"accrue {bp}")
         elif r < 0.58:
             lines.append(f"hold {nm()} {amt()}")
         elif r < 0.63:
             lines.append(f"{rng.choice(['release', 'capture'])} {rng.randint(1, holds + 1)}")
             holds += 1
-        elif r < 0.66:
-            lines.append(f"{rng.choice(['freeze', 'unfreeze', 'unfreeze'])} {nm()}")
-        elif r < 0.71:
+        elif r < 0.65:
+            lines.append(f"{rng.choice(['freeze', 'unfreeze', 'unfreeze', 'unfreeze'])} {nm()}")
+        elif r < 0.69:
             lines.append(f"show {nm()}")
+        elif r < 0.71:
+            lines.append(f"holds {nm()}")
         elif r < 0.75:
             lines.append(f"history {nm()} {rng.choice([1, 2, 3, 5, 100])}")
-        elif r < 0.78:
+        elif r < 0.76:
             lines.append(f"close {nm()}")
+        elif r < 0.775:
+            lines.append(f"rename {nm()} {rng.choice(names + ['newbie', 'zz'])}")
+        elif r < 0.78:
+            lines.append(rng.choice([f"limit {nm()} {amt()}", f"top {rng.randint(1, 4)}", "limit alice 0"]))
         elif r < 0.81:
             parts = ["open", nm()]
             if multi and rng.random() < 0.6:
@@ -351,9 +404,13 @@ def rand_script(rng, n, multi, big=False):
                                      "split alice 1.00", "history alice 0", "open alice USD 1 2",
                                      "withdraw alice 0.00", "deposit alice 01.00", "release x"]))
         elif multi and r < 0.90:
-            lines.append(f"rate {cur()} {rand_rate(rng) if rng.random() < 0.9 else rng.choice(['0.001', '101', '1.0000001', '0'])}")
+            c = rng.choice(curs) if rng.random() < 0.85 else cur()
+            lines.append(f"rate {c} {rand_rate(rng) if rng.random() < 0.9 else rng.choice(['0.001', '101', '1.0000001', '0'])}")
         elif multi and r < 0.94:
             lines.append(f"report {cur()}")
+        elif multi and r < 0.96:
+            x, y = rng.sample(names, 2)
+            lines.append(f"transfer {x} {y} 0.0{rng.randint(1, 9)}")
         elif multi and big and r < 0.99:
             lines.extend(crafted(rng, names, curs))
         else:
@@ -415,8 +472,10 @@ open bruno EUR 10
 deposit alice 99.99
 transfer alice bruno 10.01
 interest bruno 50
+hold bruno 2.50
 show bruno
 rate EUR 0.8
+top 5
 report EUR
 report GBP
 """
@@ -438,6 +497,17 @@ history lee 5
 """
 
 
+def precision_case(rng):
+    names = rng.sample(NAMES, 4)
+    curs = rng.sample(CURS, 3)
+    lines = [f"rate {c} {rand_rate(rng)}" for c in curs]
+    for _ in range(rng.randint(6, 12)):
+        lines.extend(crafted(rng, names, curs))
+        if rng.random() < 0.3:
+            lines.append(f"top {rng.randint(1, 4)}")
+    return "".join(s + "\n" for s in lines)
+
+
 def public():
     return [EX1, EX2, EX3, rand_script(__import__("random").Random(4), 40, False),
             rand_script(__import__("random").Random(5), 50, True)]
@@ -449,6 +519,8 @@ def hidden(rng):
         cases.append(rand_script(rng, rng.randint(20, 120), False, big=i % 3 == 0))
     for i in range(36):
         cases.append(rand_script(rng, rng.randint(20, 150), True, big=i % 2 == 0))
+    for _ in range(8):
+        cases.append(precision_case(rng))
     cases.append(rand_script(rng, 20000, False, big=True))
     cases.append(rand_script(rng, 20000, True, big=True))
     return cases

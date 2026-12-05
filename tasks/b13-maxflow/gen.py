@@ -115,4 +115,8 @@ def hidden(rng):
         s, t = rng.sample(range(1, n + 1), 2)
         edges = [(rng.randint(1, n), rng.randint(1, n), rng.randint(1, cmax)) for _ in range(m)]
         cases.append(fmt(n, s, t, edges))
+    # Wide layered graphs with large capacities need many augmenting paths of the
+    # same length: one breadth-first search per path cannot finish in time.
+    for layers, width in [(120, 100), (80, 150), (140, 100), (100, 140)]:
+        cases.append(fmt(*layered(rng, layers, width, 5, B)))
     return cases
