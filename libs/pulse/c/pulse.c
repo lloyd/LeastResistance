@@ -78,6 +78,15 @@ static void ev_free(evlist *l) {
     memset(l, 0, sizeof *l);
 }
 
+/* Fixture words can be longer than a name; cutting them keeps the arrays safe
+ * and such words never match a valid name anyway. */
+static void copy_name(char *dst, const char *src) {
+    size_t n = 0;
+    while (n < PULSE_NAME_MAX && src[n]) n++;
+    memcpy(dst, src, n);
+    dst[n] = '\0';
+}
+
 static bool valid_name(const char *s) {
     size_t n = s ? strlen(s) : 0;
     if (n < 1 || n > PULSE_NAME_MAX) return false;
@@ -106,8 +115,8 @@ static stream_t *add_stream(pulse_client *c, const char *name, const char *kind)
     c->nstreams++;
     stream_t *s = &c->streams[i];
     memset(s, 0, sizeof *s);
-    snprintf(s->name, sizeof s->name, "%s", name);
-    snprintf(s->kind, sizeof s->kind, "%s", kind);
+    copy_name(s->name, name);
+    copy_name(s->kind, kind);
     return s;
 }
 
@@ -128,7 +137,7 @@ static sub_t *add_sub(pulse_client *c, int64_t id, const char *stream) {
     sub_t *s = &c->subs[i];
     memset(s, 0, sizeof *s);
     s->id = id;
-    snprintf(s->stream, sizeof s->stream, "%s", stream);
+    copy_name(s->stream, stream);
     return s;
 }
 
@@ -148,7 +157,7 @@ static void add_entry(pulse_client *c, int64_t tick, const char *source, int64_t
         i--;
     }
     c->sched[i].tick = tick;
-    snprintf(c->sched[i].source, sizeof c->sched[i].source, "%s", source);
+    copy_name(c->sched[i].source, source);
     c->sched[i].value = value;
     c->nsched++;
 }
@@ -248,11 +257,11 @@ pulse_client *pulse_connect(void) {
             stream_t *s = add_stream(c, w[1], w[2]);
             s->emitted = v[3];
             if (strcmp(w[2], "merge") == 0 && n >= 6) {
-                snprintf(s->parents[0], sizeof s->parents[0], "%s", w[4]);
-                snprintf(s->parents[1], sizeof s->parents[1], "%s", w[5]);
+                copy_name(s->parents[0], w[4]);
+                copy_name(s->parents[1], w[5]);
                 s->nparents = 2;
             } else if (strcmp(w[2], "source") != 0 && n >= 7) {
-                snprintf(s->parents[0], sizeof s->parents[0], "%s", w[4]);
+                copy_name(s->parents[0], w[4]);
                 s->nparents = 1;
                 s->a = v[5];
                 if (strcmp(w[2], "map") == 0 || strcmp(w[2], "filter") == 0) {
@@ -537,10 +546,10 @@ static int derive(pulse_client *c, const char *name, const char *left, const cha
     if (!own) return PULSE_INVALID;
     if (c->nstreams >= PULSE_MAX_STREAMS) return PULSE_CONFLICT;
     stream_t *s = add_stream(c, name, kind);
-    snprintf(s->parents[0], sizeof s->parents[0], "%s", left);
+    copy_name(s->parents[0], left);
     s->nparents = 1;
     if (right) {
-        snprintf(s->parents[1], sizeof s->parents[1], "%s", right);
+        copy_name(s->parents[1], right);
         s->nparents = 2;
     }
     s->a = a;
@@ -574,7 +583,7 @@ int pulse_@@pu_merge(pulse_client *c, «const char *name, const char *left, cons
 int pulse_@@pu_streams(pulse_client *c, pulse_name *out, int64_t *count) {
     int st = enter(c);
     if (st) return done(c, st);
-    for (size_t i = 0; i < c->nstreams; i++) snprintf(out[i], sizeof out[i], "%s", c->streams[i].name);
+    for (size_t i = 0; i < c->nstreams; i++) copy_name(out[i], c->streams[i].name);
     *count = (int64_t)c->nstreams;
     return done(c, PULSE_OK);
 }
@@ -585,7 +594,7 @@ int pulse_@@pu_kind(pulse_client *c, «const char *stream», char *kind) {
     stream_t *s = NULL;
     st = open_stream(c, stream, &s);
     if (st) return done(c, st);
-    snprintf(kind, PULSE_NAME_MAX + 1, "%s", s->kind);
+    copy_name(kind, s->kind);
     return done(c, PULSE_OK);
 }
 
@@ -595,7 +604,7 @@ int pulse_@@pu_parents(pulse_client *c, «const char *stream», pulse_name *out,
     stream_t *s = NULL;
     st = open_stream(c, stream, &s);
     if (st) return done(c, st);
-    for (int i = 0; i < s->nparents; i++) snprintf(out[i], sizeof out[i], "%s", s->parents[i]);
+    for (int i = 0; i < s->nparents; i++) copy_name(out[i], s->parents[i]);
     *count = s->nparents;
     return done(c, PULSE_OK);
 }
@@ -608,7 +617,7 @@ int pulse_@@pu_children(pulse_client *c, «const char *stream», pulse_name *out
     if (st) return done(c, st);
     int64_t n = 0;
     for (size_t i = 0; i < c->nstreams; i++)
-        if (is_parent(&c->streams[i], stream)) snprintf(out[n++], sizeof out[0], "%s", c->streams[i].name);
+        if (is_parent(&c->streams[i], stream)) copy_name(out[n++], c->streams[i].name);
     *count = n;
     return done(c, PULSE_OK);
 }
@@ -634,7 +643,7 @@ int pulse_@@pu_drop_stream(pulse_client *c, «const char *stream») {
     for (size_t i = 0; i < c->nsubs; i++)
         if (strcmp(c->subs[i].stream, stream) == 0) return done(c, PULSE_CONFLICT);
     pulse_name gone;
-    snprintf(gone, sizeof gone, "%s", stream);
+    copy_name(gone, stream);
     size_t idx = (size_t)(s - c->streams);
     memmove(c->streams + idx, c->streams + idx + 1, (c->nstreams - idx - 1) * sizeof *c->streams);
     c->nstreams--;
@@ -722,7 +731,7 @@ int pulse_@@pu_target(pulse_client *c, «int64_t sub», char *stream) {
     sub_t *s = NULL;
     st = open_sub(c, sub, &s);
     if (st) return done(c, st);
-    snprintf(stream, PULSE_NAME_MAX + 1, "%s", s->stream);
+    copy_name(stream, s->stream);
     return done(c, PULSE_OK);
 }
 

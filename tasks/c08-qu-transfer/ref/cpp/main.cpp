@@ -29,7 +29,7 @@ struct Step {
 };
 
 // Runs one batch; on failure rolls it back and returns the move number and the failure's kind.
-static std::optional<std::pair<int, std::string>> apply(quant::Client &client, const std::string &line) {
+static std::optional<std::pair<int, std::string>> run_batch(quant::Client &client, const std::string &line) {
     std::vector<Step> done;
     std::size_t start = 0;
     for (int k = 1;; k++) {
@@ -61,7 +61,7 @@ static void run() {
     std::ostringstream out;
     int n = 0;
     for (std::string line; std::getline(std::cin, line);) {
-        auto failed = apply(client, line);
+        auto failed = run_batch(client, line);
         n++;
         if (failed) out << "batch " << n << " failed at move " << failed->first << ": " << failed->second << "\n";
         else out << "batch " << n << " ok\n";

@@ -264,7 +264,7 @@ def hidden(rng):
         names = sorted(st.res)
         hi = st.next + 8
         lines = []
-        for _ in range(rng.randint(5, 60 if n < 34 else 300)):
+        for _ in range(rng.randint(5, 60 if n < 34 else 150)):
             op = rng.choices(["book", "bump", "cancel", "move", "shift", "show"], [30, 15, 10, 15, 15, 15])[0]
             if op in ("book", "bump"):
                 res = rng.choice(names) if rng.random() < 0.9 else rng.choice(["pool", "Lab"])

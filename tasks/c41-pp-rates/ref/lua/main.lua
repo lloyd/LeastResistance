@@ -7,7 +7,9 @@ local function emit(s) out[#out + 1] = s .. "\n" end
 
 local offers = {}
 for _, carrier in ipairs(assert(client:@@pp_list_carriers())) do
-  if assert(client:@@pp_carrier_up(«carrier»)) then
+  local up, err = client:@@pp_carrier_up(«carrier»)
+  if up == nil then error(err) end
+  if up then
     for _, service in ipairs(assert(client:@@pp_list_services(«carrier»))) do
       offers[#offers + 1] = { carrier, service }
     end

@@ -24,13 +24,14 @@ typedef struct {
     int64_t scale;
 } scale_t;
 
+/* Dates by sequence number; 0 means not looked up yet. */
+static int64_t *dates;
+static size_t ndates;
+
 int main(void) {
     ledger_client *c = ledger_connect();
     scale_t scales[LEDGER_CURRENCIES_MAX];
     size_t nscales = 0;
-    /* Dates by sequence number; 0 means not looked up yet. */
-    int64_t *dates = NULL;
-    size_t ndates = 0;
     char name[256];
 
     while (scanf("%255s", name) == 1) {
@@ -64,10 +65,7 @@ int main(void) {
                 if ((size_t)seq >= ndates) {
                     size_t grown = (size_t)seq * 2 + 1;
                     int64_t *d = realloc(dates, grown * sizeof *d);
-                    if (!d) {
-                        free(dates);
-                        return 1;
-                    }
+                    if (!d) return 1;
                     memset(d + ndates, 0, (grown - ndates) * sizeof *d);
                     dates = d;
                     ndates = grown;

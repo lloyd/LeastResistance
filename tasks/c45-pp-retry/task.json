@@ -1,0 +1,1 @@
+{"id": "c45-pp-retry", "tier": "C", "family": "parcelpost", "libs": ["parcelpost"], "title": "parcelpost: buy labels with retries"}

@@ -1,4 +1,3 @@
-#define _POSIX_C_SOURCE 200809L
 #include <inttypes.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -9,6 +8,7 @@
 #define MAX_WORDS 64
 #define MAX_LINES 1024
 #define TRIES 3
+#define LINE_LEN 512
 
 static const char *const WORDS[] = {
     [GRIDLINE_INVALID] = "invalid",         [GRIDLINE_NOT_FOUND] = "not_found", [GRIDLINE_CONFLICT] = "conflict",
@@ -22,6 +22,7 @@ struct line {
 };
 
 static struct line lines[MAX_LINES];
+static char text[MAX_LINES][LINE_LEN];
 static gridline_polyline pts;
 
 static int64_t iabs(int64_t v) { return v < 0 ? -v : v; }
@@ -86,15 +87,11 @@ static void run_batch(gridline_client *c, const char *m, const char *layer, cons
 }
 
 int main(void) {
-    static char text[1 << 16];
-    size_t len = fread(text, 1, sizeof text - 1, stdin);
-    text[len] = '\0';
     int count = 0;
-    for (char *save = NULL, *row = strtok_r(text, "\n", &save); row && count < MAX_LINES;
-         row = strtok_r(NULL, "\n", &save)) {
+    while (count < MAX_LINES && fgets(text[count], LINE_LEN, stdin)) {
         struct line *l = &lines[count];
         l->count = 0;
-        for (char *ws = NULL, *w = strtok_r(row, " \t\r", &ws); w && l->count < MAX_WORDS; w = strtok_r(NULL, " \t\r", &ws))
+        for (char *w = strtok(text[count], " \t\r\n"); w && l->count < MAX_WORDS; w = strtok(NULL, " \t\r\n"))
             l->f[l->count++] = w;
         if (l->count > 0) count++;
     }

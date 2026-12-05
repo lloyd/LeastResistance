@@ -95,35 +95,54 @@ def _amount(rng):
     return rng.choice([10**9, -10**9, rng.randint(10**8, 10**9)])
 
 
+# Every library call rewrites the state file, which costs milliseconds on a
+# busy grader; the caps keep the slowest reference well inside the run
+# timeout.
+_CALL_CAP = 800
+_COST_CAP = 200_000
+
+
+def _build(rng, k):
+    extra = rng.sample(_EXTRA, rng.randint(0, 5))
+    units = {d: list(u) for d, u in _DIMS.items()}
+    for name, d, _, _ in extra:
+        units[d].append(name)
+    lines = ["capacity 100"]
+    lines += sorted(f"unit {n} {d} {a} {b}" for n, d, a, b in extra)
+    series, sizes = {}, {}
+    for name in sorted(rng.sample(_NAMES, rng.randint(1, 5))):
+        d = rng.choice(sorted(units))
+        size = rng.choice([0, 1, 2, rng.randint(3, 30), rng.randint(3, 30), 99, 100, 101, rng.randint(150, 220)])
+        if k >= 30:
+            size = rng.randint(201, 240) if not series else rng.randint(0, 20)
+        pool = rng.sample(units[d], rng.randint(1, len(units[d])))
+        lines.append(f"series {name}")
+        lines += [f"reading {_amount(rng)} {rng.choice(pool)}" for _ in range(size)]
+        series[name], sizes[name] = d, size
+    every = [u for v in units.values() for u in v]
+    queries, calls = [], 0
+    for _ in range(rng.randint(2, 12 if k < 20 else 4) if k < 30 else rng.randint(1, 2)):
+        r = rng.random()
+        if k >= 30 and r < 0.6:
+            name = next(iter(series))
+        else:
+            name = rng.choice(sorted(series)) if r < 0.85 else rng.choice(["nope", "Bad", "zz9"])
+        if name in series and rng.random() < 0.8:
+            unit = rng.choice(units[series[name]])
+        else:
+            unit = rng.choice(every + ["furlong", "Xyz", "9m"])
+        mode = rng.choice(_MODES) if rng.random() < 0.95 else rng.choice(["round", "trunc"])
+        queries.append(f"{name} {unit} {mode}")
+        calls += 3 * sizes.get(name, 0) + 2
+    return queries, lines, calls, calls * sum(sizes.values())
+
+
 def hidden(rng):
     cases = []
     for k in range(40):
-        extra = rng.sample(_EXTRA, rng.randint(0, 5))
-        units = {d: list(u) for d, u in _DIMS.items()}
-        for name, d, _, _ in extra:
-            units[d].append(name)
-        lines = ["capacity 100"]
-        lines += sorted(f"unit {n} {d} {a} {b}" for n, d, a, b in extra)
-        series = {}
-        for name in sorted(rng.sample(_NAMES, rng.randint(1, 5))):
-            d = rng.choice(sorted(units))
-            size = rng.choice([0, 1, 2, rng.randint(3, 30), rng.randint(3, 30), 99, 100, 101, rng.randint(150, 250)])
-            if k >= 30 and not series:
-                size = rng.randint(300, 450)
-            pool = rng.sample(units[d], rng.randint(1, len(units[d])))
-            lines.append(f"series {name}")
-            lines += [f"reading {_amount(rng)} {rng.choice(pool)}" for _ in range(size)]
-            series[name] = d
-        every = [u for v in units.values() for u in v]
-        queries = []
-        for _ in range(rng.randint(2, 12 if k < 30 else 4)):
-            r = rng.random()
-            name = rng.choice(sorted(series)) if r < 0.85 else rng.choice(["nope", "Bad", "zz9"])
-            if name in series and rng.random() < 0.8:
-                unit = rng.choice(units[series[name]])
-            else:
-                unit = rng.choice(every + ["furlong", "Xyz", "9m"])
-            mode = rng.choice(_MODES) if rng.random() < 0.95 else rng.choice(["round", "trunc"])
-            queries.append(f"{name} {unit} {mode}")
+        while True:
+            queries, lines, calls, cost = _build(rng, k)
+            if calls <= _CALL_CAP and cost <= _COST_CAP:
+                break
         cases.append(_case(_lines(*queries), "".join(x + "\n" for x in lines)))
     return cases

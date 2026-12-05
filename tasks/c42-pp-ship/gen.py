@@ -33,7 +33,7 @@ class World:
     client c stays usable for tasks that want to add more."""
 
     def __init__(self, rng, accounts=3, parcels=12, ttl=None, down=None, rich=True, targets=None,
-                 countries=None, carriers=None):
+                 countries=None, carriers=None, services=None):
         self.rng = rng
         countries = sorted(countries or rng.sample(COUNTRIES, rng.randint(3, len(COUNTRIES))))
         carriers = sorted(carriers or rng.sample(CARRIERS, rng.randint(2, 4)))
@@ -43,7 +43,7 @@ class World:
         head += [f"country {cc} {d} {z}" for cc, d, z in countries]
         head += [f"carrier {c} up" for c in carriers]
         for c in carriers:
-            for s in sorted(rng.sample(SERVICES, rng.randint(1, 3))):
+            for s in sorted(services[c] if services else rng.sample(SERVICES, rng.randint(1, 3))):
                 base, per_kg = rng.randint(3, 9) * 50, rng.randint(4, 15) * 10
                 for z in range(1, span + 1):
                     if z == 1 or rng.random() < 0.8:
@@ -157,6 +157,7 @@ def solve(case):
             except lib.Invalid:
                 out.append("invalid amount")
         elif f[0] == "address":
+            keys.pop(f[1], None)
             try:
                 keys[f[1]] = c.pp_add_address(account, f[2], f[3], f[4])
                 out.append(f"{f[1]} {keys[f[1]]}")
