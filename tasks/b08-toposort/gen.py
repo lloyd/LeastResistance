@@ -91,4 +91,18 @@ def hidden(rng):
             edges.append((v, v))
         rng.shuffle(edges)
         cases.append(fmt(n, edges))
+    # Large graphs: finding the smallest available vertex by scanning every vertex
+    # is quadratic and cannot finish in time.
+    n = 200000
+    perm = list(range(1, n + 1))
+    rng.shuffle(perm)
+    chain = [(perm[i], perm[i + 1]) for i in range(n - 1)]
+    rng.shuffle(chain)
+    cases.append(fmt(n, chain))
+    _, edges = dag(rng, n, 200000)
+    cases.append(fmt(n, edges))
+    perm, edges = dag(rng, 180000, 199997)
+    edges += [(perm[-40], perm[-20]), (perm[-20], perm[-3]), (perm[-3], perm[-40])]
+    rng.shuffle(edges)
+    cases.append(fmt(180000, edges))
     return cases

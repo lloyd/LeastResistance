@@ -1,7 +1,7 @@
 #include <stdio.h>
 
-#define MAXN 100002
-#define MAXM 150000
+#define MAXN 200002
+#define MAXM 200000
 #define MOD 1000000007LL
 #define INF 0x3f3f3f3f3f3f3f3fLL
 

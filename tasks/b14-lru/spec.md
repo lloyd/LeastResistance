@@ -19,7 +19,7 @@ The cache holds distinct keys, each with a value, ordered by recency: the most r
 
 ## Input
 
-- Line 1: the initial capacity `c` and the number of operations `q`, separated by a space; 0 ≤ c ≤ 200000 and 1 ≤ q ≤ 200000.
+- Line 1: the initial capacity `c` and the number of operations `q`, separated by a space; 0 ≤ c ≤ 200000 and 1 ≤ q ≤ 300000.
 - Then `q` lines, one operation each, as above.
 
 Keys are integers from 0 to 10^18. In `put` and `add`, `v` and `d` have absolute value at most 10^18, and every value the cache ever holds has absolute value at most 9 × 10^18. The capacity in `cap` is from 0 to 400000. The dump operations print at most 200000 entries in total.

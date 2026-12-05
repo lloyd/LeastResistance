@@ -107,4 +107,15 @@ def hidden(rng):
         else:
             edges = [(rng.randint(1, n), rng.randint(1, n)) for _ in range(m)]
         cases.append(fmt(n, edges))
+    # Many components: finding the next one by scanning them all is quadratic
+    # and cannot finish in time.
+    n = 100000
+    for gap in (40, 7, 1000):
+        perm = list(range(1, n + 1))
+        rng.shuffle(perm)
+        edges = [(perm[i], perm[i + 1]) for i in range(n - 1)]
+        edges += [(perm[i + rng.randint(1, 3)], perm[i]) for i in range(0, n - 3, gap)]
+        edges += [(perm[i], perm[i + rng.randint(1, 50)]) for i in range(0, n - 50, 3)]
+        rng.shuffle(edges)
+        cases.append(fmt(n, edges))
     return cases

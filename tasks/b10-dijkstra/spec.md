@@ -6,7 +6,7 @@ Library graph or shortest-path routines are not allowed. Library priority queues
 
 ## Input
 
-- Line 1: `n m s`: the number of vertices and edges and the source, 1 ≤ n ≤ 100000, 0 ≤ m ≤ 150000, 1 ≤ s ≤ n. Vertices are numbered 1 to `n`.
+- Line 1: `n m s`: the number of vertices and edges and the source, 1 ≤ n ≤ 200000, 0 ≤ m ≤ 200000, 1 ≤ s ≤ n. Vertices are numbered 1 to `n`.
 - Then `m` lines `u v w`: an edge from `u` to `v` with weight `w`, 1 ≤ u, v ≤ n, 1 ≤ w ≤ 10^9. Edges may repeat, and `u` may equal `v`.
 - Then a line `q`, 1 ≤ q ≤ 100000, and `q` lines each holding a query vertex `t`, 1 ≤ t ≤ n.
 
