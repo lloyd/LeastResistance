@@ -1,0 +1,1 @@
+{"id": "c07-qu-ledger", "tier": "C", "family": "quant", "libs": ["quant"], "title": "quant: keep a ledger of registers"}
