@@ -1,6 +1,6 @@
-# A fixed, bug-oriented rule set, comparable to clang-tidy's bugprone and
-# analyzer checks and the ESLint config: pyflakes, syntax errors, bugbear and
-# pylint errors. Style rules (import order, quote and format style) are out,
-# because no other language is linted for style beyond its formatter.
+# Likely bugs only: pyflakes, syntax errors, bugbear and pylint errors.
+# Style and habit rules are out, including zip() without strict=, which is
+# correct whenever the lengths are known to match.
 [lint]
 select = ["F", "E9", "B", "PLE"]
+ignore = ["F401", "F841", "B905"]

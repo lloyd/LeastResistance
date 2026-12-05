@@ -93,6 +93,39 @@ class AnalysisTests(unittest.TestCase):
         self.assertEqual(v["verdict"], "new is better")
         self.assertEqual(set(v["per_lang"]), {"go", "lua"})
 
+    def test_headline_weighs_tiers_equally_and_leaves_out_tier_a(self):
+        def tier(rs, t, prefix):
+            for r in rs:
+                r["tier"], r["task"], r["family"] = t, prefix + r["task"], prefix + r["family"]
+            return rs
+        # Tier B: 10 tasks all passing; tier C: 2 tasks all failing; tier A failing too.
+        rs = (tier(rows("r", "go", [1.0] * 10, trials=1), "B", "b")
+              + tier(rows("r", "go", [0.0] * 2, trials=1), "C", "c")
+              + tier(rows("r", "go", [0.0] * 5, trials=1), "A", "a"))
+        h = A.headline(rs)
+        self.assertEqual(h["tiers"], ["B", "C"])
+        self.assertAlmostEqual(h["score"], 0.5)
+        self.assertEqual(h["tasks"], 12)
+        self.assertEqual(A.headline(tier(rows("r", "go", [1.0] * 3, trials=1), "A", "a"))["tiers"], ["A"])
+
+    def test_every_language_counts_once_per_task(self):
+        rs = rows("r", "go", [1.0], trials=9) + rows("r", "lua", [0.0], trials=1)
+        self.assertAlmostEqual(A.headline(rs)["score"], 0.5)
+
+    def test_interval_narrows_with_more_tasks(self):
+        def width(n):
+            h = A.headline(rows("r", "go", [0.5] * n, trials=4, seed=n))
+            return h["hi"] - h["lo"]
+        self.assertLess(width(80), width(10))
+
+    def test_language_spread_names_best_and_worst(self):
+        rs = rows("r", "go", [1.0] * 20, trials=2) + rows("r", "lua", [0.0] * 20, trials=2) \
+            + rows("r", "c", [0.6] * 20, trials=2, seed=3)
+        sp = A.language_scores(rs)["spread"]
+        self.assertEqual((sp["best"], sp["worst"]), ("go", "lua"))
+        self.assertAlmostEqual(sp["gap"], 1.0)
+        self.assertGreater(sp["lo"], 0)
+
     def test_bootstrap_is_reproducible(self):
         a, b = rows("r", "go", [0.6] * 12, seed=9), rows("r", "c", [0.4] * 12, seed=10)
         self.assertEqual(A.compare(a, b), A.compare(a, b))

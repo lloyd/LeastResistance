@@ -13,7 +13,6 @@ export default [
     },
     rules: {
       "no-undef": "error",
-      "no-unused-vars": "error",
       "no-restricted-syntax": [
         "error",
         { selector: `CallExpression[callee.name='require'][arguments.0.value!=/${fsOnly}/]`, message: "Only fs and the task's library may be required." },

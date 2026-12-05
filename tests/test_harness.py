@@ -5,13 +5,14 @@ from types import SimpleNamespace
 
 from lr import langs
 from lr.grade import grade_workspace
+from lr.sandbox import BACKENDS
 from lr.prompt import MAX_TOOL_CALLS, TOOLS, system_prompt
 from lr.providers import AnthropicConversation, Conversation, Provider, ReferenceProvider, ToolCall, Turn
 from lr.tasks import load_all
 from lr.trial import run_trial
 from lr.workspace import prepare
 
-from .backend import BACKEND, needs
+from .backend import BACKEND, needs, usable
 
 PY = langs.get("python")
 HELLO = load_all()[0]
@@ -253,6 +254,50 @@ process.stdout.write(out.join("\\n") + "\\n");
         src = 'require("fs").readFileSync("/etc/hostname"); process.stdout.write("Hello, World!\\n");\n'
         g = self.grade(langs.get("javascript"), "a01", src)
         self.assertEqual(g.passed, 0)
+
+
+
+# Per language: a program whose only flaw is style, which lint must pass, and
+# one with a likely bug, which lint must flag.
+LINT_CASES = {
+    "go": ('package main\n\nimport "fmt"\n\nfunc main() {\n\tx := 1\n\tif x==1 {fmt.Println("hi")}\n}\n',
+           'package main\n\nimport "fmt"\n\nfunc main() {\n\tfmt.Printf("%d\\n", "hi")\n}\n'),
+    "rust": ('fn main() {\n    let unused = 3;\n    let v: Vec<i32> = Vec::new();\n    if v.len() == 0 { println!("hi"); }\n}\n',
+             'fn main() {\n    let x = 5;\n    if x != x { println!("never"); }\n}\n'),
+    "javascript": ('const unused = 1;\nprocess.stdout.write("hi\\n");\n',
+                   'process.stdout.write(String(undefinedThing) + "\\n");\n'),
+    "lua": ('local unused = 1\nlocal function f(a) return 1 end\nprint(f(2))\n',
+            'print(undefined_global + 1)\n'),
+    "python": ('import os\nunused = 1\nprint(list(zip([1], [2])))\n',
+               'print(undefined_name)\n'),
+    "c": ('#include <stdio.h>\nint main(void) {\n    int unused = 0;\n    puts("hi");\n    return 0;\n}\n',
+          '#include <stdio.h>\nint main(void) {\n    int *p = 0;\n    printf("%d\\n", *p);\n    return 0;\n}\n'),
+    "cpp": ('#include <iostream>\n#include <stdexcept>\nint main() {\n    int unused = 0;\n'
+            '    if (std::cin.peek() == 9) throw std::runtime_error("x");\n    std::cout << "hi\\n";\n}\n',
+            '#include <iostream>\nint main() {\n    int *p = nullptr;\n    std::cout << *p << "\\n";\n}\n'),
+}
+
+
+class LintTests(unittest.TestCase):
+    def lint(self, lang, src):
+        task = next(t for t in load_all() if t.id.startswith("a01"))
+        with tempfile.TemporaryDirectory() as tmp:
+            prepare(Path(tmp), lang, task)
+            dst = Path(tmp, lang.source)
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            dst.write_text(src)
+            with BACKENDS[BACKEND](lang, Path(tmp)) as sb:
+                return sb.exec(lang.lint, timeout=120)
+
+    def test_lint_flags_bugs_and_ignores_style(self):
+        for name, (style, bug) in LINT_CASES.items():
+            lang = langs.get(name)
+            if not usable(name):
+                continue
+            with self.subTest(lang=name):
+                r = self.lint(lang, style)
+                self.assertTrue(r.ok, f"style only, yet: {(r.stdout + r.stderr).decode()[-800:]}")
+                self.assertFalse(self.lint(lang, bug).ok, "a likely bug passed lint")
 
 
 if __name__ == "__main__":

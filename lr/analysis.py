@@ -74,6 +74,74 @@ def cost_per_pass(rows):
     return sum(r["cost_usd"] for r in rows) / passes if passes else math.inf
 
 
+# Tier A is a smoke test that every current model passes: it would only
+# dilute the score. It counts when a run has nothing else.
+SMOKE_TIERS = ("A",)
+
+
+def scored_tiers(tiers) -> list:
+    real = sorted(t for t in tiers if t not in SMOKE_TIERS)
+    return real or sorted(tiers)
+
+
+def by_cell_task(rows) -> dict:
+    """Per task, the mean over its languages of each language's mean pass:
+    every language counts once however many trials it has."""
+    cells = defaultdict(list)
+    for r in rows:
+        cells[(r["task"], r["lang"])].append(r["pass"])
+    per_task = defaultdict(list)
+    for (task, _), v in cells.items():
+        per_task[task].append(sum(v) / len(v))
+    return {t: sum(v) / len(v) for t, v in per_task.items()}
+
+
+def tier_weighted(values: dict, tier_of: dict, tasks=None):
+    """Mean of tier means: every scored tier weighs the same, whatever its
+    number of tasks."""
+    tiers = defaultdict(list)
+    for t in (values if tasks is None else tasks):
+        tiers[tier_of[t]].append(values[t])
+    use = scored_tiers(tiers)
+    means = [sum(tiers[k]) / len(tiers[k]) for k in use if tiers[k]]
+    return sum(means) / len(means) if means else None
+
+
+def headline(rows) -> dict:
+    """The one number: tier-weighted pass rate with tier A left out, with a
+    bootstrap interval over task families."""
+    if not rows:
+        return {"score": None, "lo": None, "hi": None, "tasks": 0, "tiers": []}
+    values = by_cell_task(rows)
+    tier_of = {r["task"]: r["tier"] for r in rows}
+    use = scored_tiers({tier_of[t] for t in values})
+    tasks = sorted(t for t in values if tier_of[t] in use)
+    point, lo, hi = bootstrap(tasks, _families(rows), lambda ts: tier_weighted(values, tier_of, ts))
+    return {"score": point, "lo": lo, "hi": hi, "tasks": len(tasks), "tiers": use}
+
+
+def language_scores(rows) -> dict:
+    """Each language's headline, and the gap from the best language to the
+    worst with its interval, paired by task."""
+    langs = sorted({r["lang"] for r in rows})
+    per = {l: headline(select(rows, lang=l)) for l in langs}
+    ranked = [l for l in sorted(per, key=lambda l: -(per[l]["score"] or 0)) if per[l]["score"] is not None]
+    spread = {"best": None, "worst": None, "gap": None, "lo": None, "hi": None}
+    if len(ranked) >= 2:
+        best, worst = ranked[0], ranked[-1]
+        vb, vw = by_cell_task(select(rows, lang=best)), by_cell_task(select(rows, lang=worst))
+        tier_of = {r["task"]: r["tier"] for r in rows}
+        use = scored_tiers({tier_of[t] for t in vb})
+        common = sorted(t for t in set(vb) & set(vw) if tier_of[t] in use)
+
+        def gap(ts):
+            b, w = tier_weighted(vb, tier_of, ts), tier_weighted(vw, tier_of, ts)
+            return None if b is None or w is None else b - w
+        point, lo, hi = bootstrap(common, _families(rows), gap)
+        spread = {"best": best, "worst": worst, "gap": point, "lo": lo, "hi": hi}
+    return {"languages": per, "spread": spread}
+
+
 def score(rows) -> dict:
     """Aggregates for one run in one language."""
     tasks = by_task(rows)
@@ -85,7 +153,7 @@ def score(rows) -> dict:
     model_s = sum(r["model_seconds"] for r in rows)
     return {
         "tasks": len(tasks), "trials": len(rows),
-        "score": _mean(tasks.values()),
+        "score": tier_weighted(tasks, tier_of),
         "tiers": {k: _mean(v) for k, v in sorted(tiers.items())},
         "partial": _mean(r["partial"] for r in rows),
         "first_build": _mean(r["first_build_ok"] for r in rows),

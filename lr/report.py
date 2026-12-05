@@ -42,6 +42,37 @@ def _gap(c, money=False):
            f"{_f(c['hi'] * 100 if c['hi'] is not None else None, '{:+.1f}')}]"
 
 
+def _ival(lo, hi) -> str:
+    if lo is None:
+        return "[no interval]"
+    return f"[{100 * lo:.1f}, {100 * hi:.1f}]"
+
+
+def headline_lines(rows) -> list[str]:
+    """The score first: one number for the run, then each language and the
+    spread from the best to the worst."""
+    h = A.headline(rows)
+    if h["score"] is None:
+        return ["No scored trials."]
+    if h["tiers"] == ["A"]:
+        how = "tier A only, a smoke test: not a benchmark score"
+    elif len(h["tiers"]) == 1:
+        how = f"tier {h['tiers'][0]} only, tier A (a smoke test) left out"
+    else:
+        how = f"tiers {', '.join(h['tiers'])} weigh the same, tier A (a smoke test) left out"
+    out = [f"**Score: {100 * h['score']:.1f}%** {_ival(h['lo'], h['hi'])}, over {h['tasks']} tasks; {how}.", ""]
+    ls = A.language_scores(rows)
+    ranked = sorted(ls["languages"].items(), key=lambda kv: -(kv[1]["score"] or 0))
+    out += ["| Language | Score | 95% interval |", "|---|---|---|"]
+    out += [f"| {LANGS[l].display} | {_pct(v['score'])} | {_ival(v['lo'], v['hi'])} |" for l, v in ranked]
+    sp = ls["spread"]
+    if sp["gap"] is not None:
+        verdict = A.verdict(sp["lo"], sp["hi"], "a real gap", "a real gap")
+        out += ["", f"Spread: {LANGS[sp['best']].display} minus {LANGS[sp['worst']].display} is "
+                    f"{100 * sp['gap']:+.1f} pts {_ival(sp['lo'], sp['hi'])}: {verdict}."]
+    return out
+
+
 def plr_line(plr) -> str:
     if not plr["best"]:
         return "No language had a passing trial."
@@ -91,8 +122,11 @@ def report(rows, run, panel=None, base=None, previous=None, dropped=0) -> str:
         out += ["> These rows come from the scripted reference agent, not a model.", ""]
     for c in caveats(mine):
         out += [f"> {c}", ""]
+    out += ["## Score", ""] + headline_lines(mine) + [""]
     plr = A.path_of_least_resistance(rows, run)
-    out += ["## Path of least resistance", "", plr_line(plr), "", "## Scores by language", ""]
+    out += ["## Path of least resistance", "", plr_line(plr), "", "## Details by language", "",
+            "Lint clean compares a language with itself across models, never two languages: each has its own "
+            "linter and rules.", ""]
     out += scores_table(sc) + [""]
     out += ["## Questions", ""]
     for a, b in (("go", "rust"), ("javascript", "lua")):
@@ -135,7 +169,9 @@ def report(rows, run, panel=None, base=None, previous=None, dropped=0) -> str:
 def print_scores(rows, runs, dropped=0):
     for run in runs:
         sc = A.scores(rows, run)
-        print(f"\n{run}: path of least resistance: " + plr_line(A.path_of_least_resistance(rows, run)).replace("**", ""))
+        print(f"\n{run}")
+        print("\n".join(headline_lines(A.select(rows, run))).replace("**", ""))
+        print("\nPath of least resistance: " + plr_line(A.path_of_least_resistance(rows, run)).replace("**", ""))
         print("\n".join(scores_table(sc)))
         for c in caveats(A.select(rows, run)):
             print(f"Note: {c}")
