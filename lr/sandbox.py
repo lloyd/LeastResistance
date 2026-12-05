@@ -1,4 +1,5 @@
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -90,28 +91,45 @@ class LocalSandbox(Sandbox):
         return _run(argv, stdin, timeout, cwd=self.workspace, env=full_env)
 
 
+def runtime() -> str:
+    """The container runtime: docker (default) or podman, from LR_RUNTIME."""
+    rt = os.environ.get("LR_RUNTIME", "docker")
+    if rt not in ("docker", "podman"):
+        raise SystemExit(f"LR_RUNTIME must be docker or podman, not {rt!r}")
+    return rt
+
+
+def user_args(rt: str) -> list[str]:
+    # Files written in /work must belong to the invoking user. Rootless podman
+    # cannot switch to an arbitrary uid, but keep-id maps the user through.
+    if rt == "podman":
+        return ["--userns=keep-id"]
+    return ["--user", f"{os.getuid()}:{os.getgid()}"]
+
+
 class DockerSandbox(Sandbox):
     """The benchmark environment: the language's pinned image, no network,
-    4 vCPU and 8 GB, the workspace bind-mounted at /work."""
+    4 vCPU and 8 GB, the workspace bind-mounted at /work. Runs on docker or
+    rootless podman (LR_RUNTIME=podman)."""
 
     backend = "docker"
 
     def start(self):
+        self.rt = runtime()
         self.name = f"lr-{self.lang.name}-{uuid.uuid4().hex[:12]}"
         envs = []
         for k, v in {"HOME": "/tmp", **self.lang.env}.items():
             envs += ["-e", f"{k}={v}"]
-        argv = ["docker", "run", "-d", "--rm", "--name", self.name, "--network", "none",
-                "--cpus", CPUS, "--memory", MEMORY, "--pids-limit", "1024",
-                "--user", f"{os.getuid()}:{os.getgid()}",
+        argv = [self.rt, "run", "-d", "--rm", "--name", self.name, "--network", "none",
+                "--cpus", CPUS, "--memory", MEMORY, "--pids-limit", "1024", *user_args(self.rt),
                 "-v", f"{self.workspace.resolve()}:/work", "-w", "/work", *envs,
                 self.lang.image, "sleep", "infinity"]
         r = _run(argv, None, 60)
         if not r.ok:
-            raise RuntimeError(f"docker run failed: {r.stderr.decode(errors='replace')}")
+            raise HarnessError(f"{self.rt} run failed: {r.stderr.decode(errors='replace').strip()}")
 
     def stop(self):
-        subprocess.run(["docker", "rm", "-f", self.name], capture_output=True)
+        subprocess.run([self.rt, "rm", "-f", self.name], capture_output=True)
         super().stop()
 
     def exec(self, cmd, stdin=None, timeout=120, env=None):
@@ -119,7 +137,7 @@ class DockerSandbox(Sandbox):
         envs = []
         for k, v in (env or {}).items():
             envs += ["-e", f"{k}={v}"]
-        argv = ["docker", "exec", "-i", *envs, self.name,
+        argv = [self.rt, "exec", "-i", *envs, self.name,
                 "timeout", "-k", "2", str(timeout), "sh", "-c", cmd]
         return _run(argv, stdin, timeout)
 
@@ -127,16 +145,64 @@ class DockerSandbox(Sandbox):
 BACKENDS = {"local": LocalSandbox, "docker": DockerSandbox}
 
 
-def build_images(langs, quiet=False):
+class HarnessError(RuntimeError):
+    """The environment failed, not the program: a missing tool or a dead
+    container. Never scored as a model failure."""
+
+
+_MISSING = re.compile(rb"(?:^|\n)(?:[^\s:]*sh: (?:line )?(?:\d+: )?)?([^\s:]+): (?:\d+: )?(?:not found|command not found)")
+
+
+def harness_fault(r: Result) -> str | None:
+    """Why a toolchain command failed for reasons outside the program, if it did."""
+    err = r.stderr
+    if b"Error response from daemon" in err or b"OCI runtime" in err or b"no such container" in err.lower():
+        return err.decode(errors="replace").strip()[:300]
+    if r.exit_code in (126, 127):
+        for m in _MISSING.finditer(err):
+            tool = m.group(1).decode(errors="replace")
+            # ./main or ./target/... missing means the program was never built.
+            if not tool.startswith("./"):
+                return f"{tool}: not found"
+    return None
+
+
+def image_id(lang) -> str | None:
+    r = subprocess.run([runtime(), "image", "inspect", "--format", "{{.Id}}", lang.image],
+                       capture_output=True, text=True)
+    return r.stdout.strip() or None
+
+
+def build_images(langs, quiet=False, network=None, proxy=False, registry=None):
     """Build each language's image. The proxy CA, when one is configured, is
-    passed as a build secret so it never lands in a layer."""
+    passed as a build secret so it never lands in a layer. With proxy=True the
+    host's proxy variables are passed as build arguments; behind a proxy that
+    listens on the host's loopback, add network="host"."""
+    rt = runtime()
     ca = os.environ.get("SSL_CERT_FILE") or os.environ.get("REQUESTS_CA_BUNDLE")
     for lang in langs:
-        argv = ["docker", "build", "-t", lang.image]
+        argv = [rt, "build", "-t", lang.image]
         if ca and Path(ca).exists():
             argv += ["--secret", f"id=ca,src={ca}"]
+        if network:
+            argv += ["--network", network]
+        if registry:
+            argv += ["--build-arg", f"REGISTRY={registry}"]
+        if proxy:
+            for k in ("HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy", "NO_PROXY", "no_proxy"):
+                if os.environ.get(k):
+                    argv += ["--build-arg", f"{k}={os.environ[k]}"]
         if quiet:
             argv.append("-q")
         argv.append(str(lang.dockerfile_dir()))
         print(f"building {lang.image}", flush=True)
         subprocess.run(argv, check=True, cwd=ROOT)
+
+
+def save_images(langs, path: Path):
+    """One tarball of every image, for hosts that cannot build them."""
+    subprocess.run([runtime(), "save", "-o", str(path), *[l.image for l in langs]], check=True)
+
+
+def load_images(path: Path):
+    subprocess.run([runtime(), "load", "-i", str(path)], check=True)

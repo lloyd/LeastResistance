@@ -1,5 +1,3 @@
-import os
-import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -13,7 +11,8 @@ from lr.tasks import load_all
 from lr.trial import run_trial
 from lr.workspace import prepare
 
-BACKEND = os.environ.get("LR_TEST_BACKEND", "local")
+from .backend import BACKEND, needs
+
 PY = langs.get("python")
 HELLO = load_all()[0]
 
@@ -56,6 +55,7 @@ WRITE_OK = call("write_file", path="main.py", content='print("Hello, World!")\n'
 SUBMIT = call("submit")
 
 
+@needs("python")
 class HarnessTests(unittest.TestCase):
     def trial(self, turns):
         return run_trial(Scripted(turns), HELLO, PY, BACKEND, ref_tokens=23, calibration=1.0)
@@ -70,7 +70,7 @@ class HarnessTests(unittest.TestCase):
     def test_submit_grades_the_workspace(self):
         row = self.trial([WRITE_OK, SUBMIT])
         self.assertEqual((row["pass"], row["ended"], row["tool_calls"]), (1, "submit", 2))
-        self.assertIsNone(row["first_build_ok"])
+        self.assertEqual((row["first_build_ok"], row["first_build_by"]), (1, "harness"))
 
     def test_stopping_without_submit_is_graded(self):
         row = self.trial([WRITE_OK, Turn("done", [], "end_turn", usage(), 0.01)])
@@ -170,10 +170,6 @@ class AnthropicConversationTests(unittest.TestCase):
         self.assertEqual(c.messages[2]["content"][0]["tool_use_id"], "tu1")
 
 
-def _have(*tools):
-    return all(shutil.which(t) for t in tools)
-
-
 class TrapTests(unittest.TestCase):
     """Language-specific traps the tasks keep on purpose, and the guards
     around them."""
@@ -186,7 +182,7 @@ class TrapTests(unittest.TestCase):
             (Path(tmp) / lang.source).write_text(source)
             return grade_workspace(Path(tmp), lang, task.hidden("unit"), BACKEND)
 
-    @unittest.skipUnless(BACKEND == "docker" or _have("node"), "needs node")
+    @needs("javascript")
     def test_fibonacci_with_doubles_fails_in_javascript(self):
         naive = """const d = require("fs").readFileSync(0, "utf8").split(/\\s+/).filter(Boolean).map(Number);
 const fib = (n, p) => { if (n === 0) return [0, 1]; const [a, b] = fib(Math.floor(n / 2), p);
@@ -198,13 +194,13 @@ process.stdout.write(out.join("\\n") + "\\n");
         self.assertTrue(g.built)
         self.assertLess(g.passed, g.total)
 
-    @unittest.skipUnless(BACKEND == "docker" or _have("gcc"), "needs gcc")
+    @needs("c")
     def test_out_of_bounds_write_fails_under_sanitizers(self):
         src = '#include <stdio.h>\nint main(void) { int a[4]; volatile int i = 4; a[i] = 1; puts("Hello, World!"); return a[0] * 0; }\n'
         g = self.grade(langs.get("c"), "a01", src)
         self.assertEqual(g.passed, 0)
 
-    @unittest.skipUnless(BACKEND == "docker" or _have("eslint"), "needs eslint")
+    @needs("javascript")
     def test_javascript_lint_rejects_other_imports(self):
         from lr.sandbox import BACKENDS
         js = langs.get("javascript")
@@ -215,7 +211,7 @@ process.stdout.write(out.join("\\n") + "\\n");
         self.assertFalse(r.ok)
         self.assertIn("Only fs may be required", r.stdout.decode())
 
-    @unittest.skipUnless(BACKEND == "docker" or _have("node"), "needs node")
+    @needs("javascript")
     def test_javascript_cannot_reach_the_host(self):
         src = 'require("fs").readFileSync("/etc/hostname"); process.stdout.write("Hello, World!\\n");\n'
         g = self.grade(langs.get("javascript"), "a01", src)

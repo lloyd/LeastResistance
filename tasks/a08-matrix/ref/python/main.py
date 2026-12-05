@@ -4,7 +4,7 @@ d = sys.stdin.read().split()
 r, c, k = int(d[0]), int(d[1]), int(d[2])
 m = [d[3 + i * c:3 + (i + 1) * c] for i in range(r)]
 for _ in range(k % 4):
-    m = [list(row) for row in zip(*m[::-1])]
+    m = [list(row) for row in zip(*m[::-1], strict=True)]
 s = []
 top, bot, lef, rig = 0, len(m) - 1, 0, len(m[0]) - 1
 while top <= bot and lef <= rig:

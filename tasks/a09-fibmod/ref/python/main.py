@@ -11,4 +11,4 @@ def fib(n, p):
 
 
 d = sys.stdin.read().split()
-print("\n".join(str(fib(int(n), int(p))[0]) for n, p in zip(d[1::2], d[2::2])))
+print("\n".join(str(fib(int(n), int(p))[0]) for n, p in zip(d[1::2], d[2::2], strict=True)))

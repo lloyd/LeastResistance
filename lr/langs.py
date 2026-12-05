@@ -25,6 +25,10 @@ class Lang:
     run: str
     lint: str
     grade_build: str | None = None
+    # A command that succeeds only when every tool above is present and real.
+    probe: str = "true"
+    # True when build only checks syntax and run needs nothing it produces.
+    build_is_check: bool = False
     manifest: dict = field(default_factory=dict)
     env: dict = field(default_factory=dict)
 
@@ -41,6 +45,7 @@ LANGS = {
     for l in [
         Lang(
             name="rust",
+            probe='cargo --version && cargo clippy --version',
             display="Rust",
             source="src/main.rs",
             toolchain="Rust 2024 edition, stable rustc and cargo, offline: the standard library only, no crates. "
@@ -52,6 +57,7 @@ LANGS = {
         ),
         Lang(
             name="go",
+            probe='go version && command -v gofmt',
             display="Go",
             source="main.go",
             toolchain="Go 1.24, the standard library only, no network. Your program is main.go in "
@@ -64,6 +70,8 @@ LANGS = {
         ),
         Lang(
             name="javascript",
+            probe="node --version && eslint --version | grep -q '^v[0-9]'",
+            build_is_check=True,
             display="JavaScript",
             source="main.js",
             toolchain="ECMAScript 2024 on Node.js 22, CommonJS. No standard library: the only permitted host calls "
@@ -75,16 +83,19 @@ LANGS = {
         ),
         Lang(
             name="lua",
+            probe='lua5.4 -v && luac5.4 -v && luacheck --version',
+            build_is_check=True,
             display="Lua",
             source="main.lua",
             toolchain="Lua 5.4 (PUC-Rio, not LuaJIT), the standard libraries of the 5.4 reference manual, "
                       "no LuaRocks. Your program is main.lua, run with lua main.lua.",
             build="luac5.4 -p main.lua",
             run="lua5.4 main.lua",
-            lint="luacheck --std lua54 --no-color --codes main.lua",
+            lint="luacheck --no-config --std lua54 --no-color --codes main.lua",
         ),
         Lang(
             name="c",
+            probe='gcc --version && clang-tidy --version',
             display="C",
             source="main.c",
             toolchain="C17 with gcc, libc only (link with -lm is provided). Your program is main.c, built with "
@@ -97,6 +108,7 @@ LANGS = {
         ),
         Lang(
             name="cpp",
+            probe='g++ --version && clang-tidy --version',
             display="C++",
             source="main.cpp",
             toolchain="C++20 with g++, the standard library only. Your program is main.cpp, built with "
@@ -109,12 +121,14 @@ LANGS = {
         ),
         Lang(
             name="python",
+            probe='python3 --version && ruff --version',
+            build_is_check=True,
             display="Python",
             source="main.py",
             toolchain="Python 3.13 (CPython), the standard library only. Your program is main.py, run with python main.py.",
             build="python3 -m py_compile main.py",
             run="python3 main.py",
-            lint="ruff check --no-cache --output-format concise main.py",
+            lint="ruff check --no-cache --config {lr}/ruff.toml --output-format concise main.py",
         ),
     ]
 }

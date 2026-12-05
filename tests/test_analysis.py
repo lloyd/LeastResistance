@@ -63,7 +63,27 @@ class AnalysisTests(unittest.TestCase):
         rs = rows("r", "go", [1.0] * 4, out=200) + rows("r", "python", [1.0] * 4, out=120)
         sc = A.scores(rs, "r")
         self.assertEqual(sc["go"]["score"], 1.0)
-        self.assertEqual(A.path_of_least_resistance(sc), "python")
+        plr = A.path_of_least_resistance(rs, "r")
+        self.assertEqual((plr["best"], plr["decided"]), ("python", True))
+
+    def test_close_resistance_is_not_a_verdict(self):
+        rs = rows("r", "go", [1.0] * 10, trials=1, out=238) + rows("r", "rust", [1.0] * 10, trials=1, out=243)
+        rs[3]["tokens_output"] = 400
+        plr = A.path_of_least_resistance(rs, "r")
+        self.assertEqual(plr["best"], "rust")
+        self.assertFalse(plr["decided"])
+        self.assertEqual(plr["tied"], ["go"])
+
+    def test_harness_errors_are_dropped(self):
+        import json
+        import tempfile
+        rs = rows("r", "go", [1.0] * 2, trials=1)
+        rs[0]["ended"] = "harness_error"
+        with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False) as f:
+            f.write("".join(json.dumps(r) + "\n" for r in rs))
+        dropped = []
+        self.assertEqual(len(A.load_rows([f.name], dropped)), 1)
+        self.assertEqual(len(dropped), 1)
 
     def test_versions_pair_by_cell(self):
         new = rows("new", "go", [0.9] * 20, seed=5) + rows("new", "lua", [0.9] * 20, seed=6)

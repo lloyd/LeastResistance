@@ -1,0 +1,6 @@
+# A fixed, bug-oriented rule set, comparable to clang-tidy's bugprone and
+# analyzer checks and the ESLint config: pyflakes, syntax errors, bugbear and
+# pylint errors. Style rules (import order, quote and format style) are out,
+# because no other language is linted for style beyond its formatter.
+[lint]
+select = ["F", "E9", "B", "PLE"]
