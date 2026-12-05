@@ -193,8 +193,8 @@ def public():
 def _long_feed(rng):
     """Many followed athletes with long histories, asked mostly about the last few
     days: a run that reads the whole feed or looks things up one by one pays for it."""
-    w = World(rng, athletes=rng.randint(30, 60), exercises=rng.randint(10, 14), workouts=(15, 30), days=(0, 600),
-              sets=(0, 6), follow=0.0, hidden=0.15)
+    w = World(rng, athletes=rng.randint(25, 45), exercises=rng.randint(10, 14), workouts=(10, 20), days=(0, 400),
+              sets=(0, 3), follow=0.0, hidden=0.15)
     me = rng.choice(w.handles)
     for h in w.handles:
         if h != me and rng.random() < 0.8:

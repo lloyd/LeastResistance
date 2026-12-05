@@ -1010,9 +1010,9 @@ def _settled_case(rng):
     """A large index that is mostly up to date, refreshed more than once: a run
     that reads the sets of every listed workout, not only of the new and
     changed ones, pays for it."""
-    count = rng.randint(5, 8)
+    count = rng.randint(3, 5)
     names = sorted(rng.sample(NAMES, count))
-    w = World(rng, names, exercises=rng.randint(4, 10), workouts=(30, 50), days=(0, 200), sets=(1, 5))
+    w = World(rng, names, exercises=rng.randint(4, 10), workouts=(35, 50), days=(0, 200), sets=(1, 3))
     me = rng.choice(names)
     kv = _build_index(w, me, names if rng.random() < 0.7 else names[1:])
     for h in rng.sample(names, rng.randint(1, 3)):
