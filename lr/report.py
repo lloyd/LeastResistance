@@ -1,0 +1,131 @@
+import json
+import math
+import sys
+from pathlib import Path
+
+from . import analysis as A
+from .langs import LANGS
+from .tasks import OUT_DIR
+
+
+def _f(x, fmt="{:.2f}"):
+    if x is None:
+        return "–"
+    if isinstance(x, float) and math.isinf(x):
+        return "∞"
+    return fmt.format(x)
+
+
+def _pct(x):
+    return _f(x if x is None else 100 * x, "{:.0f}%")
+
+
+def _gap(c, money=False):
+    if c.get("gap") is None:
+        return "no data"
+    if money:
+        return f"{_f(c['cost_gap'], '{:+.4f}')} USD [{_f(c['cost_lo'], '{:+.4f}')}, {_f(c['cost_hi'], '{:+.4f}')}]"
+    return f"{100 * c['gap']:+.1f} pts [{_f(c['lo'] * 100 if c['lo'] is not None else None, '{:+.1f}')}, " \
+           f"{_f(c['hi'] * 100 if c['hi'] is not None else None, '{:+.1f}')}]"
+
+
+def scores_table(sc: dict) -> list[str]:
+    tiers = sorted({t for s in sc.values() for t in s["tiers"]})
+    head = ["Language", "Score", *[f"Tier {t}" for t in tiers], "First build", "Calls to green", "Lint clean",
+            "Resistance", "Resistance (bytes)", "Bloat", "Cost/pass USD", "Model s", "Tok/s", "Tool time"]
+    lines = ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
+    for lang, s in sc.items():
+        cells = [LANGS[lang].display, _pct(s["score"]), *[_pct(s["tiers"].get(t)) for t in tiers],
+                 _pct(s["first_build"]), _f(s["calls_to_green"], "{:.1f}"), _pct(s["lint_clean"]),
+                 _f(s["resistance"]), _f(s["bytes_resistance"]), _f(s["bloat"]), _f(s["cost_per_pass"], "{:.4f}"),
+                 _f(s["model_seconds"], "{:.1f}"), _f(s["tokens_per_second"], "{:.0f}"), _f(s["tool_time"])]
+        lines.append("| " + " | ".join(cells) + " |")
+    return lines
+
+
+def compare_lines(title, c) -> list[str]:
+    return [f"**{title}:** {c['verdict']}. Gap {_gap(c)}, over {c['tasks']} tasks in {c['families']} families. "
+            f"Cost per passed task, A minus B: {_gap(c, money=True)}.", ""]
+
+
+def report(rows, run, panel=None, base=None, previous=None) -> str:
+    mine = A.select(rows, run)
+    if not mine:
+        raise SystemExit(f"no rows for run {run!r}")
+    sc = A.scores(rows, run)
+    out = [f"# LeastResistance report: {run}", "",
+           f"Model `{mine[0]['model']}` ({mine[0]['provider']}), effort {mine[0]['effort']}, "
+           f"backend {mine[0]['backend']}. {len(mine)} trials. Intervals are {A.LEVEL:.0%} bootstrap intervals "
+           f"over task families; a verdict names a winner only when its interval excludes zero.", ""]
+    if any(r["backend"] != "docker" for r in mine):
+        out += ["> These rows ran on the local backend: no isolation or pinned toolchains. "
+                "They are not benchmark results.", ""]
+    if any(r["provider"] == "reference" for r in mine):
+        out += ["> These rows come from the scripted reference agent, not a model.", ""]
+    plr = A.path_of_least_resistance(sc)
+    out += ["## Path of least resistance", "",
+            f"**{LANGS[plr].display}**, at {_f(sc[plr]['resistance'])}x the reference minimum." if plr
+            else "No language had a passing trial.", "", "## Scores by language", ""]
+    out += scores_table(sc) + [""]
+    out += ["## Questions", ""]
+    for a, b in (("go", "rust"), ("javascript", "lua")):
+        if a in sc and b in sc:
+            c = A.compare(A.select(rows, run, a), A.select(rows, run, b), LANGS[a].display, LANGS[b].display)
+            out += compare_lines(f"{LANGS[a].display} or {LANGS[b].display}", c)
+    if base:
+        out += [f"### Against base `{base}`", ""]
+        if A.select(rows, run, "lua") and A.select(rows, base, "lua"):
+            out += compare_lines("Lua gain (this run on Lua minus base on Lua)",
+                                 A.compare(A.select(rows, run, "lua"), A.select(rows, base, "lua"), run, base))
+        if A.select(rows, run, "lua") and A.select(rows, base, "javascript"):
+            out += compare_lines("Tuned Lua vs untuned JavaScript",
+                                 A.compare(A.select(rows, run, "lua"), A.select(rows, base, "javascript"),
+                                           f"{run} Lua", f"{base} JavaScript"))
+        for lang in LANGS:
+            if lang != "lua" and A.select(rows, run, lang) and A.select(rows, base, lang):
+                c = A.compare(A.select(rows, run, lang), A.select(rows, base, lang), run, base)
+                out += [f"- {LANGS[lang].display}: {c['verdict']}, {_gap(c)}"]
+        out += [""]
+    if previous:
+        v = A.compare_versions(mine, A.select(rows, previous), run, previous)
+        out += [f"### Against previous version `{previous}`", "",
+                f"**Overall:** {v['verdict']}. Gap {_gap(v)} over {v['cells']} cells. "
+                f"Cost per passed task: {_f(v['cost_new'], '{:.4f}')} USD, was {_f(v['cost_old'], '{:.4f}')}.", ""]
+        for lang, c in v["per_lang"].items():
+            out += [f"- {LANGS[lang].display}: {c['verdict']}, {_gap(c)}"]
+        out += [""]
+    if panel:
+        prow = [r for r in rows if r["run"] in panel]
+        out += [f"### Nativeness against the panel ({', '.join(panel)})", ""]
+        for lang in sc:
+            n = A.nativeness(rows, run, prow, lang)
+            out += [f"- {LANGS[lang].display}: {n['verdict']}, {_gap(n)}"]
+        out += [""]
+    out += ["---", "", "Generated by `python3 -m lr report`. Do not edit by hand.", ""]
+    return "\n".join(out)
+
+
+def print_scores(rows, runs):
+    for run in runs:
+        sc = A.scores(rows, run)
+        plr = A.path_of_least_resistance(sc)
+        print(f"\n{run}: path of least resistance = {LANGS[plr].display if plr else 'none'}")
+        print("\n".join(scores_table(sc)))
+
+
+def main_compare(rows, a: str, b: str, versions=False):
+    if versions:
+        v = A.compare_versions(A.select(rows, b), A.select(rows, a), b, a)
+        json.dump(v, sys.stdout, indent=1, default=str)
+        print()
+        return
+    (ra, la), (rb, lb) = (x.split(":") for x in (a, b))
+    c = A.compare(A.select(rows, ra, la), A.select(rows, rb, lb), a, b)
+    print("\n".join(compare_lines(f"{a} vs {b}", c)))
+
+
+def write_report(rows, run, **kw) -> Path:
+    path = OUT_DIR / "reports" / f"{run}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(report(rows, run, **kw))
+    return path

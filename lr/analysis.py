@@ -1,0 +1,227 @@
+import json
+import math
+import random
+from collections import defaultdict
+from pathlib import Path
+
+from .langs import LANGS
+from .tasks import OUT_DIR
+
+DRAWS = 10_000
+SEED = 20261205
+LEVEL = 0.95
+
+
+def load_rows(sources: list[str]) -> list[dict]:
+    """Rows from run ids, run directories or trials.jsonl files."""
+    rows = []
+    for s in sources:
+        p = Path(s)
+        if not p.exists():
+            p = OUT_DIR / "runs" / s
+        if p.is_dir():
+            p = p / "trials.jsonl"
+        if not p.exists():
+            raise SystemExit(f"no trial rows at {p}")
+        rows += [json.loads(line) for line in p.read_text().splitlines() if line.strip()]
+    seen, unique = set(), []
+    for r in rows:
+        k = (r["run"], r["task"], r["lang"], r["trial"])
+        if k not in seen:
+            seen.add(k)
+            unique.append(r)
+    return unique
+
+
+def select(rows, run=None, lang=None):
+    return [r for r in rows if (run is None or r["run"] == run) and (lang is None or r["lang"] == lang)]
+
+
+def _mean(xs):
+    xs = [x for x in xs if x is not None]
+    return sum(xs) / len(xs) if xs else None
+
+
+def by_task(rows) -> dict:
+    """Mean pass rate per task, over its trials."""
+    acc = defaultdict(list)
+    for r in rows:
+        acc[r["task"]].append(r["pass"])
+    return {t: sum(v) / len(v) for t, v in acc.items()}
+
+
+def resistance(rows):
+    """All output tokens spent, over the reference tokens of the trials that
+    passed: failed trials add to the top and nothing to the bottom."""
+    bottom = sum(r["ref_tokens"] for r in rows if r["pass"])
+    return sum(r["tokens_output"] for r in rows) / bottom if bottom else math.inf
+
+
+def cost_per_pass(rows):
+    if any(r["cost_usd"] is None for r in rows):
+        return None
+    passes = sum(r["pass"] for r in rows)
+    return sum(r["cost_usd"] for r in rows) / passes if passes else math.inf
+
+
+def score(rows) -> dict:
+    """Aggregates for one run in one language."""
+    tasks = by_task(rows)
+    tiers = defaultdict(list)
+    tier_of = {r["task"]: r["tier"] for r in rows}
+    for t, v in tasks.items():
+        tiers[tier_of[t]].append(v)
+    green = [r["calls_to_green"] for r in rows if r["calls_to_green"] is not None]
+    model_s = sum(r["model_seconds"] for r in rows)
+    return {
+        "tasks": len(tasks), "trials": len(rows),
+        "score": _mean(tasks.values()),
+        "tiers": {k: _mean(v) for k, v in sorted(tiers.items())},
+        "partial": _mean(r["partial"] for r in rows),
+        "first_build": _mean(r["first_build_ok"] for r in rows),
+        "calls_to_green": _mean(green),
+        "lint_clean": _mean(r["lint_clean"] for r in rows),
+        "resistance": resistance(rows),
+        "bytes_resistance": _bytes_resistance(rows),
+        "bloat": _mean(r["bloat"] for r in rows if r["pass"]),
+        "cost_per_pass": cost_per_pass(rows),
+        "model_seconds": _mean(r["model_seconds"] for r in rows),
+        "tokens_per_second": sum(r["tokens_output"] for r in rows) / model_s if model_s else None,
+        "tool_time": _median([r["tool_time"] for r in rows if r["tool_time"] is not None]),
+    }
+
+
+def _bytes_resistance(rows):
+    # The cross-model figure: reference size in bytes is tokenizer-free.
+    bottom = sum(r["ref_bytes"] for r in rows if r["pass"])
+    return sum(r["tokens_output"] for r in rows) / bottom if bottom else math.inf
+
+
+def _median(xs):
+    xs = sorted(xs)
+    if not xs:
+        return None
+    m = len(xs) // 2
+    return xs[m] if len(xs) % 2 else (xs[m - 1] + xs[m]) / 2
+
+
+def scores(rows, run) -> dict:
+    out = {}
+    for lang in LANGS:
+        sel = select(rows, run, lang)
+        if sel:
+            out[lang] = score(sel)
+    return out
+
+
+def path_of_least_resistance(sc: dict):
+    finite = {l: s["resistance"] for l, s in sc.items() if math.isfinite(s["resistance"])}
+    return min(finite, key=finite.get) if finite else None
+
+
+def bootstrap(units: list, families: dict, stat, draws=DRAWS, seed=SEED):
+    """Point estimate and interval of stat(units), resampling whole families
+    with replacement: units in one family are correlated, so the family is the
+    independent sample."""
+    groups = defaultdict(list)
+    for u in units:
+        groups[families[u]].append(u)
+    keys = sorted(groups)
+    point = stat(units)
+    rng = random.Random(seed)
+    vals = []
+    for _ in range(draws):
+        sample = [u for k in rng.choices(keys, k=len(keys)) for u in groups[k]]
+        v = stat(sample)
+        if v is not None and math.isfinite(v):
+            vals.append(v)
+    if not vals:
+        return point, None, None
+    vals.sort()
+    a = (1 - LEVEL) / 2
+    lo = vals[int(a * (len(vals) - 1))]
+    hi = vals[int(math.ceil((1 - a) * (len(vals) - 1)))]
+    return point, lo, hi
+
+
+def verdict(lo, hi, better, worse):
+    if lo is None:
+        return "no data"
+    if lo > 0:
+        return better
+    if hi < 0:
+        return worse
+    return "no detectable difference"
+
+
+def _families(rows):
+    fam = {}
+    for r in rows:
+        if fam.setdefault(r["task"], r["family"]) != r["family"]:
+            raise ValueError(f"task {r['task']} has two families: {fam[r['task']]} and {r['family']}")
+    return fam
+
+
+def compare(a_rows, b_rows, a_name="A", b_name="B") -> dict:
+    """A minus B, paired by task: score gap and cost-per-pass gap."""
+    pa, pb = by_task(a_rows), by_task(b_rows)
+    common = sorted(set(pa) & set(pb))
+    fam = _families(a_rows + b_rows)
+    point, lo, hi = bootstrap(common, fam, lambda ts: sum(pa[t] - pb[t] for t in ts) / len(ts))
+    ta, tb = defaultdict(list), defaultdict(list)
+    for r in a_rows:
+        ta[r["task"]].append(r)
+    for r in b_rows:
+        tb[r["task"]].append(r)
+
+    def cost_gap(ts):
+        ca = cost_per_pass([r for t in ts for r in ta[t]])
+        cb = cost_per_pass([r for t in ts for r in tb[t]])
+        if ca is None or cb is None or not (math.isfinite(ca) and math.isfinite(cb)):
+            return None
+        return ca - cb
+
+    c_point, c_lo, c_hi = bootstrap(common, fam, cost_gap)
+    return {"a": a_name, "b": b_name, "tasks": len(common), "families": len({fam[t] for t in common}),
+            "gap": point, "lo": lo, "hi": hi,
+            "verdict": verdict(lo, hi, f"{a_name} is better", f"{b_name} is better"),
+            "cost_gap": c_point, "cost_lo": c_lo, "cost_hi": c_hi}
+
+
+def compare_versions(new_rows, old_rows, new_name, old_name) -> dict:
+    """New minus old on every cell, paired by (task, language). Cells of one
+    task family share a resampling unit."""
+    pn, po = defaultdict(list), defaultdict(list)
+    for r in new_rows:
+        pn[(r["task"], r["lang"])].append(r["pass"])
+    for r in old_rows:
+        po[(r["task"], r["lang"])].append(r["pass"])
+    cells = sorted(set(pn) & set(po))
+    family_of = _families(new_rows + old_rows)
+    fam = {c: family_of[c[0]] for c in cells}
+
+    def gap(cs):
+        return sum(_mean(pn[c]) - _mean(po[c]) for c in cs) / len(cs)
+
+    point, lo, hi = bootstrap(cells, fam, gap)
+    per_lang = {l: compare(select(new_rows, lang=l), select(old_rows, lang=l), new_name, old_name)
+                for l in LANGS if select(new_rows, lang=l) and select(old_rows, lang=l)}
+    return {"cells": len(cells), "gap": point, "lo": lo, "hi": hi,
+            "verdict": verdict(lo, hi, f"{new_name} is better", f"{old_name} is better"),
+            "cost_new": cost_per_pass(new_rows), "cost_old": cost_per_pass(old_rows), "per_lang": per_lang}
+
+
+def nativeness(rows, run, panel_rows, lang) -> dict:
+    """The run's score in a language minus the panel's mean score in it,
+    paired by task: is this model unusually strong or weak here?"""
+    mine = by_task(select(rows, run, lang))
+    panel_runs = sorted({r["run"] for r in panel_rows})
+    panels = [by_task(select(panel_rows, p, lang)) for p in panel_runs]
+    common = sorted(t for t in mine if all(t in p for p in panels))
+    if not common or not panels:
+        return {"lang": lang, "gap": None, "lo": None, "hi": None, "verdict": "no data"}
+    ref = {t: sum(p[t] for p in panels) / len(panels) for t in common}
+    point, lo, hi = bootstrap(common, _families(rows + panel_rows),
+                              lambda ts: sum(mine[t] - ref[t] for t in ts) / len(ts))
+    return {"lang": lang, "gap": point, "lo": lo, "hi": hi,
+            "verdict": verdict(lo, hi, "stronger than the panel", "weaker than the panel")}

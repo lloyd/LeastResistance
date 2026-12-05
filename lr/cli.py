@@ -43,6 +43,29 @@ def cmd_run(a):
     print(f"{sum(r['pass'] for r in rows)}/{len(rows)} new trials passed; rows in out/runs/{run_id}/trials.jsonl")
 
 
+def cmd_score(a):
+    from .analysis import load_rows
+    from .report import print_scores
+    rows = load_rows(a.runs)
+    print_scores(rows, sorted({r["run"] for r in rows}))
+
+
+def cmd_compare(a):
+    from .analysis import load_rows
+    from .report import main_compare
+    rows = load_rows(sorted({x.split(":")[0] for x in (a.a, a.b)}))
+    main_compare(rows, a.a, a.b, a.versions)
+
+
+def cmd_report(a):
+    from .analysis import load_rows
+    from .report import write_report
+    panel = a.panel.split(",") if a.panel else []
+    extra = [x for x in [a.base, a.previous] if x]
+    rows = load_rows([a.run, *panel, *extra])
+    print(write_report(rows, a.run, panel=panel, base=a.base, previous=a.previous))
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="lr", description="LeastResistance benchmark")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -79,6 +102,23 @@ def main(argv=None):
     sp.add_argument("--trials", type=int, default=5)
     sp.add_argument("--run-id", help="directory under out/runs; rerunning resumes it")
     sp.set_defaults(fn=cmd_run)
+
+    sp = sub.add_parser("score", help="language scores, subtotals, resistance and cost for runs")
+    sp.add_argument("runs", nargs="+", help="run ids, run directories or trials.jsonl files")
+    sp.set_defaults(fn=cmd_score)
+
+    sp = sub.add_parser("compare", help="paired comparison with a bootstrap interval")
+    sp.add_argument("a", help="RUN:LANG, or with --versions the old RUN")
+    sp.add_argument("b", help="RUN:LANG, or with --versions the new RUN")
+    sp.add_argument("--versions", action="store_true", help="new minus old on every cell")
+    sp.set_defaults(fn=cmd_compare)
+
+    sp = sub.add_parser("report", help="write the Markdown report for a run to out/reports/")
+    sp.add_argument("run")
+    sp.add_argument("--panel", help="comma-separated reference-panel runs, for the nativeness index")
+    sp.add_argument("--base", help="base-model run, for fine-tune questions")
+    sp.add_argument("--previous", help="previous-version run")
+    sp.set_defaults(fn=cmd_report)
 
     a = p.parse_args(argv)
     a.fn(a)
