@@ -21,4 +21,11 @@ LeastResistance measures which programming languages a model writes fluently. Ev
 
 ## How it works
 
-Nothing is built yet. Two SOWs are in flight in `wip/`: the harness with tier A, and the analysis of trial rows.
+```
+lr/            the harness, Python 3.13, run as python3 -m lr
+langs/<lang>/  one Dockerfile per language, base image pinned by digest, plus fixed lint config
+wip/           SOWs in flight
+```
+
+- **Languages.** `lr/langs.py` is the table of the seven languages: source file, build manifest, toolchain line for the prompt, and the build, run and lint commands. C and C++ have a second, sanitizer build used for grading.
+- **Environment.** `python3 -m lr images` builds `lr-<lang>` images from `langs/`. `lr/sandbox.py` runs commands either in a per-trial container (`docker`: no network, 4 vCPU, 8 GB, workspace mounted at `/work`) or on the host (`local`: for development only, no isolation or pinning).
