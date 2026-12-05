@@ -132,9 +132,10 @@ line's characters from 1.
   is an identifier.
 - A symbol: `,` `(` `)` `*` `+` `-` `/` `%` `=` `!=` `<` `<=` `>` `>=`.
 
-Anything else is an error too. At the first error print
-`error at C: bad token`, where C is the column of the error's first
-character (the opening `'`, the first digit), and go on with the next line.
+Anything else is an error too. The whole line is split before the grammar
+below applies, so a line with an error in its tokens prints only
+`error at C: bad token` for the first one, where C is the column of the
+error's first character (the opening `'`, the first digit).
 
 ### Grammar
 

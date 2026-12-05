@@ -23,8 +23,8 @@ static void die(const char *what, int st) {
     exit(1);
 }
 
-static void *grow(void *p, size_t n, size_t size) {
-    void *q = realloc(p, (n ? n : 1) * size);
+static void *grow(void *p, size_t n, size_t width) {
+    void *q = realloc(p, (n ? n : 1) * width);
     if (!q) die("realloc", 0);
     return q;
 }
@@ -275,7 +275,7 @@ static int list_workouts(int64_t athlete, liftlog_workout **items, size_t *n) {
     return LIFTLOG_OK;
 }
 
-static bool contains(const int64_t *xs, size_t n, int64_t x) {
+static bool has_id(const int64_t *xs, size_t n, int64_t x) {
     for (size_t i = 0; i < n; i++) {
         if (xs[i] == x) return true;
     }
@@ -318,7 +318,7 @@ static void refresh(void) {
         }
         for (size_t j = 0; j < nlisted; j++) {
             const liftlog_workout *w = &listed[j];
-            if (contains(indexed, nindexed, w->id)) {
+            if (has_id(indexed, nindexed, w->id)) {
                 char nkey[KEY_LEN];
                 snprintf(key, sizeof key, "d:%" PRId64, w->id);
                 snprintf(nkey, sizeof nkey, "n:%" PRId64, w->id);
@@ -366,7 +366,7 @@ static void refresh(void) {
     int64_t *unknown = NULL;
     size_t nunknown = 0;
     for (size_t i = 0; i < nsets; i++) {
-        bool known = contains(unknown, nunknown, sets[i].exercise);
+        bool known = has_id(unknown, nunknown, sets[i].exercise);
         for (size_t k = ks_lower(&keys, "ex:"); !known && k < keys.n && has_prefix(keys.items[k].key, "ex:"); k++) {
             known = keys.items[k].value == sets[i].exercise;
         }
@@ -376,18 +376,18 @@ static void refresh(void) {
         }
     }
     if (nunknown) qsort(unknown, nunknown, sizeof *unknown, cmp_int64);
-    liftlog_exercise found[EX_BATCH];
+    liftlog_exercise fetched[EX_BATCH];
     for (size_t i = 0; i < nunknown; i += EX_BATCH) {
         const int64_t *ids = unknown + i;
         int64_t n = (int64_t)(nunknown - i < EX_BATCH ? nunknown - i : EX_BATCH);
         int64_t got = 0;
         int st;
-        while (again(st = liftlog_@@ll_exercises_get_many(site, «token, ids, n», found, &got))) {
+        while (again(st = liftlog_@@ll_exercises_get_many(site, «token, ids, n», fetched, &got))) {
         }
         if (st != LIFTLOG_OK) die("exercises_get_many", st);
         for (int64_t k = 0; k < got; k++) {
-            snprintf(key, sizeof key, "ex:%s", found[k].name);
-            ks_set(&want, key, found[k].id);
+            snprintf(key, sizeof key, "ex:%s", fetched[k].name);
+            ks_set(&want, key, fetched[k].id);
         }
     }
     for (size_t i = 0; i < nsets; i++) {

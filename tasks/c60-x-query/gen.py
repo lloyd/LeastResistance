@@ -504,7 +504,7 @@ def check(q):
                 raise QueryError(col, f"ungrouped attribute {name}")
             return attrs[name]
         if kind == "agg":
-            fn, arg, col = e[1], e[2], e[3]
+            arg, col = e[2], e[3]
             t = walk(arg, where, True, aggs_ok) if arg is not None else "int"
             if not aggs_ok or in_agg:
                 raise QueryError(col, "misplaced aggregate")
