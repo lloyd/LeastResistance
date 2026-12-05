@@ -628,9 +628,11 @@ static const char *fault(liftlog_client *c, const char *op) {
         COPY(t->op, op);
     }
     t->n++;
+    const char *kind = "";
+    /* A later fixture line for the same call overrides an earlier one. */
     for (size_t i = 0; i < c->faults.n; i++)
-        if (strcmp(c->faults.v[i].op, op) == 0 && c->faults.v[i].n == t->n) return c->faults.v[i].kind;
-    return "";
+        if (strcmp(c->faults.v[i].op, op) == 0 && c->faults.v[i].n == t->n) kind = c->faults.v[i].kind;
+    return kind;
 }
 
 static int64_t new_id(liftlog_client *c) { return c->next_id++; }

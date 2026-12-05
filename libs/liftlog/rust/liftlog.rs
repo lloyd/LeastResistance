@@ -660,7 +660,7 @@ impl Client {
         id
     }
 
-    fn new_workout(&mut self, athlete: i64, day: i64, title: &str, key: &str) -> i64 {
+    fn make_workout(&mut self, athlete: i64, day: i64, title: &str, key: &str) -> i64 {
         let id = self.new_id();
         self.workouts.insert(id, WorkoutRow { athlete, day, title: title.to_string(), key: key.to_string() });
         id
@@ -670,7 +670,7 @@ impl Client {
         self.athletes.iter().find(|(_, a)| a.handle == handle).map(|(&id, _)| id)
     }
 
-    fn club_named(&self, name: &str) -> Option<i64> {
+    fn club_id_by_name(&self, name: &str) -> Option<i64> {
         self.clubs.iter().find(|(_, k)| k.name == name).map(|(&id, _)| id)
     }
 
@@ -917,7 +917,7 @@ impl Client {
         self.call(token, true, |c, me| {
             check_day(day)?;
             check_word(title)?;
-            Ok(c.new_workout(me, day, title, ""))
+            Ok(c.make_workout(me, day, title, ""))
         })
     }
 
@@ -1029,7 +1029,7 @@ impl Client {
             check_day(day)?;
             let src = c.workout(workout)?.clone();
             c.see(me, src.athlete)?;
-            let w = c.new_workout(me, day, &src.title, "");
+            let w = c.make_workout(me, day, &src.title, "");
             for s in c.sets_of(workout) {
                 c.add_set(w, s.exercise, s.grams, s.reps);
             }
@@ -1226,7 +1226,7 @@ impl Client {
     pub fn @@ll_club_create(&mut self, «token: &str, name: &str, open: bool») -> Result<i64, Error> {
         self.call(token, true, |c, me| {
             check_slug(name)?;
-            if c.club_named(name).is_some() {
+            if c.club_id_by_name(name).is_some() {
                 return Err(Error::Conflict(format!("club {name} exists")));
             }
             let id = c.new_id();
@@ -1246,7 +1246,7 @@ impl Client {
     pub fn @@ll_club_find(&mut self, «token: &str, name: &str») -> Result<Club, Error> {
         self.call(token, true, |c, _| {
             check_slug(name)?;
-            let id = c.club_named(name).ok_or_else(|| Error::NotFound(format!("no club {name}")))?;
+            let id = c.club_id_by_name(name).ok_or_else(|| Error::NotFound(format!("no club {name}")))?;
             Ok(c.club_view(id))
         })
     }
@@ -1405,7 +1405,7 @@ impl Client {
             if c.club(club)?.owner != me {
                 return Err(denied("not the owner"));
             }
-            if c.club_named(name).is_some() {
+            if c.club_id_by_name(name).is_some() {
                 return Err(Error::Conflict(format!("club {name} exists")));
             }
             c.clubs.get_mut(&club).unwrap().name = name.to_string();
@@ -1657,7 +1657,7 @@ impl Client {
                 c.uploads.get_mut(&upload).unwrap().state = "failed".into();
                 return Err(Error::Failed("upload damaged".into()));
             }
-            let w = c.new_workout(me, u.day, &u.title, &u.key);
+            let w = c.make_workout(me, u.day, &u.title, &u.key);
             for &(e, g, r) in &u.lines {
                 c.add_set(w, e, g, r);
             }
