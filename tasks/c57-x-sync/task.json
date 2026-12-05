@@ -1,0 +1,1 @@
+{"id": "c57-x-sync", "tier": "C", "family": "cross", "libs": ["liftlog", "ledger"], "title": "liftlog + ledger: book training load exactly once"}
