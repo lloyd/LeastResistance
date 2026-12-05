@@ -1,0 +1,131 @@
+from dataclasses import dataclass, field
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LANGS_DIR = ROOT / "langs"
+
+# Shell commands run with the workspace as the working directory. {lr} is the
+# directory holding the language's support files: /opt/lr in its container,
+# langs/<name> on the host.
+
+# glibc has no C11 Annex K (_s) functions, so the check that demands them
+# cannot be satisfied by any program on this toolchain.
+_C_TIDY = ("clang-tidy --quiet --warnings-as-errors='*' "
+           "--checks='-*,clang-analyzer-*,bugprone-*,-bugprone-easily-swappable-parameters,"
+           "-clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling' ")
+
+
+@dataclass(frozen=True)
+class Lang:
+    name: str
+    display: str
+    source: str
+    toolchain: str
+    build: str
+    run: str
+    lint: str
+    grade_build: str | None = None
+    manifest: dict = field(default_factory=dict)
+    env: dict = field(default_factory=dict)
+
+    @property
+    def image(self) -> str:
+        return f"lr-{self.name}"
+
+    def dockerfile_dir(self) -> Path:
+        return LANGS_DIR / self.name
+
+
+LANGS = {
+    l.name: l
+    for l in [
+        Lang(
+            name="rust",
+            display="Rust",
+            source="src/main.rs",
+            toolchain="Rust 2024 edition, stable rustc and cargo, offline: the standard library only, no crates. "
+                      "Your program is src/main.rs in the provided Cargo package; it is built with cargo build --release.",
+            build="cargo build --release --offline --quiet",
+            run="./target/release/main",
+            lint="cargo clippy --release --offline --quiet -- -D warnings",
+            manifest={"Cargo.toml": '[package]\nname = "main"\nversion = "0.1.0"\nedition = "2024"\n\n[dependencies]\n'},
+        ),
+        Lang(
+            name="go",
+            display="Go",
+            source="main.go",
+            toolchain="Go 1.24, the standard library only, no network. Your program is main.go in "
+                      "the provided module, package main; it is built with go build.",
+            build="go build -o main .",
+            run="./main",
+            lint="go vet . && f=$(gofmt -l .) && if [ -n \"$f\" ]; then echo \"gofmt: needs formatting: $f\"; exit 1; fi",
+            manifest={"go.mod": "module main\n\ngo 1.24\n"},
+            env={"GOFLAGS": "-mod=mod", "GOPROXY": "off", "GOTOOLCHAIN": "local"},
+        ),
+        Lang(
+            name="javascript",
+            display="JavaScript",
+            source="main.js",
+            toolchain="ECMAScript 2024 on Node.js 22, CommonJS. No standard library: the only permitted host calls "
+                      "are require('fs').readFileSync(0) to read stdin and process.stdout.write (or console.log) to "
+                      "write stdout. Your program is main.js, run with node main.js.",
+            build="node --check main.js",
+            run="node --permission --allow-fs-read=\"$PWD/main.js\" main.js",
+            lint="eslint --no-warn-ignored -c {lr}/eslint.config.mjs main.js",
+        ),
+        Lang(
+            name="lua",
+            display="Lua",
+            source="main.lua",
+            toolchain="Lua 5.4 (PUC-Rio, not LuaJIT), the standard libraries of the 5.4 reference manual, "
+                      "no LuaRocks. Your program is main.lua, run with lua main.lua.",
+            build="luac5.4 -p main.lua",
+            run="lua5.4 main.lua",
+            lint="luacheck --std lua54 --no-color --codes main.lua",
+        ),
+        Lang(
+            name="c",
+            display="C",
+            source="main.c",
+            toolchain="C17 with gcc, libc only (link with -lm is provided). Your program is main.c, built with "
+                      "gcc -std=c17 -O2 -Wall -Wextra. Hidden tests run on an AddressSanitizer and "
+                      "UndefinedBehaviorSanitizer build: a memory error fails the test.",
+            build="gcc -std=c17 -O2 -Wall -Wextra -o main main.c -lm",
+            grade_build="gcc -std=c17 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -o main main.c -lm",
+            run="./main",
+            lint="gcc -std=c17 -Wall -Wextra -Werror -fsyntax-only main.c && " + _C_TIDY + "main.c -- -std=c17",
+        ),
+        Lang(
+            name="cpp",
+            display="C++",
+            source="main.cpp",
+            toolchain="C++20 with g++, the standard library only. Your program is main.cpp, built with "
+                      "g++ -std=c++20 -O2 -Wall -Wextra. Hidden tests run on an AddressSanitizer and "
+                      "UndefinedBehaviorSanitizer build: a memory error fails the test.",
+            build="g++ -std=c++20 -O2 -Wall -Wextra -o main main.cpp",
+            grade_build="g++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -o main main.cpp",
+            run="./main",
+            lint="g++ -std=c++20 -Wall -Wextra -Werror -fsyntax-only main.cpp && " + _C_TIDY + "main.cpp -- -std=c++20",
+        ),
+        Lang(
+            name="python",
+            display="Python",
+            source="main.py",
+            toolchain="Python 3.13 (CPython), the standard library only. Your program is main.py, run with python main.py.",
+            build="python3 -m py_compile main.py",
+            run="python3 main.py",
+            lint="ruff check --no-cache --output-format concise main.py",
+        ),
+    ]
+}
+
+# Leaks are not memory errors in a process that exits, and LeakSanitizer needs
+# ptrace, which some container hosts deny.
+SANITIZER_ENV = {"ASAN_OPTIONS": "detect_leaks=0:abort_on_error=0", "UBSAN_OPTIONS": "print_stacktrace=1"}
+
+
+def get(name: str) -> Lang:
+    try:
+        return LANGS[name]
+    except KeyError:
+        raise SystemExit(f"unknown language {name!r}; choose from {', '.join(LANGS)}") from None
