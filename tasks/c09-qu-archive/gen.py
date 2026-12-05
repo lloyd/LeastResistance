@@ -13,7 +13,7 @@ register yeast 7 g
 jam salt 1
 jam tank_a 3
 jam yeast 2
-series shelf_log
+series pantry_log
 reading 1 kg
 reading 4 kg
 """
@@ -87,16 +87,16 @@ def _lines(*xs):
 
 def public():
     return [
-        _case(_lines("archive shelf_log kg", "flour", "sugar", "salt", "spare", "yeast")),
+        _case(_lines("archive pantry_log kg", "flour", "sugar", "salt", "spare", "yeast")),
         _case(_lines("archive tanks l", "tank*", "oil", "ghost", "Oil", "zz*")),
-        _case(_lines("archive shelf_log g", "yeast", "yeast", "tank_a", "sugar", "*")),
-        _case(_lines("archive shelf_log l", "oil", "flour", "widget*")),
+        _case(_lines("archive pantry_log g", "yeast", "yeast", "tank_a", "sugar", "*")),
+        _case(_lines("archive pantry_log l", "oil", "flour", "widget*")),
         _case(_lines("archive anything furlong", "flour", "oil")),
     ]
 
 
 _DIMS = {"length": ["m", "km", "cm", "mm", "in", "ft"], "mass": ["g", "kg", "mg"],
-         "volume": ["ml", "cl", "l"], "time": ["s", "min", "h", "ms"]}
+         "liquid": ["ml", "cl", "l"], "time": ["s", "min", "h", "ms"]}
 _STEMS = ["tank", "bin", "jar", "log", "cell", "slot", "box", "run"]
 
 

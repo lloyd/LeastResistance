@@ -37,6 +37,7 @@ std::string clean(pulse::Client &client, std::int64_t sub) {
             moved = client.@@pu_redrive(«sub»);
             done = true;
         } catch (const pulse::Retryable &) {
+            done = false;
         }
     }
     const std::int64_t purged = !done || *failed > 0 ? client.@@pu_purge(«sub») : 0;

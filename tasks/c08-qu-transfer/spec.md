@@ -43,7 +43,7 @@ These use the store in `quant_fixture.txt`.
 
 Input:
 ```
-bank shelf 1 kg; shelf bin 500 g
+bank rack 1 kg; rack bin 500 g
 jug mug 1 l
 mug jug 250 ml; jug cask 3 l
 ```
@@ -58,8 +58,8 @@ bin = 0 g
 cask = 20 l
 jug = 1 l
 mug = 5 cup
+rack = 3 kg
 safe = 100 kg
-shelf = 3 kg
 tape = 30 m
 vault = 999999990 g
 ```
@@ -71,7 +71,7 @@ bin safe 1 g
 tape bank 1 m
 cask jug 30 l
 bank bin 1 kg; bin ghost 1 kg
-bank bin 2 kg; bin shelf 2 kg; shelf bank 5 kg
+bank bin 2 kg; bin rack 2 kg; rack bank 5 kg
 ```
 
 Output:
@@ -87,8 +87,8 @@ bin = 0 g
 cask = 20 l
 jug = 2 l
 mug = 1 cup
+rack = 0 kg
 safe = 100 kg
-shelf = 0 kg
 tape = 30 m
 vault = 999999990 g
 ```
@@ -118,8 +118,8 @@ bin = 0 g
 cask = 20 l
 jug = 2 l
 mug = 1 cup
+rack = 3 kg
 safe = 100 kg
-shelf = 3 kg
 tape = 30 m
 vault = 999997000 g
 ```

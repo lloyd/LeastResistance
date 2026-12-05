@@ -10,14 +10,14 @@ local MAX_UNITS = 256
 local MAX_READINGS = 10000
 local MODES = { floor = true, ceil = true, nearest = true, exact = true }
 
-local BUILTIN_DIMENSIONS = { length = "m", mass = "g", time = "s", volume = "ml" }
+local BUILTIN_DIMENSIONS = { length = "m", mass = "g", time = "s", liquid = "ml" }
 local BUILTIN_UNITS = {
   m = { "length", 1, 1 }, km = { "length", 1000, 1 }, cm = { "length", 1, 100 },
   mm = { "length", 1, 1000 }, ["in"] = { "length", 127, 5000 }, ft = { "length", 381, 1250 },
   yd = { "length", 1143, 1250 },
   g = { "mass", 1, 1 }, kg = { "mass", 1000, 1 }, mg = { "mass", 1, 1000 },
   s = { "time", 1, 1 }, ms = { "time", 1, 1000 }, min = { "time", 60, 1 }, h = { "time", 3600, 1 },
-  ml = { "volume", 1, 1 }, cl = { "volume", 10, 1 }, l = { "volume", 1000, 1 },
+  ml = { "liquid", 1, 1 }, cl = { "liquid", 10, 1 }, l = { "liquid", 1000, 1 },
 }
 
 local function is_int(v) return math.type(v) == "integer" end

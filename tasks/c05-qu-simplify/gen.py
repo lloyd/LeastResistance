@@ -5,7 +5,7 @@ from lr.libs import oracle
 FIXTURE = """capacity 100
 dimension data B
 unit KiB data 1024 1
-unit cup volume 250 1
+unit cup liquid 250 1
 unit ct mass 1 5
 unit dm length 1 10
 unit hand length 127 1250
@@ -71,12 +71,12 @@ def public():
     ]
 
 
-_UNIT_NAMES = ["pace", "rod", "span", "cubit", "chain", "link", "stone", "dram", "grain", "tick", "beat",
-               "shot", "pint", "gill", "Mx", "Qq", "ZZ", "nib", "bit", "word", "page", "blk", "u1", "Rk_2"]
+_UNIT_NAMES = ["pace", "rod", "cubit", "chain", "link", "stone", "dram", "grain", "tick", "beat",
+               "shot", "pint", "gill", "Mx", "Qq", "ZZ", "nib", "bit", "word", "blk", "u1", "Rk_2"]
 _DIM_NAMES = ["data", "count", "angle", "charge", "money", "light"]
-_BUILTIN = {"length": "m", "mass": "g", "time": "s", "volume": "ml"}
+_BUILTIN = {"length": "m", "mass": "g", "time": "s", "liquid": "ml"}
 _BUILTIN_UNITS = {"length": ["m", "km", "cm", "mm", "in", "ft", "yd"], "mass": ["g", "kg", "mg"],
-                  "time": ["s", "ms", "min", "h"], "volume": ["ml", "cl", "l"]}
+                  "time": ["s", "ms", "min", "h"], "liquid": ["ml", "cl", "l"]}
 
 
 def _fraction(rng):

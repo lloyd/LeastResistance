@@ -15,10 +15,17 @@ before it returns, whether it succeeds or fails.
 
 A quantity is a value with two fields, `amount` (an integer) and `unit` (a
 unit name). Build one yourself or with @@qu_make; the library checks every
-quantity it is given. In Python, JavaScript and C++ it is the class
-`Quantity` (`quant.Quantity(amount, unit)`); in Rust and Go the struct
-`Quantity` with fields `amount`/`unit` (Go: `Amount`/`Unit`); in C the struct
-`quant_qty`, passed by value; in Lua a table `{amount = 5, unit = "km"}`.
+quantity it is given. Its type in each language:
+
+- Python: class `quant.Quantity(amount, unit)`, comparable with `==`.
+- JavaScript: class `new quant.Quantity(amount, unit)`; `amount` is a Number.
+- C++: struct `quant::Quantity`, built with `quant::Quantity(amount, unit)`.
+- Rust: struct `Quantity { amount: i64, unit: String }`, also
+  `Quantity::new(amount, unit)` with `unit: &str`.
+- Go: struct `Quantity{Amount int64, Unit string}`.
+- C: `quant_qty`, a struct with `int64_t amount` and `char unit[17]`,
+  passed and returned by value.
+- Lua: a table `{amount = 5, unit = "km"}`.
 
 An amount is an integer from -10^9 to 10^9 inclusive. Any argument amount
 outside that range is `invalid`; any result outside it fails with `overflow`.
@@ -36,9 +43,9 @@ Built in, and never removable:
 | dimension | base | other units |
 |---|---|---|
 | length | m (1/1) | km 1000/1, cm 1/100, mm 1/1000, in 127/5000, ft 381/1250, yd 1143/1250 |
+| liquid | ml (1/1) | cl 10/1, l 1000/1 |
 | mass | g (1/1) | kg 1000/1, mg 1/1000 |
 | time | s (1/1) | ms 1/1000, min 60/1, h 3600/1 |
-| volume | ml (1/1) | cl 10/1, l 1000/1 |
 
 The store may hold more dimensions and units. There are at most 64
 dimensions and 256 units in all.

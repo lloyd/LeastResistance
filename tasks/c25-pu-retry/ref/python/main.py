@@ -51,7 +51,7 @@ def main():
                 out.append(f"{sub} on {target} {state}")
             elif op == "publish":
                 source, value = a[0], int(a[1])
-                eid, k = retried(lambda: client.@@pu_publish(«source, value»))
+                eid, k = retried(lambda source=source, value=value: client.@@pu_publish(«source, value»))
                 out.append(f"published {eid} tries {k}")
             elif op == "at":
                 client.@@pu_schedule(«a[0], int(a[1]), int(a[2])»)
@@ -69,7 +69,7 @@ def main():
                 out.append(f"now {client.@@pu_now()}")
             elif op == "redrive":
                 sub = int(a[0])
-                moved, k = retried(lambda: client.@@pu_redrive(«sub»))
+                moved, k = retried(lambda sub=sub: client.@@pu_redrive(«sub»))
                 out.append(f"redriven {sub} moved {moved} tries {k}")
             elif op == "nack":
                 client.@@pu_nack(«int(a[0]), int(a[1])»)

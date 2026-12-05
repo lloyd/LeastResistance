@@ -1,14 +1,14 @@
 from lr.libs import oracle
 
 FIXTURE = """capacity 100
-unit cup volume 250 1
+unit cup liquid 250 1
 register bank 5000 g
 register bin 0 g
 register cask 20 l
 register jug 2 l
 register mug 1 cup
 register safe 100 kg sealed
-register shelf 3 kg
+register rack 3 kg
 register tape 30 m
 register vault 999999990 g
 """
@@ -62,21 +62,21 @@ def _lines(*xs):
 
 def public():
     return [
-        _case(_lines("bank shelf 1 kg; shelf bin 500 g", "jug mug 1 l", "mug jug 250 ml; jug cask 3 l")),
+        _case(_lines("bank rack 1 kg; rack bin 500 g", "jug mug 1 l", "mug jug 250 ml; jug cask 3 l")),
         _case(_lines("safe bin 1 kg", "bin safe 1 g", "tape bank 1 m", "cask jug 30 l",
-                     "bank bin 1 kg; bin ghost 1 kg", "bank bin 2 kg; bin shelf 2 kg; shelf bank 5 kg")),
+                     "bank bin 1 kg; bin ghost 1 kg", "bank bin 2 kg; bin rack 2 kg; rack bank 5 kg")),
         _case(_lines("bank bin 2000000000 g", "bank Bin 1 g", "bank bin 1 furlong", "cask jug 1 cl",
                      "cask jug 15 l; jug cask 999999999 ml", "bank vault 1 kg", "bank vault 10 g; vault bank 3 kg")),
         _case(_lines("bin bank 0 g", "bank bank 5 kg", "jug mug 2 l; mug cask 12 cup; cask jug 1 l",
-                     "shelf bin 3 kg; bin bank 3000 g; bank tape 1 g")),
-        _case(_lines(*[f"bank bin {k} g; bin shelf {k} g" for k in (1000, 7, 2000, 1500, 500)])),
+                     "rack bin 3 kg; bin bank 3000 g; bank tape 1 g")),
+        _case(_lines(*[f"bank bin {k} g; bin rack {k} g" for k in (1000, 7, 2000, 1500, 500)])),
     ]
 
 
-_NAMES = ["bank", "bin", "cask", "jug", "mug", "safe", "shelf", "tape", "vault", "pot", "tray", "drum", "keg", "box",
+_NAMES = ["bank", "bin", "cask", "jug", "mug", "safe", "rack", "tape", "vault", "pot", "tray", "drum", "keg", "box",
           "crate", "vat", "tub", "a1", "z_9"]
 _DIMS = {"length": ["m", "km", "cm", "mm", "in", "ft"], "mass": ["g", "kg", "mg"],
-         "volume": ["ml", "cl", "l", "cup"], "time": ["s", "min", "h"]}
+         "liquid": ["ml", "cl", "l", "cup"], "time": ["s", "min", "h"]}
 _SIZE = {"m": 1000, "km": 1000000, "cm": 10, "mm": 1, "in": 25.4, "ft": 304.8, "g": 1000, "kg": 1000000, "mg": 1,
          "ml": 1, "cl": 10, "l": 1000, "cup": 250, "s": 1, "min": 60, "h": 3600}
 
@@ -109,7 +109,7 @@ def hidden(rng):
         many = k >= 34
         names = [f"r{i:03d}" for i in range(rng.randint(100, 260))] if many else rng.sample(_NAMES, rng.randint(3, 12))
         regs = {}
-        lines = [f"capacity {300 if many else 100}", "unit cup volume 250 1"]
+        lines = [f"capacity {300 if many else 100}", "unit cup liquid 250 1"]
         for name in sorted(names):
             d = rng.choice(sorted(_DIMS))
             if rng.random() < 0.6 and regs:
