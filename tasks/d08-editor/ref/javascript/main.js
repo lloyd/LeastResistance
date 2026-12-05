@@ -5,8 +5,10 @@ const data = require('fs').readFileSync(0);
 // touches. The text after the cursor is kept reversed, its first character last.
 let left = new Uint8Array(1 << 16);
 let right = new Uint8Array(1 << 16);
+let out = new Uint8Array(1 << 16);
 let nl = 0;
 let nr = 0;
+let no = 0;
 
 function grown(a, need) {
   let cap = a.length;
@@ -25,7 +27,6 @@ function readInt() {
 
 const q = readInt();
 pos++;
-const chunks = [];
 for (let n = 0; n < q; n++) {
   const cmd = data[pos];
   pos += 2;
@@ -54,15 +55,14 @@ for (let n = 0; n < q; n++) {
     nr -= Math.min(k, nr);
   } else {
     k = Math.min(k, nr);
-    const line = Buffer.allocUnsafe(k + 1);
-    for (let j = 0; j < k; j++) line[j] = right[nr - 1 - j];
-    line[k] = 10;
-    chunks.push(line);
+    if (no + k + 1 > out.length) out = grown(out, no + k + 1);
+    for (let j = 0; j < k; j++) out[no++] = right[nr - 1 - j];
+    out[no++] = 10;
   }
 }
-const text = Buffer.allocUnsafe(nl + nr + 1);
-text.set(left.subarray(0, nl));
-for (let j = 0; j < nr; j++) text[nl + j] = right[nr - 1 - j];
-text[nl + nr] = 10;
-chunks.push(text);
-process.stdout.write(Buffer.concat(chunks));
+if (no + nl + nr + 1 > out.length) out = grown(out, no + nl + nr + 1);
+out.set(left.subarray(0, nl), no);
+no += nl;
+for (let j = nr - 1; j >= 0; j--) out[no++] = right[j];
+out[no++] = 10;
+process.stdout.write(out.subarray(0, no));

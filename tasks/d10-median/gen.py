@@ -47,7 +47,7 @@ def fmt(lines):
 def script(rng, q, values, p_query, p_remove):
     """values yields the next value to add; queries and removals only when non-empty."""
     lines, m = [], 0
-    while len(lines) < q - 1:
+    while len(lines) < q - 2:
         r = rng.random()
         if m and r < p_query:
             lines.append("?")

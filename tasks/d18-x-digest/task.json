@@ -1,0 +1,1 @@
+{"id": "d18-x-digest", "tier": "D", "family": "cross", "libs": ["pulse", "docweave", "kvtape"], "title": "pulse + docweave + kvtape: windowed event reports that resume"}
