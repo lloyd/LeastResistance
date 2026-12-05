@@ -24,8 +24,13 @@ LeastResistance measures which programming languages a model writes fluently. Ev
 ```
 lr/            the harness, Python 3.13, run as python3 -m lr
 langs/<lang>/  one Dockerfile per language, base image pinned by digest, plus fixed lint config
+tasks/<id>/    task.json, spec.md (the prompt), gen.py (tests and oracle), ref/<lang>/ (reference solutions)
 wip/           SOWs in flight
 ```
 
 - **Languages.** `lr/langs.py` is the table of the seven languages: source file, build manifest, toolchain line for the prompt, and the build, run and lint commands. C and C++ have a second, sanitizer build used for grading.
 - **Environment.** `python3 -m lr images` builds `lr-<lang>` images from `langs/`. `lr/sandbox.py` runs commands either in a per-trial container (`docker`: no network, 4 vCPU, 8 GB, workspace mounted at `/work`) or on the host (`local`: for development only, no isolation or pinning).
+- **Tasks.** Tier A has ten tasks, `a01-hello` to `a10-heap`. Each `gen.py` defines `public()` (5 fixed cases), `hidden(rng)` (30 to 100 cases) and `solve(input)`, the oracle that produces every expected output. The three worked examples in each `spec.md` are checked against the oracle.
+- **Tests.** `python3 -m lr gen` generates the hidden tests into `out/tests/`, keyed by `LR_SEED` (default `dev`; a release uses a private seed). Generated tests are never committed.
+- **Verification.** `python3 -m lr verify` lints every reference solution and grades it on all public and hidden cases (`lr/verify.py`). All 70 cells pass and lint clean in the docker backend.
+- **Grading.** `lr/grade.py` copies a workspace into a fresh sandbox, runs the grading build, then each case with a 10 s timeout; a case passes on exit code 0 and byte-identical stdout.
