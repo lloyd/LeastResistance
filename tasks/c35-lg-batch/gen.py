@@ -95,7 +95,7 @@ def random_book(rng, entries=None, extra_currencies=None, leaves=None, fx=True, 
                 amt = rng.randint(100, 200000)
                 got = c.lg_convert(a, q, amt)
                 if 0 < got <= 10**9:
-                    seqs.append(b.post(date, key, "exchange", (src, -amt), (f"fx_{a.lower()}", amt),
+                    seqs.append(b.post(date, key, "swap", (src, -amt), (f"fx_{a.lower()}", amt),
                                        (f"fx_{q.lower()}", -got), (dst, got)))
                     continue
         if r < 0.3 and len(codes) > 1:
@@ -152,7 +152,7 @@ def _default_book():
     b.post(20260115, "pay:0115", "salary", ("assets:bank", 320000), ("income:salary", -320000))
     b.post(20260120, "", "atm", ("assets:cash", 20000), ("assets:bank", -20000))
     b.post(20260121, "", "coffee", ("expenses:food", 45), ("assets:cash", -45))
-    b.post(20260203, "fx:0203", "exchange", ("assets:bank", -50000), ("fx_usd", 50000), ("fx_eur", -46085),
+    b.post(20260203, "fx:0203", "swap", ("assets:bank", -50000), ("fx_usd", 50000), ("fx_eur", -46085),
            ("euro:bank", 46085))
     b.post(20260210, "card:0210", "train", ("expenses:travel", 12350), ("liabilities:card", -12350))
     c.lg_reverse(9, "card:0210:rev", 20260212)

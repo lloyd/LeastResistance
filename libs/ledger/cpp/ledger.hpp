@@ -237,7 +237,7 @@ class Client {
         return 0;
     }
 
-    std::int64_t reversal_of(std::int64_t seq) const {
+    std::int64_t find_reversal(std::int64_t seq) const {
         for (const auto &e : entries_)
             if (e.reverses == seq) return e.seq;
         return 0;
@@ -630,7 +630,7 @@ class Client {
             const auto &e = entry_of(seq);
             if (date < e.date) throw Invalid("a reversal cannot predate its entry");
             if (periods_.count(date / 100)) throw Closed("period " + std::to_string(date / 100) + " is closed");
-            if (reversal_of(seq)) throw Conflict("entry " + std::to_string(seq) + " is already reversed");
+            if (find_reversal(seq)) throw Conflict("entry " + std::to_string(seq) + " is already reversed");
             any_closed(e.lines);
             auto memo = e.memo;
             detail::Lines lines;
@@ -678,7 +678,7 @@ class Client {
     std::int64_t @@lg_entry_reversed_by(«std::int64_t seq») {
         return run([&] {
             entry_of(seq);
-            return reversal_of(seq);
+            return find_reversal(seq);
         });
     }
 
