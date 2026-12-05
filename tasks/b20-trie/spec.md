@@ -10,7 +10,7 @@ The trie stores a set of distinct words. It has a root node for the empty prefix
 
 Words are ordered lexicographically by letter: a word comes before every longer word it is a prefix of, so `ban` < `banana` < `band`.
 
-When words are removed, every node that is no longer a prefix of any stored word is removed too, so the node count always follows the definition above.
+When words are removed, by `delete` or `prune`, every node that is no longer a prefix of any stored word is removed too, so the node count always follows the definition above. This includes nodes above the removed words: if `abc` is the only stored word, `prune ab` leaves only the root, not the nodes `a` and `ab`.
 
 ## Input
 
@@ -109,7 +109,7 @@ dump
 prune
 delete a
 insert zz
-prune
+prune zz
 nodes
 dump
 ```

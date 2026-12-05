@@ -35,10 +35,13 @@ line that is not one of its items or rows, and at `end`, which also closes
 every section and commits the document.
 
 TEXT is marked up with `*bold*`, `_italic_` and `` `code` ``. Scan it from
-the left: a `*`, `_` or `` ` `` starts a styled span when the same character
-appears again later with at least one character in between; the span holds
-the text up to that next occurrence, taken literally, and scanning resumes
-after it. Any other marker character is plain text. Each maximal stretch of
+the left. At a `*`, `_` or `` ` ``, look only at the very next occurrence of
+the same character: if there is one and at least one character lies between
+the two, they enclose a styled span holding the text between them, taken
+literally, and scanning resumes after the closing one. Otherwise (no later
+occurrence, or the next one directly follows) the marker is plain text and
+scanning goes on with the character after it, so in `**a*` the first `*` is
+plain and `*a*` is bold. Any other marker character is plain text. Each maximal stretch of
 plain text is one plain span. Add a paragraph, item or cell that comes out as
 a single plain span with @@dw_para, @@dw_item or @@dw_cell; open and close
 the others and add their spans one by one.
@@ -112,11 +115,12 @@ Both 2*3 and a_b stay plain.
 end
 doc odd
 # Odd
+**Odd* one out
 end
 ```
 
 Output:
 ```
 odd: invalid at line 3
-odd: 1 nodes
+odd: 5 nodes
 ```
