@@ -209,7 +209,29 @@ process.stdout.write(out.join("\\n") + "\\n");
             with BACKENDS[BACKEND](js, Path(tmp)) as sb:
                 r = sb.exec(js.lint)
         self.assertFalse(r.ok)
-        self.assertIn("Only fs may be required", r.stdout.decode())
+        self.assertIn("Only fs and the task's library may be required", r.stdout.decode())
+
+    def _kv(self, extra, inside=""):
+        task = next(t for t in load_all() if t.id.startswith("c01"))
+        src = task.reference_text(PY).replace("\nmain()\n", "\nmain()\n" + task.render(extra, PY))
+        src = src.replace("    client = kvtape.connect()\n", "    client = kvtape.connect()\n" + task.render(inside, PY))
+        return self.grade(PY, "c01", src)
+
+    @needs("python")
+    def test_library_state_is_graded(self):
+        self.assertEqual(self._kv("").passed, self._kv("").total)
+        g = self._kv("kvtape.connect()\n")
+        self.assertEqual(g.passed, g.total, "connecting alone changes nothing")
+        g = self._kv("c = kvtape.connect()\ntry:\n    c.@@create(«'zz9'»)\nexcept kvtape.Error:\n    pass\n")
+        self.assertLess(g.passed, g.total)
+        self.assertIn("state differs", g.failures[0]["stderr"])
+
+    @needs("python")
+    def test_library_calls_are_capped(self):
+        g = self._kv("", "    for _ in range(2000):\n        try:\n            client.@@open(«'x'»)\n"
+                     "        except kvtape.Error:\n            pass\n")
+        self.assertEqual(g.passed, 0)
+        self.assertIn("ceiling", g.failures[0]["stderr"])
 
     @needs("javascript")
     def test_javascript_cannot_reach_the_host(self):

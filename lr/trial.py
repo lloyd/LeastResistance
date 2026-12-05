@@ -136,7 +136,7 @@ def run_trial(provider: Provider, task: Task, lang: Lang, backend: str, ref_toke
             prepare(ws, lang, task)
             with BACKENDS[backend](lang, ws) as sb:
                 tools = Tools(sb, lang, task)
-                convo = provider.conversation(system_prompt(lang), task.prompt(), {"lang": lang, "task": task})
+                convo = provider.conversation(system_prompt(lang), task.prompt(lang), {"lang": lang, "task": task})
                 while ended is None:
                     left_out = MAX_OUTPUT_TOKENS - usage["output"]
                     left_s = MAX_SECONDS - (time.monotonic() - started)
@@ -214,7 +214,7 @@ def run_trial(provider: Provider, task: Task, lang: Lang, backend: str, ref_toke
         "tokens_input": usage["input"], "tokens_cache_write": usage["cache_write"],
         "tokens_cache_read": usage["cache_read"], "tokens_output": out_tokens,
         "cost_usd": prices.cost(provider.model, usage),
-        "ref_tokens": ref_tokens, "ref_bytes": len(task.reference(lang).read_bytes()),
+        "ref_tokens": ref_tokens, "ref_bytes": len(task.reference_text(lang).encode()),
         "program_tokens": program_tokens, "program_bytes": len(program.encode()),
         "resistance": out_tokens / ref_tokens if ref_tokens else None,
         "bloat": program_tokens / ref_tokens if program and ref_tokens else None,

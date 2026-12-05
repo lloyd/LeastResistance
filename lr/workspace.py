@@ -1,4 +1,3 @@
-import shutil
 from pathlib import Path
 
 from .langs import Lang
@@ -11,10 +10,11 @@ def prepare(ws: Path, lang: Lang, task: Task, with_reference=False):
     ws.mkdir(parents=True, exist_ok=True)
     for rel, content in lang.manifest.items():
         (ws / rel).write_text(content)
-    lib = task.dir / "lib" / lang.name
-    if lib.is_dir():
-        shutil.copytree(lib, ws, dirs_exist_ok=True)
+    if task.libs:
+        from .libs import install
+        from .tasks import release_seed
+        install(ws, list(task.libs), lang, release_seed(), task.default_fixtures())
     if with_reference:
         dst = ws / lang.source
         dst.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(task.reference(lang), dst)
+        dst.write_text(task.reference_text(lang))

@@ -26,6 +26,25 @@ def release_seed() -> str:
 class Case:
     input: bytes
     expected: bytes
+    # Tier C: files written into the workspace before the run (fixtures), and
+    # per library the state the run must leave and its call ceiling.
+    files: tuple = ()
+    state: tuple = ()
+
+
+CEILING_FACTOR = 2
+
+
+def _case(inp, out) -> Case:
+    """A case from a generator's input and its oracle's answer. Tiers A and B
+    use strings; tier C uses {"stdin", "fixtures"} and {"stdout", "state", "calls"}."""
+    if isinstance(inp, str):
+        return Case(inp.encode(), out.encode())
+    from .libs import fixture_file
+    files = tuple((fixture_file(lib), text.encode()) for lib, text in sorted(inp["fixtures"].items()))
+    state = tuple((lib, dump.encode(), CEILING_FACTOR * max(1, out["calls"][lib]))
+                  for lib, dump in sorted(out["state"].items()))
+    return Case(inp["stdin"].encode(), out["stdout"].encode(), files, state)
 
 
 @dataclass(frozen=True)
@@ -35,6 +54,7 @@ class Task:
     family: str
     title: str
     dir: Path
+    libs: tuple = ()
 
     @property
     def number(self) -> int:
@@ -54,6 +74,24 @@ class Task:
     def reference(self, lang: Lang) -> Path:
         return self.dir / "ref" / lang.name / lang.source
 
+    def reference_text(self, lang: Lang, seed: str | None = None) -> str:
+        return self.render(self.reference(lang).read_text(), lang, seed)
+
+    def render(self, text: str, lang: Lang, seed: str | None = None) -> str:
+        if not self.libs:
+            return text
+        from .libs import all_names, render
+        return render(text, all_names(), lang.name, seed or release_seed())
+
+    def default_fixtures(self) -> dict[str, str]:
+        """Every public case shares one fixture per library: the one in the workspace."""
+        if not self.libs:
+            return {}
+        fx = [i["fixtures"] for i in self.gen.public()]
+        if any(f != fx[0] for f in fx):
+            raise ValueError(f"{self.id}: public cases must share their fixtures")
+        return fx[0]
+
     def examples(self) -> list[tuple[str, str]]:
         """The worked examples in spec.md, as (input, output) pairs."""
         pat = re.compile(r"Input:\n```\n(.*?)```\n+Output:\n```\n(.*?)```", re.S)
@@ -63,16 +101,19 @@ class Task:
         inputs = self.gen.public()
         if len(inputs) != PUBLIC_CASES:
             raise ValueError(f"{self.id}: {len(inputs)} public cases, want {PUBLIC_CASES}")
-        return [Case(i.encode(), self.gen.solve(i).encode()) for i in inputs]
+        return [_case(i, self.gen.solve(i)) for i in inputs]
 
     def hidden(self, seed: str | None = None) -> list[Case]:
         seed = seed or release_seed()
         src = (self.dir / "gen.py").read_bytes()
+        if self.libs:
+            from .libs import source_hash
+            src += source_hash(self.libs)
         key = hashlib.sha256(src + seed.encode()).hexdigest()[:16]
         cache = OUT_DIR / "tests" / self.id / f"{key}.json"
         if cache.exists():
             data = json.loads(cache.read_text())
-            return [Case(i.encode(), o.encode()) for i, o in data]
+            return [_case(i, o) for i, o in data]
         rng = random.Random(f"{seed}:{self.id}")
         inputs = self.gen.hidden(rng)
         if not HIDDEN_MIN <= len(inputs) <= HIDDEN_MAX:
@@ -80,11 +121,13 @@ class Task:
         data = [(i, self.gen.solve(i)) for i in inputs]
         cache.parent.mkdir(parents=True, exist_ok=True)
         cache.write_text(json.dumps(data))
-        return [Case(i.encode(), o.encode()) for i, o in data]
+        return [_case(i, o) for i, o in data]
 
-    def prompt(self) -> str:
-        """The user message: the spec, then the public cases verbatim."""
-        parts = [self.spec.rstrip(), "", "## Public test cases", ""]
+    def prompt(self, lang: Lang | None = None) -> str:
+        """The user message: the spec, then the public cases verbatim. Tier C
+        specs name library functions as the language's port spells them."""
+        spec = self.render(self.spec, lang) if lang else self.spec
+        parts = [spec.rstrip(), "", "## Public test cases", ""]
         for n, c in enumerate(self.public(), 1):
             parts += [f"### Public case {n}", "", "Input:", "```", c.input.decode().rstrip("\n"), "```", "",
                       "Output:", "```", c.expected.decode().rstrip("\n"), "```", ""]
@@ -97,7 +140,7 @@ def load_all() -> list[Task]:
     for meta in sorted(TASKS_DIR.glob("*/task.json")):
         d = json.loads(meta.read_text())
         tasks.append(Task(id=d["id"], tier=d["tier"], family=d.get("family", d["id"]),
-                          title=d["title"], dir=meta.parent))
+                          title=d["title"], dir=meta.parent, libs=tuple(d.get("libs", ()))))
     return tasks
 
 

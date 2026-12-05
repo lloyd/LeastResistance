@@ -192,7 +192,7 @@ class ReferenceConversation(Conversation):
         lang, task = ctx["lang"], ctx["task"]
         self.p = provider
         self.script = [
-            ("write_file", {"path": lang.source, "content": task.reference(lang).read_text()}),
+            ("write_file", {"path": lang.source, "content": task.reference_text(lang)}),
             ("build", {}),
             ("run", {"stdin": task.public()[0].input.decode()}),
             ("submit", {}),

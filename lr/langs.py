@@ -61,11 +61,11 @@ LANGS = {
             display="Go",
             source="main.go",
             toolchain="Go 1.24, the standard library only, no network. Your program is main.go in "
-                      "the provided module, package main; it is built with go build.",
+                      "the provided module lr, package main; it is built with go build.",
             build="go build -o main .",
             run="./main",
             lint="go vet . && f=$(gofmt -l .) && if [ -n \"$f\" ]; then echo \"gofmt: needs formatting: $f\"; exit 1; fi",
-            manifest={"go.mod": "module main\n\ngo 1.24\n"},
+            manifest={"go.mod": "module lr\n\ngo 1.24\n"},
             env={"GOFLAGS": "-mod=mod", "GOPROXY": "off", "GOTOOLCHAIN": "local"},
         ),
         Lang(
@@ -76,9 +76,10 @@ LANGS = {
             source="main.js",
             toolchain="ECMAScript 2024 on Node.js 22, CommonJS. No standard library: the only permitted host calls "
                       "are require('fs').readFileSync(0) to read stdin and process.stdout.write (or console.log) to "
-                      "write stdout. Your program is main.js, run with node main.js.",
+                      "write stdout, plus require('./name') for a library provided in the workspace. "
+                      "Your program is main.js, run with node main.js.",
             build="node --check main.js",
-            run="node --permission --allow-fs-read=\"$PWD/main.js\" main.js",
+            run="node --permission --allow-fs-read=\"$PWD/*\" --allow-fs-write=\"$PWD/*\" main.js",
             lint="eslint --no-warn-ignored -c {lr}/eslint.config.mjs main.js",
         ),
         Lang(
@@ -98,11 +99,11 @@ LANGS = {
             probe='gcc --version && clang-tidy --version',
             display="C",
             source="main.c",
-            toolchain="C17 with gcc, libc only (link with -lm is provided). Your program is main.c, built with "
+            toolchain="C17 with gcc, libc only (link with -lm is provided). Your program is main.c, built with any library .c files in the workspace by "
                       "gcc -std=c17 -O2 -Wall -Wextra. Hidden tests run on an AddressSanitizer and "
                       "UndefinedBehaviorSanitizer build: a memory error fails the test.",
-            build="gcc -std=c17 -O2 -Wall -Wextra -o main main.c -lm",
-            grade_build="gcc -std=c17 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -o main main.c -lm",
+            build="gcc -std=c17 -O2 -Wall -Wextra -o main *.c -lm",
+            grade_build="gcc -std=c17 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -o main *.c -lm",
             run="./main",
             lint="gcc -std=c17 -Wall -Wextra -Werror -fsyntax-only main.c && " + _C_TIDY + "main.c -- -std=c17",
         ),

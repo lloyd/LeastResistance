@@ -1,3 +1,4 @@
+import re
 import shutil
 import tempfile
 from dataclasses import dataclass, field
@@ -41,19 +42,48 @@ def copy_workspace(src: Path, dst: Path):
             shutil.copy2(p, dst / p.name)
 
 
+def _state_problem(sb, c: Case) -> str | None:
+    """Tier C: the library state a run left, against the oracle's, and its
+    call count against the ceiling."""
+    from .libs import state_file
+    for lib, want, ceiling in c.state:
+        p = sb.path(state_file(lib))
+        got = p.read_bytes() if p.exists() else b"calls 0\n"
+        head, _, last = got.removesuffix(b"\n").rpartition(b"\n")
+        body = head + b"\n" if head else b""
+        if not re.fullmatch(rb"calls \d+", last):
+            return f"{lib}: the state file is damaged"
+        if body != want:
+            return f"{lib}: final library state differs from the expected state"
+        calls = int(last.split()[1])
+        if calls > ceiling:
+            return f"{lib}: {calls} library calls, more than the ceiling of {ceiling}"
+    return None
+
+
+def _stage(sb, c: Case):
+    from .libs import state_file
+    for rel, data in c.files:
+        sb.path(rel).write_bytes(data)
+    for lib, _, _ in c.state:
+        sb.path(state_file(lib)).unlink(missing_ok=True)
+
+
 def run_cases(sb, lang: Lang, cases: list[Case], stop_on_fail=False) -> tuple[int, list]:
     env = SANITIZER_ENV if lang.grade_build else None
     passed, failures = 0, []
     for n, c in enumerate(cases):
+        _stage(sb, c)
         r = sb.exec(lang.run, stdin=c.input, timeout=RUN_TIMEOUT, env=env)
         why = harness_fault(r)
         if why:
             raise HarnessError(why)
-        if r.ok and r.stdout == c.expected:
+        state = _state_problem(sb, c) if r.ok and r.stdout == c.expected else None
+        if r.ok and r.stdout == c.expected and not state:
             passed += 1
             continue
         failures.append({"case": n, "exit": r.exit_code, "timed_out": r.timed_out,
-                         "stderr": r.stderr[-2000:].decode(errors="replace")})
+                         "stderr": (state + "\n" if state else "") + r.stderr[-2000:].decode(errors="replace")})
         if stop_on_fail:
             break
     return passed, failures
