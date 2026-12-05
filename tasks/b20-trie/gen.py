@@ -104,7 +104,7 @@ def public():
         fmt(["insert car", "insert cat", "insert cart", "insert dog", "count ca", "list 10 ca", "nodes", "dump"]),
         fmt(["insert a", "insert ab", "insert abc", "delete ab", "delete ab", "dump", "nodes", "prune ab",
              "dump", "count", "insert a", "list 5"]),
-        fmt(["count", "list 3", "list 3 x", "nodes", "dump", "prune", "delete a", "insert zz", "prune", "nodes",
+        fmt(["count", "list 3", "list 3 x", "nodes", "dump", "prune", "delete a", "insert zz", "prune zz", "nodes",
              "dump"]),
         fmt(["insert banana", "insert band", "insert ban", "insert bandana", "insert apple", "list 2 ban",
              "list 9 b", "count ban", "delete band", "nodes", "dump", "prune bana", "dump", "count b"]),

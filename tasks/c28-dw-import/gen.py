@@ -187,6 +187,7 @@ Both 2*3 and a_b stay plain.
 end
 doc odd
 # Odd
+**Odd* one out
 end
 """
 
