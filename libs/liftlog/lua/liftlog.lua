@@ -305,10 +305,10 @@ function Client:_club(c) return get(self.clubs, c, "club") end
 
 function Client:_exercise(e) return get(self.exercises, e, "exercise") end
 
-function Client:_is_following(a, b) return find_pair(self.follows, a, b) ~= nil end
+function Client:_has_follow(a, b) return find_pair(self.follows, a, b) ~= nil end
 
 function Client:_can_see(me, athlete)
-  return athlete == me or not self.athletes[athlete].hidden or self:_is_following(athlete, me)
+  return athlete == me or not self.athletes[athlete].hidden or self:_has_follow(athlete, me)
 end
 
 function Client:_see(me, athlete)
@@ -403,7 +403,7 @@ function Client:_add_set(w, exercise, grams, reps)
   return id
 end
 
-function Client:_new_workout(athlete, day, title, key)
+function Client:_make_workout(athlete, day, title, key)
   local w = { id = self:_new_id(), athlete = athlete, day = day, title = title, key = key }
   self.workouts[w.id] = w
   return w
@@ -622,7 +622,7 @@ function Client:@@ll_workout_create(«token, day, title»)
   return self:_call(token, true, function(me)
     check_day(day)
     word(title)
-    return self:_new_workout(me, day, title, "").id
+    return self:_make_workout(me, day, title, "").id
   end)
 end
 
@@ -677,7 +677,7 @@ function Client:@@ll_feed(«token, cursor, limit»)
   return self:_call(token, true, function(me)
     local off = cursor_offset(cursor, limit)
     local rows = filter(values(self.workouts), function(w)
-      return self:_is_following(me, w.athlete) and self:_can_see(me, w.athlete)
+      return self:_has_follow(me, w.athlete) and self:_can_see(me, w.athlete)
     end)
     table.sort(rows, function(a, b)
       if a.day ~= b.day then return a.day > b.day end
@@ -723,7 +723,7 @@ function Client:@@ll_workout_copy(«token, workout, day»)
     check_day(day)
     local src = self:_workout(workout)
     self:_see(me, src.athlete)
-    local w = self:_new_workout(me, day, src.title, "")
+    local w = self:_make_workout(me, day, src.title, "")
     for _, s in ipairs(self:_sets_of(src.id)) do self:_add_set(w, s.exercise, s.grams, s.reps) end
     return w.id
   end)
@@ -910,7 +910,7 @@ end
 
 -- Clubs.
 
-function Client:_club_named(name)
+function Client:_club_id_by_name(name)
   for _, c in pairs(self.clubs) do
     if c.name == name then return c end
   end
@@ -930,7 +930,7 @@ function Client:@@ll_club_create(«token, name, open»)
   return self:_call(token, true, function(me)
     slug(name)
     if type(open) ~= "boolean" then fail("invalid", "bad flag") end
-    if self:_club_named(name) then fail("conflict", "club " .. name .. " exists") end
+    if self:_club_id_by_name(name) then fail("conflict", "club " .. name .. " exists") end
     local id = self:_new_id()
     self.clubs[id] = { id = id, name = name, owner = me, open = open }
     self.members[#self.members + 1] = { club = id, athlete = me, role = "owner", since = self.today }
@@ -945,7 +945,7 @@ end
 function Client:@@ll_club_find(«token, name»)
   return self:_call(token, true, function()
     slug(name)
-    local c = self:_club_named(name)
+    local c = self:_club_id_by_name(name)
     if not c then fail("not_found", "no club " .. name) end
     return self:_club_view(c)
   end)
@@ -1070,7 +1070,7 @@ function Client:@@ll_club_rename(«token, club, name»)
     slug(name)
     local c = self:_club(club)
     if c.owner ~= me then fail("denied", "not the owner") end
-    if self:_club_named(name) then fail("conflict", "club " .. name .. " exists") end
+    if self:_club_id_by_name(name) then fail("conflict", "club " .. name .. " exists") end
     c.name = name
   end)
 end
@@ -1182,7 +1182,7 @@ end
 function Client:@@ll_follow(«token, athlete»)
   return self:_call(token, true, function(me)
     self:_athlete(athlete)
-    if athlete == me or self:_is_following(me, athlete) then fail("conflict", "cannot follow") end
+    if athlete == me or self:_has_follow(me, athlete) then fail("conflict", "cannot follow") end
     self.follows[#self.follows + 1] = { me, athlete }
   end)
 end
@@ -1219,7 +1219,7 @@ function Client:@@ll_follows(«token, follower, followee»)
   return self:_call(token, true, function()
     self:_athlete(follower)
     self:_athlete(followee)
-    return self:_is_following(follower, followee)
+    return self:_has_follow(follower, followee)
   end)
 end
 
@@ -1281,7 +1281,7 @@ function Client:@@ll_upload_commit(«token, upload»)
       u.state = "failed"
       fail("failed", "upload damaged")
     end
-    local w = self:_new_workout(me, u.day, u.title, u.key)
+    local w = self:_make_workout(me, u.day, u.title, u.key)
     for _, l in ipairs(u.lines) do self:_add_set(w, l[1], l[2], l[3]) end
     u.state, u.workout, u.lines = "committed", w.id, {}
     if fault == "lost" then fail("retryable", "try again") end

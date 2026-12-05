@@ -232,13 +232,13 @@ static upload_t *find_upload(liftlog_client *c, int64_t id) { FIND(c->uploads, i
 
 static size_t index_of(const void *base, const void *p, size_t size) { return (size_t)((const char *)p - (const char *)base) / size; }
 
-static athlete_t *athlete_by_handle(liftlog_client *c, const char *handle) {
+static athlete_t *athlete_with_handle(liftlog_client *c, const char *handle) {
     for (size_t i = 0; i < c->athletes.n; i++)
         if (strcmp(c->athletes.v[i].handle, handle) == 0) return &c->athletes.v[i];
     return NULL;
 }
 
-static club_t *club_by_name(liftlog_client *c, const char *name) {
+static club_t *club_with_name(liftlog_client *c, const char *name) {
     for (size_t i = 0; i < c->clubs.n; i++)
         if (strcmp(c->clubs.v[i].name, name) == 0) return &c->clubs.v[i];
     return NULL;
@@ -250,7 +250,7 @@ static long find_pair(const pair_t *v, size_t n, int64_t a, int64_t b) {
     return -1;
 }
 
-static bool is_following(liftlog_client *c, int64_t a, int64_t b) { return find_pair(c->follows.v, c->follows.n, a, b) >= 0; }
+static bool has_follow(liftlog_client *c, int64_t a, int64_t b) { return find_pair(c->follows.v, c->follows.n, a, b) >= 0; }
 
 static member_t *find_member(liftlog_client *c, int64_t club, int64_t athlete) {
     for (size_t i = 0; i < c->members.n; i++)
@@ -258,13 +258,13 @@ static member_t *find_member(liftlog_client *c, int64_t club, int64_t athlete) {
     return NULL;
 }
 
-static const char *role_of(liftlog_client *c, int64_t club, int64_t athlete) {
+static const char *role_for(liftlog_client *c, int64_t club, int64_t athlete) {
     member_t *m = find_member(c, club, athlete);
     return m ? m->role : "";
 }
 
 static bool is_admin(liftlog_client *c, int64_t club, int64_t athlete) {
-    const char *r = role_of(c, club, athlete);
+    const char *r = role_for(c, club, athlete);
     return strcmp(r, "owner") == 0 || strcmp(r, "admin") == 0;
 }
 
@@ -277,7 +277,7 @@ static long find_tag(liftlog_client *c, int64_t w, const char *tag) {
 static bool can_see(liftlog_client *c, int64_t me, int64_t athlete) {
     if (athlete == me) return true;
     athlete_t *a = find_athlete(c, athlete);
-    return !a || !a->hidden || is_following(c, athlete, me);
+    return !a || !a->hidden || has_follow(c, athlete, me);
 }
 
 /* Sorting of the pair tables. */
@@ -706,7 +706,7 @@ static int64_t add_set(liftlog_client *c, int64_t w, int64_t exercise, int64_t g
     return id;
 }
 
-static int64_t new_workout(liftlog_client *c, int64_t athlete, int64_t day, const char *title, const char *key) {
+static int64_t make_workout(liftlog_client *c, int64_t athlete, int64_t day, const char *title, const char *key) {
     workout_t *w = PUSH(c->workouts);
     memset(w, 0, sizeof *w);
     w->id = new_id(c);
@@ -748,7 +748,7 @@ int liftlog_@@ll_register(liftlog_client *c, «const char *handle, const char *p
     c->calls++;
     c->clock++;
     CHECK(valid_slug(handle) && valid_word(password) && valid_word(name), LIFTLOG_INVALID);
-    CHECK(!athlete_by_handle(c, handle), LIFTLOG_CONFLICT);
+    CHECK(!athlete_with_handle(c, handle), LIFTLOG_CONFLICT);
     athlete_t *a = PUSH(c->athletes);
     memset(a, 0, sizeof *a);
     a->id = new_id(c);
@@ -763,7 +763,7 @@ int liftlog_@@ll_login(liftlog_client *c, «const char *handle, const char *pass
     c->calls++;
     c->clock++;
     CHECK(valid_slug(handle) && valid_word(password), LIFTLOG_INVALID);
-    athlete_t *a = athlete_by_handle(c, handle);
+    athlete_t *a = athlete_with_handle(c, handle);
     CHECK(a && strcmp(a->password, password) == 0, LIFTLOG_DENIED);
     session_t *s = PUSH(c->sessions);
     memset(s, 0, sizeof *s);
@@ -834,7 +834,7 @@ int liftlog_@@ll_athlete_get(liftlog_client *c, «const char *token, int64_t ath
 int liftlog_@@ll_athlete_find(liftlog_client *c, «const char *token, const char *handle», liftlog_athlete *out) {
     BEGIN(token, true);
     CHECK(valid_slug(handle), LIFTLOG_INVALID);
-    athlete_t *a = athlete_by_handle(c, handle);
+    athlete_t *a = athlete_with_handle(c, handle);
     CHECK(a, LIFTLOG_NOT_FOUND);
     athlete_view(a, out);
     return done(c, LIFTLOG_OK);
@@ -997,7 +997,7 @@ int liftlog_@@ll_exercise_create(liftlog_client *c, «const char *token, const c
 int liftlog_@@ll_workout_create(liftlog_client *c, «const char *token, int64_t day, const char *title», int64_t *id) {
     BEGIN(token, true);
     CHECK(valid_day(day) && valid_word(title), LIFTLOG_INVALID);
-    *id = new_workout(c, me, day, title, "");
+    *id = make_workout(c, me, day, title, "");
     return done(c, LIFTLOG_OK);
 }
 
@@ -1083,7 +1083,7 @@ int liftlog_@@ll_feed(liftlog_client *c, «const char *token, const char *cursor
     size_t nrows = 0;
     for (size_t i = 0; i < c->workouts.n; i++) {
         const workout_t *w = &c->workouts.v[i];
-        if (is_following(c, me, w->athlete) && can_see(c, me, w->athlete)) rows[nrows++] = w;
+        if (has_follow(c, me, w->athlete) && can_see(c, me, w->athlete)) rows[nrows++] = w;
     }
     sort_rows(rows, nrows, sizeof *rows, cmp_day_id_desc);
     workout_page(c, rows, nrows, off, limit, out, count, next);
@@ -1137,7 +1137,7 @@ int liftlog_@@ll_workout_copy(liftlog_client *c, «const char *token, int64_t wo
     CHECK(can_see(c, me, src->athlete), LIFTLOG_DENIED);
     char title[LIFTLOG_WORD_MAX + 1];
     COPY(title, src->title);
-    int64_t w = new_workout(c, me, day, title, "");
+    int64_t w = make_workout(c, me, day, title, "");
     size_t nsets = c->sets.n;
     for (size_t i = 0; i < nsets; i++) {
         liftlog_set s = c->sets.v[i];
@@ -1409,7 +1409,7 @@ static void drop_member(liftlog_client *c, int64_t club, int64_t athlete) {
 int liftlog_@@ll_club_create(liftlog_client *c, «const char *token, const char *name, bool open», int64_t *id) {
     BEGIN(token, true);
     CHECK(valid_slug(name), LIFTLOG_INVALID);
-    CHECK(!club_by_name(c, name), LIFTLOG_CONFLICT);
+    CHECK(!club_with_name(c, name), LIFTLOG_CONFLICT);
     club_t *k = PUSH(c->clubs);
     memset(k, 0, sizeof *k);
     k->id = new_id(c);
@@ -1432,7 +1432,7 @@ int liftlog_@@ll_club_get(liftlog_client *c, «const char *token, int64_t club»
 int liftlog_@@ll_club_find(liftlog_client *c, «const char *token, const char *name», liftlog_club *out) {
     BEGIN(token, true);
     CHECK(valid_slug(name), LIFTLOG_INVALID);
-    club_t *k = club_by_name(c, name);
+    club_t *k = club_with_name(c, name);
     CHECK(k, LIFTLOG_NOT_FOUND);
     club_view(c, k, out);
     return done(c, LIFTLOG_OK);
@@ -1480,7 +1480,7 @@ int liftlog_@@ll_club_join(liftlog_client *c, «const char *token, int64_t club�
 int liftlog_@@ll_club_leave(liftlog_client *c, «const char *token, int64_t club») {
     BEGIN(token, true);
     CHECK(find_club(c, club), LIFTLOG_NOT_FOUND);
-    const char *r = role_of(c, club, me);
+    const char *r = role_for(c, club, me);
     CHECK(r[0], LIFTLOG_NOT_FOUND);
     CHECK(strcmp(r, "owner") != 0, LIFTLOG_CONFLICT);
     drop_member(c, club, me);
@@ -1509,7 +1509,7 @@ int liftlog_@@ll_club_members(liftlog_client *c, «const char *token, int64_t cl
 int liftlog_@@ll_club_role(liftlog_client *c, «const char *token, int64_t club, int64_t athlete», char *role) {
     BEGIN(token, true);
     CHECK(find_club(c, club) && find_athlete(c, athlete), LIFTLOG_NOT_FOUND);
-    const char *r = role_of(c, club, athlete);
+    const char *r = role_for(c, club, athlete);
     CHECK(r[0], LIFTLOG_NOT_FOUND);
     snprintf(role, LIFTLOG_SLUG_MAX + 1, "%s", r);
     return done(c, LIFTLOG_OK);
@@ -1531,9 +1531,9 @@ int liftlog_@@ll_club_set_role(liftlog_client *c, «const char *token, int64_t c
 int liftlog_@@ll_club_kick(liftlog_client *c, «const char *token, int64_t club, int64_t athlete») {
     BEGIN(token, true);
     CHECK(find_club(c, club) && find_athlete(c, athlete), LIFTLOG_NOT_FOUND);
-    const char *target = role_of(c, club, athlete);
+    const char *target = role_for(c, club, athlete);
     CHECK(target[0], LIFTLOG_NOT_FOUND);
-    const char *mine = role_of(c, club, me);
+    const char *mine = role_for(c, club, me);
     CHECK(strcmp(mine, "owner") == 0 || (strcmp(mine, "admin") == 0 && strcmp(target, "member") == 0), LIFTLOG_DENIED);
     CHECK(strcmp(target, "owner") != 0, LIFTLOG_CONFLICT);
     drop_member(c, club, athlete);
@@ -1583,7 +1583,7 @@ int liftlog_@@ll_club_rename(liftlog_client *c, «const char *token, int64_t clu
     club_t *k = find_club(c, club);
     CHECK(k, LIFTLOG_NOT_FOUND);
     CHECK(k->owner == me, LIFTLOG_DENIED);
-    CHECK(!club_by_name(c, name), LIFTLOG_CONFLICT);
+    CHECK(!club_with_name(c, name), LIFTLOG_CONFLICT);
     COPY(k->name, name);
     return done(c, LIFTLOG_OK);
 }
@@ -1713,7 +1713,7 @@ int liftlog_@@ll_comments_count(liftlog_client *c, «const char *token, const ch
 int liftlog_@@ll_follow(liftlog_client *c, «const char *token, int64_t athlete») {
     BEGIN(token, true);
     CHECK(find_athlete(c, athlete), LIFTLOG_NOT_FOUND);
-    CHECK(athlete != me && !is_following(c, me, athlete), LIFTLOG_CONFLICT);
+    CHECK(athlete != me && !has_follow(c, me, athlete), LIFTLOG_CONFLICT);
     *PUSH(c->follows) = (pair_t){me, athlete};
     sort_rows(c->follows.v, c->follows.n, sizeof *c->follows.v, cmp_pair);
     return done(c, LIFTLOG_OK);
@@ -1751,7 +1751,7 @@ int liftlog_@@ll_following(liftlog_client *c, «const char *token, int64_t athle
 int liftlog_@@ll_follows(liftlog_client *c, «const char *token, int64_t follower, int64_t followee», bool *out) {
     BEGIN(token, true);
     CHECK(find_athlete(c, follower) && find_athlete(c, followee), LIFTLOG_NOT_FOUND);
-    *out = is_following(c, follower, followee);
+    *out = has_follow(c, follower, followee);
     return done(c, LIFTLOG_OK);
 }
 
@@ -1824,7 +1824,7 @@ int liftlog_@@ll_upload_commit(liftlog_client *c, «const char *token, int64_t u
         return done(c, LIFTLOG_FAILED);
     }
     upload_t up = *u;
-    int64_t w = new_workout(c, me, up.day, up.title, up.key);
+    int64_t w = make_workout(c, me, up.day, up.title, up.key);
     for (int64_t i = 0; i < up.nlines; i++) add_set(c, w, up.lines[i].exercise, up.lines[i].grams, up.lines[i].reps);
     u = find_upload(c, upload);
     COPY(u->state, "committed");

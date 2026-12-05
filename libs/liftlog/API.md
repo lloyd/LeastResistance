@@ -97,6 +97,64 @@ and more reps. Records never go down: deleting or lightening sets, or moving
 or deleting workouts, leaves them as they are. A record's day is its
 workout's day when the set was saved.
 
+## In each language
+
+The functions below are written language-neutrally: `-> x` is the result,
+"page of x" is a page, "ids" is a list of integer ids. Records (athletes,
+workouts, sets and so on) carry the fields each section lists, under these
+spellings:
+
+- Python: `liftlog.connect()` returns the client; records are named tuples
+  with the listed fields; a page is a tuple `(items, next)`; ids are a list
+  of ints. Failures raise `liftlog.Invalid`, `liftlog.NotFound`,
+  `liftlog.Conflict`, `liftlog.Denied`, `liftlog.Unauthorized`,
+  `liftlog.Expired`, `liftlog.RateLimited`, `liftlog.Retryable` or
+  `liftlog.Failed`, all subclasses of `liftlog.Error`. Functions without a
+  result return None.
+- JavaScript: `require("./liftlog").connect()`; records are plain objects
+  with the listed fields; a page is an array `[items, next]`; ids are an
+  array of numbers. Failures throw the classes of the same names, which
+  extend `LibError` and carry the kind in `code` (`"not_found"`).
+- Lua: `require("liftlog").connect()`; methods are called with `:`.
+  Records are tables with the listed fields; a page is a table
+  `{ items, next }` indexed positionally (`page[1]`, `page[2]`); ids are a
+  sequence of integers. A call returns its result (`true` for functions
+  without one), or `nil` and a message that starts with the kind and a
+  colon, as in `"not_found: no workout 7"`.
+- Go: `liftlog.Connect()` returns `*liftlog.Client`; records are structs
+  with capitalised fields (`ID`, `Athlete`, `Grams`); a page is
+  `liftlog.Page[T]{Items, Next}`; ids are `[]int64`. Every method returns
+  its result and an `error`; test the kind with `errors.Is(err,
+  liftlog.ErrNotFound)` (also `ErrInvalid`, `ErrConflict`, `ErrDenied`,
+  `ErrUnauthorized`, `ErrExpired`, `ErrRateLimited`, `ErrRetryable`,
+  `ErrFailed`).
+- Rust: `liftlog::connect()` returns `liftlog::Client`; methods take
+  `&mut self` and `&str` for strings, `&[i64]` for ids; records are structs;
+  a page is `Page<T> = (Vec<T>, String)`. Every method returns
+  `Result<T, liftlog::Error>`, whose variants `Invalid`, `NotFound`,
+  `Conflict`, `Denied`, `Unauthorized`, `Expired`, `RateLimited`,
+  `Retryable` and `Failed` each hold a message.
+- C++: `liftlog::connect()` returns `liftlog::Client`; strings are
+  `std::string`, ids `std::vector<std::int64_t>`; a page is
+  `liftlog::Page<T> = std::pair<std::vector<T>, std::string>`. Failures
+  throw `liftlog::Invalid`, `liftlog::NotFound` and so on, all derived from
+  `liftlog::Error` (a `std::runtime_error`).
+- C: `liftlog_connect()` returns a `liftlog_client *` (free it with
+  `liftlog_disconnect`). Every function is `liftlog_NAME(client, inputs...,
+  outputs...)` and returns a status: `LIFTLOG_OK` (0) or one of
+  `LIFTLOG_INVALID`, `LIFTLOG_NOT_FOUND`, `LIFTLOG_CONFLICT`,
+  `LIFTLOG_DENIED`, `LIFTLOG_UNAUTHORIZED`, `LIFTLOG_EXPIRED`,
+  `LIFTLOG_RATE_LIMITED`, `LIFTLOG_RETRYABLE`, `LIFTLOG_FAILED`. Records are
+  structs (`liftlog_athlete`, `liftlog_workout`, ...) with fixed-size
+  strings; `liftlog.h` gives every size limit. A list of ids is passed as
+  `const int64_t *ids, int64_t n`. Results go to out-parameters: one record
+  or number through a pointer; a token into a buffer of
+  `LIFTLOG_TOKEN_MAX + 1` chars; a batch read into an array plus
+  `int64_t *count`; a page into an array of at least `limit` items, plus
+  `int64_t *count` and a `next` buffer of `LIFTLOG_CURSOR_MAX + 1` chars,
+  which must not be the cursor argument itself. Outputs are only written
+  on `LIFTLOG_OK`.
+
 ## Functions
 
 ### Sessions and the site

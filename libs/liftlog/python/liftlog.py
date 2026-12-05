@@ -380,7 +380,7 @@ class Client:
         self._bump(w.athlete, exercise, grams, reps, w.day, w.id)
         return sid
 
-    def _new_workout(self, athlete, day, title, key):
+    def _make_workout(self, athlete, day, title, key):
         wid = self._new_id()
         w = _Row(id=wid, athlete=athlete, day=day, title=title, key=key)
         self._workouts[wid] = w
@@ -566,7 +566,7 @@ class Client:
         def go(me):
             _day(day)
             _word(title)
-            return self._new_workout(me, day, title, "").id
+            return self._make_workout(me, day, title, "").id
         return self._call(token, True, go)
 
     def @@ll_workout_get(self, «token, workout»):
@@ -652,7 +652,7 @@ class Client:
             _day(day)
             src = self._workout(workout)
             self._see(me, src.athlete)
-            w = self._new_workout(me, day, src.title, "")
+            w = self._make_workout(me, day, src.title, "")
             for s in self._sets_of(src.id):
                 self._add_set(w, s.exercise, s.grams, s.reps)
             return w.id
@@ -1159,7 +1159,7 @@ class Client:
             if fault == "failed":
                 u.state = "failed"
                 raise Failed("upload damaged")
-            w = self._new_workout(me, u.day, u.title, u.key)
+            w = self._make_workout(me, u.day, u.title, u.key)
             for e, g, r in u.lines:
                 self._add_set(w, e, g, r)
             u.state, u.workout, u.lines = "committed", w.id, []
