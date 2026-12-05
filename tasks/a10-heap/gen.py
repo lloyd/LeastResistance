@@ -58,7 +58,7 @@ def hidden(rng):
         lim = rng.choice([3, 50, B])
         push_bias = rng.choice([0.3, 0.5, 0.7])
         ops, size, dumped = [], 0, 0
-        while len(ops) < q:
+        while len(ops) < q - 1:
             r = rng.random()
             if r < push_bias:
                 ops.append(f"push {rng.randint(-lim, lim)}")
@@ -73,5 +73,5 @@ def hidden(rng):
             elif dumped + size <= 200000 and (size <= 2000 or rng.random() < 0.01):
                 ops.append("dump")
                 dumped += size
-        cases.append(fmt(ops))
+        cases.append(fmt(ops + ["size"]))
     return cases

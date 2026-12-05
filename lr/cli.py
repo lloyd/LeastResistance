@@ -29,6 +29,20 @@ def cmd_verify(a):
     sys.exit(0 if verify(_tasks(a.tasks), _langs(a.langs), a.backend, a.jobs) else 1)
 
 
+def cmd_calibrate(a):
+    from .run import calibrate
+    calibrate(_tasks(a.tasks), _langs(a.langs), a.backend, a.jobs)
+
+
+def cmd_run(a):
+    from .providers import make
+    from .run import run
+    provider = make(a.provider, a.model, a.effort)
+    run_id = a.run_id or f"{provider.name}-{provider.model}" + (f"-{a.effort}" if a.effort else "")
+    rows = run(provider, _tasks(a.tasks), _langs(a.langs), a.trials, a.backend, run_id, a.jobs)
+    print(f"{sum(r['pass'] for r in rows)}/{len(rows)} new trials passed; rows in out/runs/{run_id}/trials.jsonl")
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="lr", description="LeastResistance benchmark")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -52,6 +66,19 @@ def main(argv=None):
     sp = sub.add_parser("verify", help="check every reference solution: lint clean, all tests pass")
     common(sp)
     sp.set_defaults(fn=cmd_verify)
+
+    sp = sub.add_parser("calibrate", help="time reference solutions on this host")
+    common(sp)
+    sp.set_defaults(fn=cmd_calibrate)
+
+    sp = sub.add_parser("run", help="run trials and append one row per trial")
+    common(sp)
+    sp.add_argument("--provider", choices=["anthropic", "reference"], default="anthropic")
+    sp.add_argument("--model", help="model id; default depends on the provider")
+    sp.add_argument("--effort", help="reasoning effort; default is the provider's own")
+    sp.add_argument("--trials", type=int, default=5)
+    sp.add_argument("--run-id", help="directory under out/runs; rerunning resumes it")
+    sp.set_defaults(fn=cmd_run)
 
     a = p.parse_args(argv)
     a.fn(a)
