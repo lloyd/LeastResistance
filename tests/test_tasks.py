@@ -12,6 +12,11 @@ class TaskTests(unittest.TestCase):
                 for lang in langs.LANGS.values():
                     self.assertTrue(t.reference(lang).is_file(), f"{t.id} has no {lang.name} reference")
                 self.assertEqual(len(t.examples()), 3)
+                start = t.dir / "start"
+                if start.exists():
+                    for lang in langs.LANGS.values():
+                        self.assertTrue((start / lang.name / lang.source).is_file(),
+                                        f"{t.id} has no {lang.name} starting program")
 
     def test_spec_examples_match_the_oracle(self):
         for t in load_all():

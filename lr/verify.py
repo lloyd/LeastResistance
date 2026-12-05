@@ -19,6 +19,15 @@ def verify_cell(task, lang, backend):
             lint = sb.exec(lang.lint, timeout=120)
         g = grade_workspace(ws, lang, cases, backend, stop_on_fail=True)
     why = []
+    if (task.dir / "start" / lang.name).is_dir():
+        # A task that hands the model a program to change must not already be solved by it.
+        with tempfile.TemporaryDirectory(prefix="lr-verify-start-") as tmp:
+            prepare(Path(tmp), lang, task)
+            start = grade_workspace(Path(tmp), lang, cases, backend, stop_on_fail=True)
+        if start.ok:
+            why.append("start: the starting program already passes every case")
+        elif not start.built:
+            why.append("start: the starting program does not build: " + start.build_log.strip()[-800:])
     if lint.timed_out:
         why.append("lint: timed out after 120 s")
     elif not lint.ok:
