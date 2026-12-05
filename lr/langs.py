@@ -10,9 +10,17 @@ LANGS_DIR = ROOT / "langs"
 
 # glibc has no C11 Annex K (_s) functions, so the check that demands them
 # cannot be satisfied by any program on this toolchain.
+# Lint looks for likely bugs, never style: the analyzer, and the bugprone
+# checks that flag wrong behaviour rather than a risky habit.
 _C_TIDY = ("clang-tidy --quiet --warnings-as-errors='*' "
-           "--checks='-*,clang-analyzer-*,bugprone-*,-bugprone-easily-swappable-parameters,"
-           "-clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling' ")
+           "--checks='-*,clang-analyzer-*,"
+           "-clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling,"
+           "bugprone-use-after-move,bugprone-dangling-handle,bugprone-sizeof-expression,"
+           "bugprone-suspicious-memset-usage,bugprone-suspicious-string-compare,"
+           "bugprone-undefined-memory-manipulation,bugprone-infinite-loop,"
+           "bugprone-misplaced-operator-in-strlen-in-alloc,bugprone-not-null-terminated-result,"
+           "bugprone-string-literal-with-embedded-nul,bugprone-unused-return-value,"
+           "bugprone-integer-division,bugprone-signed-char-misuse,bugprone-macro-parentheses' ")
 
 
 @dataclass(frozen=True)
@@ -52,7 +60,7 @@ LANGS = {
                       "Your program is src/main.rs in the provided Cargo package; it is built with cargo build --release.",
             build="cargo build --release --offline --quiet",
             run="./target/release/main",
-            lint="cargo clippy --release --offline --quiet -- -D warnings",
+            lint="cargo clippy --release --offline --quiet -- -A warnings -D clippy::correctness -D clippy::suspicious -D unused_must_use -D unconditional_recursion -D overflowing_literals",
             manifest={"Cargo.toml": '[package]\nname = "main"\nversion = "0.1.0"\nedition = "2024"\n\n[dependencies]\n'},
         ),
         Lang(
@@ -64,7 +72,7 @@ LANGS = {
                       "the provided module lr, package main; it is built with go build.",
             build="go build -o main .",
             run="./main",
-            lint="go vet . && f=$(gofmt -l .) && if [ -n \"$f\" ]; then echo \"gofmt: needs formatting: $f\"; exit 1; fi",
+            lint="go vet .",
             manifest={"go.mod": "module lr\n\ngo 1.24\n"},
             env={"GOFLAGS": "-mod=mod", "GOPROXY": "off", "GOTOOLCHAIN": "local"},
         ),
@@ -92,7 +100,7 @@ LANGS = {
                       "no LuaRocks. Your program is main.lua, run with lua main.lua.",
             build="luac5.4 -p main.lua",
             run="lua5.4 main.lua",
-            lint="luacheck --no-config --std lua54 --no-color --codes main.lua",
+            lint="luacheck main.lua --no-config --std lua54 --no-color --codes --only 1 511 512",
         ),
         Lang(
             name="c",
@@ -105,7 +113,7 @@ LANGS = {
             build="gcc -std=c17 -O2 -Wall -Wextra -o main *.c -lm",
             grade_build="gcc -std=c17 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -o main *.c -lm",
             run="./main",
-            lint="gcc -std=c17 -Wall -Wextra -Werror -fsyntax-only main.c && " + _C_TIDY + "main.c -- -std=c17",
+            lint="gcc -std=c17 -Wall -Wno-unused -Werror -fsyntax-only main.c && " + _C_TIDY + "main.c -- -std=c17",
         ),
         Lang(
             name="cpp",
@@ -118,7 +126,7 @@ LANGS = {
             build="g++ -std=c++20 -O2 -Wall -Wextra -o main main.cpp",
             grade_build="g++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -o main main.cpp",
             run="./main",
-            lint="g++ -std=c++20 -Wall -Wextra -Werror -fsyntax-only main.cpp && " + _C_TIDY + "main.cpp -- -std=c++20",
+            lint="g++ -std=c++20 -Wall -Wno-unused -Werror -fsyntax-only main.cpp && " + _C_TIDY + "main.cpp -- -std=c++20",
         ),
         Lang(
             name="python",
