@@ -1,0 +1,1 @@
+{"id": "c60-x-query", "tier": "C", "family": "cross", "libs": ["liftlog", "kvtape"], "title": "liftlog and kvtape: an incremental training index with a query language"}
