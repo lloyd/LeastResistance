@@ -604,6 +604,9 @@ class Builder {
     }
 };
 
+// What @@dw_build runs; a plan fails by throwing.
+using Plan = std::function<void(Builder &)>;
+
 class Client {
   private:
     std::shared_ptr<detail::Store> s_;
@@ -723,7 +726,7 @@ class Client {
     }
 
     // Runs plan on a builder for a new document and commits it when the plan succeeds.
-    std::int64_t @@dw_build(«const std::string &name, const std::function<void(Builder &)> &plan») {
+    std::int64_t @@dw_build(«const std::string &name, const Plan &plan») {
         return s_->call([&] {
             auto slot = s_->start(name);
             Builder b(s_, slot);

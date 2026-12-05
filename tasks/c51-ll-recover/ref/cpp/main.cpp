@@ -113,13 +113,15 @@ class Importer {
     // Imports one workout; returns the line to print and whether it was imported.
     std::pair<std::string, bool> run(const Workout &w) {
         const std::string &key = w.key;
+        std::optional<liftlog::Workout> found;
         try {
-            auto found = s_.call([&](const std::string &t) { return client_.@@ll_workout_find(«t, me_, key»); });
-            return {key + ": exists as " + std::to_string(found.id), false};
+            found = s_.call([&](const std::string &t) { return client_.@@ll_workout_find(«t, me_, key»); });
         } catch (const liftlog::Invalid &) {
             return {key + ": invalid", false};
         } catch (const liftlog::NotFound &) {
+            found = std::nullopt;
         }
+        if (found) return {key + ": exists as " + std::to_string(found->id), false};
         if (w.sets.empty()) return {key + ": empty", false};
         std::vector<std::int64_t> ids;
         for (const auto &[name, grams, reps] : w.sets) {
@@ -133,6 +135,7 @@ class Importer {
             } catch (const liftlog::Invalid &) {
                 return {key + ": invalid", false};
             } catch (const Broken &) {
+                continue;
             }
         }
         return {key + ": failed", false};
@@ -209,7 +212,9 @@ class Importer {
         try {
             id = s_.call([&](const std::string &t) { return client_.@@ll_exercise_find(«t, name»); }).id;
         } catch (const liftlog::NotFound &) {
+            id = std::nullopt;
         } catch (const liftlog::Invalid &) {
+            id = std::nullopt;
         }
         exercises_[name] = id;
         return id;

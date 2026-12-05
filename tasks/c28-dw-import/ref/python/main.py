@@ -51,15 +51,31 @@ class Import:
     def inline(self, kind, text):
         segs = segments(text)
         if len(segs) == 1 and segs[0][0] == "plain":
-            {"para": self.b.@@dw_para, "item": self.b.@@dw_item, "cell": self.b.@@dw_cell}[kind](segs[0][1])
+            t = segs[0][1]
+            if kind == "para":
+                self.b.@@dw_para(«t»)
+            elif kind == "item":
+                self.b.@@dw_item(«t»)
+            else:
+                self.b.@@dw_cell(«t»)
             return
-        {"para": self.b.@@dw_open_para, "item": self.b.@@dw_open_item, "cell": self.b.@@dw_open_cell}[kind]()
+        if kind == "para":
+            self.b.@@dw_open_para()
+        elif kind == "item":
+            self.b.@@dw_open_item()
+        else:
+            self.b.@@dw_open_cell()
         for style, t in segs:
             if style == "plain":
                 self.b.@@dw_plain(«t»)
             else:
                 self.b.@@dw_styled(«t, style»)
-        {"para": self.b.@@dw_close_para, "item": self.b.@@dw_close_item, "cell": self.b.@@dw_close_cell}[kind]()
+        if kind == "para":
+            self.b.@@dw_close_para()
+        elif kind == "item":
+            self.b.@@dw_close_item()
+        else:
+            self.b.@@dw_close_cell()
 
     def end_block(self):
         if self.block == "row":

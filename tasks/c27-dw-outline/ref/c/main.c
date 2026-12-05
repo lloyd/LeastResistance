@@ -70,7 +70,8 @@ static void outline(docweave_client *c, const char *name) {
             size_t len = 0;
             for (int64_t k = 0; k < depth_of_numbers; k++)
                 len += (size_t)snprintf(r->number + len, sizeof r->number - len, "%s%d", k ? "." : "", numbers[k]);
-            st = docweave_@@dw_text_of(c, «name, s->id», r->title);
+            int64_t section = s->id;
+            st = docweave_@@dw_text_of(c, «name, section», r->title);
             if (st != DOCWEAVE_OK) fail(st);
         } else if (strcmp(s->kind, "para") == 0 && strcmp(last[s->depth - 1].kind, "section") == 0) {
             for (int64_t k = nrows; k-- > 0;) {
