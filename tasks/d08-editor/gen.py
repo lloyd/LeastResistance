@@ -96,11 +96,11 @@ def edit_far_from_end(rng, base, q):
             cmds.append(f"b {rng.randint(1, 3)}")
         elif r < 0.88:
             cmds.append(f"d {rng.randint(1, 3)}")
-        elif r < 0.9998 or moves > 8 * 10 ** 6:
+        elif r < 0.9998 or moves + 2 * base + 100 > 9 * 10 ** 6:
             cmds.append(f"p {rng.randint(0, 12)}")
         else:
             k = rng.randint(base // 4, base)
-            moves += 2 * k
+            moves += 2 * k + 50
             cmds.append(f"r {k}")
             cmds.append(f"l {k + rng.randint(0, 50)}")
     return cmds
