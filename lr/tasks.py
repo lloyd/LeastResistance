@@ -23,7 +23,15 @@ _GEN_LOCKS_LOCK = threading.Lock()
 def release_seed() -> str:
     """Published results use a private seed, so hidden tests from the public
     tree are not the ones that decide a release."""
-    return os.environ.get("LR_SEED", "dev")
+    return os.environ.get("LR_SEED", PUBLIC_SEED)
+
+
+PUBLIC_SEED = "dev"
+
+
+def seed_key(seed: str | None = None) -> str:
+    """Names a seed in rows without revealing it."""
+    return hashlib.sha256((seed or release_seed()).encode()).hexdigest()[:12]
 
 
 @dataclass(frozen=True)

@@ -20,12 +20,19 @@ Budgets: {max_calls} tool calls, {max_output:,} output tokens and {max_minutes} 
 
 MAX_TOOL_CALLS = 40
 MAX_OUTPUT_TOKENS = 60_000
+# A task whose references are long gets more: the budget must leave room for
+# drafts and fixes, and stays the same in every language of the task.
+OUTPUT_PER_REFERENCE = 12
 MAX_SECONDS = 20 * 60
 
 
-def system_prompt(lang: Lang) -> str:
+def output_budget(largest_reference_tokens: int) -> int:
+    return max(MAX_OUTPUT_TOKENS, OUTPUT_PER_REFERENCE * largest_reference_tokens)
+
+
+def system_prompt(lang: Lang, max_output: int = MAX_OUTPUT_TOKENS) -> str:
     return SYSTEM.format(display=lang.display, toolchain=lang.toolchain, max_calls=MAX_TOOL_CALLS,
-                         max_output=MAX_OUTPUT_TOKENS, max_minutes=MAX_SECONDS // 60)
+                         max_output=max_output, max_minutes=MAX_SECONDS // 60)
 
 
 TOOLS = [

@@ -58,6 +58,13 @@ class RuntimeTests(unittest.TestCase):
             self.assertEqual(sandbox.user_args("podman"), ["--userns=keep-id"])
         self.assertEqual(sandbox.user_args("docker")[0], "--user")
 
+    def test_runtime_is_named_by_what_answers(self):
+        sandbox._RUNTIME_NAMES.clear()
+        podman = SimpleNamespace(stdout="podman version 5.2.0\n", stderr="", returncode=0)
+        with mock.patch("subprocess.run", return_value=podman), mock.patch.dict("os.environ", {"LR_RUNTIME": "docker"}):
+            self.assertEqual(sandbox.runtime_name(), "podman")
+        sandbox._RUNTIME_NAMES.clear()
+
     def test_unknown_runtime_is_refused(self):
         with mock.patch.dict("os.environ", {"LR_RUNTIME": "lxc"}), self.assertRaises(SystemExit):
             sandbox.runtime()
@@ -71,6 +78,10 @@ class RuntimeTests(unittest.TestCase):
         argv = " ".join(seen[0])
         for want in ("--network host", "REGISTRY=mirror.example/hub", "HTTPS_PROXY=http://127.0.0.1:3128"):
             self.assertIn(want, argv)
+
+
+class Gateway(AnthropicProvider):
+    pass
 
 
 class Plugin(Provider):
@@ -92,6 +103,28 @@ class ProviderTests(unittest.TestCase):
             self.assertEqual(load_class(f"{f}:Mine").name, "mine")
         with self.assertRaises(SystemExit):
             load_class("json:JSONDecoder")
+
+    def test_plugins_are_named_by_their_spec(self):
+        p = make("tests.test_operability:Plugin", None, None)
+        self.assertEqual((p.name, p.base_name()), ("tests.test_operability:Plugin", "plugin"))
+        with mock.patch.dict("os.environ", {"ANTHROPIC_API_KEY": "x"}):
+            g = make("tests.test_operability:Gateway", "m", None)
+            a = make("anthropic", "m", None)
+        self.assertEqual((g.name, g.base_name()), ("tests.test_operability:Gateway", "anthropic"))
+        self.assertEqual((a.name, a.base_name()), ("anthropic", "anthropic"))
+
+    def test_one_response_never_asks_past_its_cap(self):
+        with mock.patch.dict("os.environ", {"ANTHROPIC_API_KEY": "x"}):
+            p = AnthropicProvider(turn_tokens="1000")
+        seen = {}
+
+        def create(**kw):
+            seen.update(kw)
+            raise RuntimeError("stop here")
+        client = SimpleNamespace(messages=SimpleNamespace(stream=create))
+        with mock.patch.object(p.client, "with_options", return_value=client), self.assertRaises(RuntimeError):
+            p.conversation("s", "u", {}).next(500_000, 60)
+        self.assertEqual(seen["max_tokens"], 1000)
 
     def test_repeated_options_collect(self):
         self.assertEqual(parse_opts(["header=A: 1", "header=B: 2", "base_url=http://x"]),
@@ -127,6 +160,69 @@ class ProviderTests(unittest.TestCase):
         p.client = SimpleNamespace(messages=SimpleNamespace(count_tokens=refuse, create=None))
         with self.assertRaises(RuntimeError):
             p.count_tokens("hello")
+
+
+
+class IntegrityTests(unittest.TestCase):
+    def test_runs_refuse_the_public_seed(self):
+        from lr import cli
+        env = {k: v for k, v in __import__("os").environ.items() if k != "LR_SEED"}
+        with mock.patch.dict("os.environ", env, clear=True), self.assertRaises(SystemExit) as e, \
+                mock.patch("sys.argv", ["lr", "run", "--provider", "reference", "--tasks", "a01"]):
+            cli.main()
+        self.assertIn("LR_SEED", str(e.exception))
+
+    def test_public_seed_runs_are_marked(self):
+        from lr.report import caveats
+        from lr.tasks import seed_key
+        rows = [{"seed_key": seed_key("dev"), "commit": "abc"}, {"seed_key": seed_key("dev"), "commit": "def-dirty"}]
+        notes = " ".join(caveats(rows))
+        for want in ("public seed", "2 harness commits", "uncommitted"):
+            self.assertIn(want, notes)
+        self.assertEqual(caveats([{"seed_key": seed_key("secret"), "commit": "abc"}]), [])
+
+    def test_output_budget_grows_with_the_largest_reference(self):
+        from lr.prompt import MAX_OUTPUT_TOKENS, output_budget, system_prompt
+        from lr.run import task_budget
+        self.assertEqual(output_budget(100), MAX_OUTPUT_TOKENS)
+        self.assertEqual(output_budget(11_000), 132_000)
+        self.assertIn("132,000 output tokens", system_prompt(langs.get("go"), 132_000))
+        t = next(t for t in load_all() if t.id.startswith("c60"))
+        sizes = {lang: len(t.reference_text(langs.get(lang))) for lang in langs.LANGS}
+        fake = SimpleNamespace(tokenizer="chars", count_tokens=len)
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("lr.run.OUT_DIR", Path(tmp)):
+            self.assertEqual(task_budget(fake, t), output_budget(max(sizes.values())))
+
+    def test_grading_failures_show_expected_and_actual(self):
+        from lr.grade import run_cases
+        from lr.tasks import Case
+
+        class Sandbox:
+            def path(self, rel):
+                return Path("/nonexistent") / rel
+
+            def exec(self, cmd, stdin=b"", timeout=None, env=None):
+                return Result(b"wrong\n", b"", 0, False, 0.1)
+        passed, failures = run_cases(Sandbox(), langs.get("python"), [Case(b"in\n", b"right\n")])
+        self.assertEqual(passed, 0)
+        f = failures[0]
+        self.assertEqual((f["input"], f["expected"], f["actual"], f["reason"]),
+                         ("in\n", "right\n", "wrong\n", "stdout differs"))
+
+    @needs("python")
+    def test_rows_record_provenance_and_diagnostics(self):
+        from lr.run import run
+        with tempfile.TemporaryDirectory() as tmp, mock.patch("lr.run.OUT_DIR", Path(tmp)), \
+                mock.patch.dict("os.environ", {"LR_SEED": "unit"}):
+            task = next(t for t in load_all() if t.id.startswith("a02"))
+            [row] = run(ReferenceProvider(), [task], [langs.get("python")], 1, BACKEND, "unit", jobs=1)
+            transcript = json.loads(next(Path(tmp).rglob("transcripts/*.json")).read_text())
+        self.assertTrue(row["commit"])
+        self.assertEqual(row["provider_base"], "reference")
+        self.assertGreaterEqual(row["output_budget"], 60_000)
+        self.assertIn(row["runtime"], ("docker", "podman", "host"))
+        self.assertIn("lint", transcript)
+        self.assertIn("build_log", transcript)
 
 
 if __name__ == "__main__":

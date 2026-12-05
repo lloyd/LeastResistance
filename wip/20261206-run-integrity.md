@@ -20,8 +20,8 @@
 - `runtime` is read from the runtime itself (`docker version` names podman when it is podman), not from `LR_RUNTIME`.
 - A plug-in provider is recorded under its spec (`module:Class`), with the class it extends in `provider_base`.
 - Each row records `commit` (`git describe --always --dirty`) and the image digest it ran on; `lr score` warns when a run mixes commits.
-- Each trial writes `out/runs/<run>/diag/<task>.<lang>.<trial>.json`: build and lint output (tail), and for the first failing case its input, expected and actual output (first 4 KB each) and the grader's reason. Rows stay small.
-- The output budget is per task: the larger of 60,000 tokens and 12 times the largest reference across languages, so it is still the same in every language (Rule 8). The README states the rule.
+- The trial transcript, already beside the rows, adds build and lint output (tails) and, for up to five failing cases, the grader's reason with input, expected and actual output (first 4 KB each). Rows stay small.
+- The output budget is per task: the larger of 60,000 tokens and 12 times the largest reference across languages, so it is still the same in every language (Rule 8). One response stays capped at 64,000 tokens. The README states the rule.
 
 ## Done when
 

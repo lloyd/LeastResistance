@@ -5,7 +5,20 @@ from pathlib import Path
 
 from . import analysis as A
 from .langs import LANGS
-from .tasks import OUT_DIR
+from .tasks import OUT_DIR, seed_key, PUBLIC_SEED
+
+
+def caveats(mine) -> list[str]:
+    """What makes a run unofficial or hard to reproduce, one line each."""
+    out = []
+    if any(r.get("seed_key") == seed_key(PUBLIC_SEED) for r in mine):
+        out.append("Hidden tests came from the public seed: anyone can regenerate them. Unofficial.")
+    commits = sorted({r.get("commit") or "unrecorded" for r in mine})
+    if len(commits) > 1:
+        out.append(f"Rows ran on {len(commits)} harness commits: {', '.join(commits)}.")
+    if any(str(r.get("commit", "")).endswith("-dirty") for r in mine):
+        out.append("Some rows ran from a tree with uncommitted changes.")
+    return out
 
 
 def _f(x, fmt="{:.2f}"):
@@ -76,6 +89,8 @@ def report(rows, run, panel=None, base=None, previous=None, dropped=0) -> str:
                 "They are not benchmark results.", ""]
     if any(r["provider"] == "reference" for r in mine):
         out += ["> These rows come from the scripted reference agent, not a model.", ""]
+    for c in caveats(mine):
+        out += [f"> {c}", ""]
     plr = A.path_of_least_resistance(rows, run)
     out += ["## Path of least resistance", "", plr_line(plr), "", "## Scores by language", ""]
     out += scores_table(sc) + [""]
@@ -122,6 +137,8 @@ def print_scores(rows, runs, dropped=0):
         sc = A.scores(rows, run)
         print(f"\n{run}: path of least resistance: " + plr_line(A.path_of_least_resistance(rows, run)).replace("**", ""))
         print("\n".join(scores_table(sc)))
+        for c in caveats(A.select(rows, run)):
+            print(f"Note: {c}")
     if dropped:
         print(f"\n{dropped} rows with harness errors were left out; they say nothing about the model.")
 

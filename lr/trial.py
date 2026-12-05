@@ -8,7 +8,7 @@ from .grade import RUN_TIMEOUT, BUILD_TIMEOUT, grade_workspace, run_cases
 from .langs import Lang
 from .prompt import MAX_OUTPUT_TOKENS, MAX_SECONDS, MAX_TOOL_CALLS, system_prompt
 from .providers import Provider, empty_usage
-from .sandbox import BACKENDS, HarnessError, harness_fault, image_id, runtime
+from .sandbox import BACKENDS, HarnessError, harness_fault, image_id, runtime_name
 from .tasks import Task
 from .workspace import prepare
 
@@ -123,7 +123,8 @@ def _image(backend, lang):
 
 
 def run_trial(provider: Provider, task: Task, lang: Lang, backend: str, ref_tokens: int,
-              calibration: float | None, transcript: Path | None = None) -> dict:
+              calibration: float | None, transcript: Path | None = None,
+              max_output: int = MAX_OUTPUT_TOKENS, provenance: dict | None = None) -> dict:
     usage = empty_usage()
     model_seconds = 0.0
     ended, error = None, None
@@ -136,9 +137,9 @@ def run_trial(provider: Provider, task: Task, lang: Lang, backend: str, ref_toke
             prepare(ws, lang, task)
             with BACKENDS[backend](lang, ws) as sb:
                 tools = Tools(sb, lang, task)
-                convo = provider.conversation(system_prompt(lang), task.prompt(lang), {"lang": lang, "task": task})
+                convo = provider.conversation(system_prompt(lang, max_output), task.prompt(lang), {"lang": lang, "task": task})
                 while ended is None:
-                    left_out = MAX_OUTPUT_TOKENS - usage["output"]
+                    left_out = max_output - usage["output"]
                     left_s = MAX_SECONDS - (time.monotonic() - started)
                     if left_out <= 0:
                         ended = "output_budget"
@@ -159,7 +160,7 @@ def run_trial(provider: Provider, task: Task, lang: Lang, backend: str, ref_toke
                     if turn.stop == "refusal":
                         ended = "refusal"
                         break
-                    if usage["output"] > MAX_OUTPUT_TOKENS or turn.stop == "max_tokens":
+                    if usage["output"] > max_output or turn.stop == "max_tokens":
                         ended = "output_budget"
                         break
                     if not turn.calls:
@@ -202,8 +203,9 @@ def run_trial(provider: Provider, task: Task, lang: Lang, backend: str, ref_toke
     program_tokens = provider.count_tokens(program) if program else 0
     row = {
         "task": task.id, "tier": task.tier, "family": task.family, "lang": lang.name,
-        "provider": provider.name, "model": provider.model, "tokenizer": provider.tokenizer,
-        **provider.settings(), "backend": backend,
+        "provider": provider.name, "provider_base": provider.base_name(), "model": provider.model,
+        "tokenizer": provider.tokenizer, **provider.settings(), "backend": backend,
+        **(provenance or {}), "output_budget": max_output,
         "pass": int(passed), "partial": g.partial if g else 0.0,
         "hidden_passed": g.passed if g else 0, "hidden_total": len(task.hidden()),
         "first_build_ok": None if not tools or tools.first_build_ok is None else int(tools.first_build_ok),
@@ -221,11 +223,15 @@ def run_trial(provider: Provider, task: Task, lang: Lang, backend: str, ref_toke
         "model_seconds": round(model_seconds, 3), "tool_seconds": round(tools.tool_seconds, 3) if tools else 0.0,
         "calibration_seconds": calibration,
         "tool_time": round(tools.tool_seconds / calibration, 3) if calibration and tools else None,
-        "runtime": runtime() if backend == "docker" else "host", "image": _image(backend, lang),
+        "runtime": runtime_name() if backend == "docker" else "host", "image": _image(backend, lang),
         "wall_seconds": round(time.monotonic() - started, 3),
     }
     if transcript:
         transcript.parent.mkdir(parents=True, exist_ok=True)
-        transcript.write_text(json.dumps({"row": row, "log": log, "grade_failures": g.failures[:5] if g else None},
-                                         default=str, indent=1))
+        transcript.write_text(json.dumps({
+            "row": row, "log": log,
+            "build_log": g.build_log[-4000:] if g else None,
+            "lint": lint.stdout[-4000:].decode(errors="replace") + lint.stderr[-4000:].decode(errors="replace")
+            if lint is not None else None,
+            "grade_failures": g.failures[:5] if g else None}, default=str, indent=1))
     return row

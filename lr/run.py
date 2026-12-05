@@ -8,9 +8,10 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from .grade import BUILD_TIMEOUT, RUN_TIMEOUT
-from .langs import ROOT
+from .langs import LANGS, ROOT
+from .prompt import output_budget
 from .sandbox import BACKENDS
-from .tasks import OUT_DIR, release_seed
+from .tasks import OUT_DIR, seed_key
 from .trial import run_trial
 from .workspace import prepare
 
@@ -73,8 +74,15 @@ def ref_tokens(provider, task, lang) -> int:
 
 
 def _git_sha() -> str:
-    r = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True)
+    r = subprocess.run(["git", "describe", "--always", "--dirty", "--abbrev=12"], cwd=ROOT,
+                       capture_output=True, text=True)
     return r.stdout.strip() or "unknown"
+
+
+def task_budget(provider, task) -> int:
+    """The task's output budget, from its largest reference in any language,
+    so every language of the task gets the same one."""
+    return output_budget(max(ref_tokens(provider, task, lang) for lang in LANGS.values()))
 
 
 def run(provider, tasks, langs, trials, backend, run_id, jobs=4):
@@ -82,9 +90,9 @@ def run(provider, tasks, langs, trials, backend, run_id, jobs=4):
     rundir = OUT_DIR / "runs" / run_id
     rows_path = rundir / "trials.jsonl"
     rundir.mkdir(parents=True, exist_ok=True)
+    provenance = {"commit": _git_sha(), "seed_key": seed_key()}
     meta = {"run": run_id, "provider": provider.name, "model": provider.model, **provider.settings(),
-            "backend": backend, "seed_key": hashlib.sha256(release_seed().encode()).hexdigest()[:12],
-            "harness": _git_sha(), "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+            "backend": backend, **provenance, "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     if not (rundir / "meta.json").exists():
         (rundir / "meta.json").write_text(json.dumps(meta, indent=1))
     done = set()
@@ -98,7 +106,8 @@ def run(provider, tasks, langs, trials, backend, run_id, jobs=4):
 
     def one(t, l, i):
         row = run_trial(provider, t, l, backend, ref_tokens(provider, t, l), cal.get(_key(t, l)),
-                        rundir / "transcripts" / f"{t.id}-{l.name}-{i}.json")
+                        rundir / "transcripts" / f"{t.id}-{l.name}-{i}.json",
+                        max_output=task_budget(provider, t), provenance=provenance)
         row = {"run": run_id, "trial": i, **row}
         with _lock:
             with rows_path.open("a") as f:

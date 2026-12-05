@@ -69,6 +69,11 @@ def _untouched(lib: str, c: Case) -> bytes:
     return oracle(lib, fixture).connect()._dump().encode() + b"calls 0\n"
 
 
+def _head(b: bytes, n: int = 4096) -> str:
+    s = b[:n].decode(errors="replace")
+    return s + (f"[... {len(b) - n} more bytes]" if len(b) > n else "")
+
+
 def _stage(sb, c: Case):
     from .libs import state_file
     for rel, data in c.files:
@@ -91,6 +96,9 @@ def run_cases(sb, lang: Lang, cases: list[Case], stop_on_fail=False) -> tuple[in
             passed += 1
             continue
         failures.append({"case": n, "exit": r.exit_code, "timed_out": r.timed_out,
+                         "reason": state or ("timed out" if r.timed_out else "exit code" if not r.ok
+                                             else "stdout differs"),
+                         "input": _head(c.input), "expected": _head(c.expected), "actual": _head(r.stdout),
                          "stderr": (state + "\n" if state else "") + r.stderr[-2000:].decode(errors="replace")})
         if stop_on_fail:
             break
