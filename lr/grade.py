@@ -48,7 +48,7 @@ def _state_problem(sb, c: Case) -> str | None:
     from .libs import state_file
     for lib, want, ceiling in c.state:
         p = sb.path(state_file(lib))
-        got = p.read_bytes() if p.exists() else b"calls 0\n"
+        got = p.read_bytes() if p.exists() else _untouched(lib, c)
         head, _, last = got.removesuffix(b"\n").rpartition(b"\n")
         body = head + b"\n" if head else b""
         if not re.fullmatch(rb"calls \d+", last):
@@ -59,6 +59,14 @@ def _state_problem(sb, c: Case) -> str | None:
         if calls > ceiling:
             return f"{lib}: {calls} library calls, more than the ceiling of {ceiling}"
     return None
+
+
+def _untouched(lib: str, c: Case) -> bytes:
+    """A run that never calls a library leaves no state file; its state is
+    then the fixture's own."""
+    from .libs import fixture_file, oracle
+    fixture = dict(c.files).get(fixture_file(lib), b"").decode()
+    return oracle(lib, fixture).connect()._dump().encode() + b"calls 0\n"
 
 
 def _stage(sb, c: Case):

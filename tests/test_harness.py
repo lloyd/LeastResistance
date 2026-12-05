@@ -226,6 +226,21 @@ process.stdout.write(out.join("\\n") + "\\n");
         self.assertLess(g.passed, g.total)
         self.assertIn("state differs", g.failures[0]["stderr"])
 
+    def test_an_unused_library_keeps_its_fixture(self):
+        from lr.grade import _state_problem
+        from lr.libs import fixture_file
+        from lr.tasks import Case
+
+        class Empty:
+            def path(self, rel):
+                return Path("/nonexistent") / rel
+
+        fixture = b"tape a\nput k 1\n"
+        c = Case(b"", b"", ((fixture_file("kvtape"), fixture),), (("kvtape", fixture, 2),))
+        self.assertIsNone(_state_problem(Empty(), c))
+        c = Case(b"", b"", ((fixture_file("kvtape"), fixture),), (("kvtape", b"tape a\n", 2),))
+        self.assertIn("state differs", _state_problem(Empty(), c))
+
     @needs("python")
     def test_library_calls_are_capped(self):
         g = self._kv("", "    for _ in range(2000):\n        try:\n            client.@@open(«'x'»)\n"
