@@ -50,12 +50,12 @@ func segments(text string) []segment {
 }
 
 type line struct {
-	kind   string
-	level  int
-	text   string
-	cells  []string
-	key    string
-	value  string
+	kind  string
+	level int
+	text  string
+	cells []string
+	key   string
+	value string
 }
 
 func classify(s string) line {

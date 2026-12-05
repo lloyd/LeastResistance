@@ -16,13 +16,16 @@ class Session:
             try:
                 return fn(self.token)
             except liftlog.RateLimited:
-                ticks = self(lambda token: self.client.@@ll_retry_after(«token»))
-                if ticks > 0:
-                    self(lambda token: self.client.@@ll_wait(«token, ticks»))
+                self.pause()
             except liftlog.Expired:
                 self.token = self.client.@@ll_login(«self.handle, self.password»)
             except liftlog.Retryable:
                 pass
+
+    def pause(self):
+        ticks = self(lambda token: self.client.@@ll_retry_after(«token»))
+        if ticks > 0:
+            self(lambda token: self.client.@@ll_wait(«token, ticks»))
 
 
 def parse(lines):
@@ -36,6 +39,52 @@ def parse(lines):
     return workouts
 
 
+class Importer:
+    def __init__(self, client, s):
+        self.client, self.s = client, s
+        self.me = s(lambda token: client.@@ll_whoami(«token»))
+        self.exercises = {}
+
+    def exercise_id(self, name):
+        if name not in self.exercises:
+            try:
+                self.exercises[name] = self.s(lambda token: self.client.@@ll_exercise_find(«token, name»)).id
+            except (liftlog.NotFound, liftlog.Invalid):
+                self.exercises[name] = None
+        return self.exercises[name]
+
+    def add(self, upload, exercise, grams, reps):
+        self.s(lambda token: self.client.@@ll_upload_add(«token, upload, exercise, grams, reps»))
+
+    def run(self, key, day, title, sets):
+        """Imports one workout; returns the line to print and whether it was imported."""
+        client, s, me = self.client, self.s, self.me
+        try:
+            found = s(lambda token: client.@@ll_workout_find(«token, me, key»))
+            return f"{key}: exists as {found.id}", False
+        except liftlog.Invalid:
+            return f"{key}: invalid", False
+        except liftlog.NotFound:
+            pass
+        if not sets:
+            return f"{key}: empty", False
+        unknown = next((name for name, _, _ in sets if self.exercise_id(name) is None), None)
+        if unknown is not None:
+            return f"{key}: unknown exercise {unknown}", False
+        try:
+            upload = s(lambda token: client.@@ll_upload_begin(«token, day, title, key»))
+        except liftlog.Invalid:
+            return f"{key}: invalid", False
+        try:
+            for name, grams, reps in sets:
+                self.add(upload, self.exercises[name], grams, reps)
+        except liftlog.Invalid:
+            s(lambda token: client.@@ll_upload_abort(«token, upload»))
+            return f"{key}: invalid", False
+        workout = s(lambda token: client.@@ll_upload_commit(«token, upload»))
+        return f"{key}: imported as {workout}", True
+
+
 def main():
     lines = sys.stdin.read().splitlines()
     _, handle, password = lines[0].split()
@@ -45,50 +94,12 @@ def main():
     except liftlog.Denied:
         print("login denied")
         return
-    me = s(lambda token: client.@@ll_whoami(«token»))
-    exercises, out, imported = {}, [], 0
-
-    def exercise_id(name):
-        if name not in exercises:
-            try:
-                exercises[name] = s(lambda token: client.@@ll_exercise_find(«token, name»)).id
-            except (liftlog.NotFound, liftlog.Invalid):
-                exercises[name] = None
-        return exercises[name]
-
-    for key, day, title, sets in parse(lines[1:]):
-        try:
-            found = s(lambda token: client.@@ll_workout_find(«token, me, key»))
-            out.append(f"{key}: exists as {found.id}")
-            continue
-        except liftlog.Invalid:
-            out.append(f"{key}: invalid")
-            continue
-        except liftlog.NotFound:
-            pass
-        if not sets:
-            out.append(f"{key}: empty")
-            continue
-        unknown = next((name for name, _, _ in sets if exercise_id(name) is None), None)
-        if unknown is not None:
-            out.append(f"{key}: unknown exercise {unknown}")
-            continue
-        try:
-            upload = s(lambda token: client.@@ll_upload_begin(«token, day, title, key»))
-        except liftlog.Invalid:
-            out.append(f"{key}: invalid")
-            continue
-        try:
-            for name, grams, reps in sets:
-                ex = exercises[name]
-                s(lambda token: client.@@ll_upload_add(«token, upload, ex, grams, reps»))
-        except liftlog.Invalid:
-            s(lambda token: client.@@ll_upload_abort(«token, upload»))
-            out.append(f"{key}: invalid")
-            continue
-        workout = s(lambda token: client.@@ll_upload_commit(«token, upload»))
-        out.append(f"{key}: imported as {workout}")
-        imported += 1
+    im = Importer(client, s)
+    out, imported = [], 0
+    for workout in parse(lines[1:]):
+        line, done = im.run(*workout)
+        out.append(line)
+        imported += done
     out.append(f"imported {imported}")
     sys.stdout.write("".join(x + "\n" for x in out))
 
