@@ -4,6 +4,7 @@ import json
 import os
 import random
 import re
+import threading
 from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
@@ -14,6 +15,9 @@ TASKS_DIR = ROOT / "tasks"
 OUT_DIR = Path(os.environ.get("LR_OUT", ROOT / "out"))
 PUBLIC_CASES = 5
 HIDDEN_MIN, HIDDEN_MAX = 30, 100
+# Cells of one task run in parallel; one of them generates its hidden tests.
+_GEN_LOCKS: dict = {}
+_GEN_LOCKS_LOCK = threading.Lock()
 
 
 def release_seed() -> str:
@@ -111,16 +115,22 @@ class Task:
             src += source_hash(self.libs)
         key = hashlib.sha256(src + seed.encode()).hexdigest()[:16]
         cache = OUT_DIR / "tests" / self.id / f"{key}.json"
-        if cache.exists():
-            data = json.loads(cache.read_text())
-            return [_case(i, o) for i, o in data]
-        rng = random.Random(f"{seed}:{self.id}")
-        inputs = self.gen.hidden(rng)
-        if not HIDDEN_MIN <= len(inputs) <= HIDDEN_MAX:
-            raise ValueError(f"{self.id}: {len(inputs)} hidden cases, want {HIDDEN_MIN}-{HIDDEN_MAX}")
-        data = [(i, self.gen.solve(i)) for i in inputs]
-        cache.parent.mkdir(parents=True, exist_ok=True)
-        cache.write_text(json.dumps(data))
+        with _GEN_LOCKS_LOCK:
+            lock = _GEN_LOCKS.setdefault(cache, threading.Lock())
+        with lock:
+            if cache.exists():
+                data = json.loads(cache.read_text())
+                return [_case(i, o) for i, o in data]
+            rng = random.Random(f"{seed}:{self.id}")
+            inputs = self.gen.hidden(rng)
+            if not HIDDEN_MIN <= len(inputs) <= HIDDEN_MAX:
+                raise ValueError(f"{self.id}: {len(inputs)} hidden cases, want {HIDDEN_MIN}-{HIDDEN_MAX}")
+            data = [(i, self.gen.solve(i)) for i in inputs]
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            # Another process may read the cache at any moment: it only ever sees a whole file.
+            tmp = cache.with_suffix(f".{os.getpid()}.tmp")
+            tmp.write_text(json.dumps(data))
+            os.replace(tmp, cache)
         return [_case(i, o) for i, o in data]
 
     def prompt(self, lang: Lang | None = None) -> str:
