@@ -79,9 +79,9 @@ def public():
 
 
 _DIMS = {"length": ["m", "km", "cm", "mm", "in", "ft", "yd"], "mass": ["g", "kg", "mg"],
-         "time": ["s", "ms", "min", "h"], "volume": ["ml", "cl", "l"]}
-_EXTRA = [("hand", "length", 127, 1250), ("pace", "length", 3, 4), ("ct", "mass", 1, 5), ("cup", "volume", 250, 1),
-          ("tick", "time", 1, 60), ("wk", "time", 7, 1), ("st", "mass", 6350, 1), ("gill", "volume", 142, 1)]
+         "time": ["s", "ms", "min", "h"], "liquid": ["ml", "cl", "l"]}
+_EXTRA = [("hand", "length", 127, 1250), ("pace", "length", 3, 4), ("ct", "mass", 1, 5), ("cup", "liquid", 250, 1),
+          ("tick", "time", 1, 60), ("wk", "time", 7, 1), ("st", "mass", 6350, 1), ("gill", "liquid", 142, 1)]
 _NAMES = ["rain", "laps", "temps", "loads", "runs", "pours", "waits", "tides", "x1", "log_2", "a"]
 _MODES = ["floor", "ceil", "nearest", "exact"]
 

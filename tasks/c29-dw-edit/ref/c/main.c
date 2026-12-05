@@ -89,7 +89,7 @@ static int run(char *line) {
     snprintf(word, sizeof word, "%s", text);
     word[strcspn(word, " ")] = '\0';
     int64_t node = 0, n = 0;
-    int st = select_node(f[1], &node);
+    int st = select_node(f[1] ? f[1] : text, &node);
     if (st) return st;
     const char *op = f[0];
     if (strcmp(op, "show") == 0) {

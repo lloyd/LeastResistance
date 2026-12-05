@@ -13,7 +13,7 @@ const MAX_UNITS: usize = 256;
 const MAX_READINGS: usize = 10_000;
 const DEFAULT_CAPACITY: i64 = 100;
 
-const BUILTIN_DIMENSIONS: [(&str, &str); 4] = [("length", "m"), ("mass", "g"), ("time", "s"), ("volume", "ml")];
+const BUILTIN_DIMENSIONS: [(&str, &str); 4] = [("length", "m"), ("mass", "g"), ("time", "s"), ("liquid", "ml")];
 const BUILTIN_UNITS: [(&str, &str, i64, i64); 17] = [
     ("m", "length", 1, 1),
     ("km", "length", 1000, 1),
@@ -29,9 +29,9 @@ const BUILTIN_UNITS: [(&str, &str, i64, i64); 17] = [
     ("ms", "time", 1, 1000),
     ("min", "time", 60, 1),
     ("h", "time", 3600, 1),
-    ("ml", "volume", 1, 1),
-    ("cl", "volume", 10, 1),
-    ("l", "volume", 1000, 1),
+    ("ml", "liquid", 1, 1),
+    ("cl", "liquid", 10, 1),
+    ("l", "liquid", 1000, 1),
 ];
 
 #[derive(Debug, Clone, PartialEq, Eq)]

@@ -72,7 +72,7 @@ struct UnitDef {
 };
 
 inline const std::map<std::string, std::string> &builtin_dims() {
-    static const std::map<std::string, std::string> m = {{"length", "m"}, {"mass", "g"}, {"time", "s"}, {"volume", "ml"}};
+    static const std::map<std::string, std::string> m = {{"length", "m"}, {"mass", "g"}, {"time", "s"}, {"liquid", "ml"}};
     return m;
 }
 
@@ -82,8 +82,8 @@ inline const std::map<std::string, UnitDef> &builtin_units() {
         {"mm", {"length", 1, 1000}},   {"in", {"length", 127, 5000}}, {"ft", {"length", 381, 1250}},
         {"yd", {"length", 1143, 1250}}, {"g", {"mass", 1, 1}},        {"kg", {"mass", 1000, 1}},
         {"mg", {"mass", 1, 1000}},     {"s", {"time", 1, 1}},         {"ms", {"time", 1, 1000}},
-        {"min", {"time", 60, 1}},      {"h", {"time", 3600, 1}},      {"ml", {"volume", 1, 1}},
-        {"cl", {"volume", 10, 1}},     {"l", {"volume", 1000, 1}},
+        {"min", {"time", 60, 1}},      {"h", {"time", 3600, 1}},      {"ml", {"liquid", 1, 1}},
+        {"cl", {"liquid", 10, 1}},     {"l", {"liquid", 1000, 1}},
     };
     return m;
 }

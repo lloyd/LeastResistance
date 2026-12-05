@@ -3,7 +3,7 @@ from lr.libs import oracle
 FIXTURE = """capacity 6
 dimension data B
 unit KiB data 1024 1
-unit cup volume 250 1
+unit cup liquid 250 1
 register flour 1500 g
 register jar 2 l
 register milk 750 ml
@@ -118,8 +118,8 @@ def public():
 
 _REGS = ["flour", "jar", "milk", "rope", "spare", "salt", "oil", "tank", "cable", "clock", "wait", "disk", "a1", "b_2"]
 _BUILTIN = {"length": ["m", "km", "cm", "mm", "in", "ft", "yd"], "mass": ["g", "kg", "mg"],
-            "time": ["s", "ms", "min", "h"], "volume": ["ml", "cl", "l"]}
-_NEW_UNITS = ["tbsp", "pinch", "furl", "span", "stone", "tock", "jug", "drop", "Mb", "pt", "bar", "ell"]
+            "time": ["s", "ms", "min", "h"], "liquid": ["ml", "cl", "l"]}
+_NEW_UNITS = ["tbsp", "pinch", "furl", "stone", "tock", "jug", "drop", "Mb", "pt", "bar", "ell"]
 _NEW_DIMS = [("money", "cent"), ("data", "B"), ("count", "pc"), ("angle", "deg")]
 _MODES = ["floor", "ceil", "nearest", "exact"]
 
@@ -132,7 +132,7 @@ def _fixture(rng):
         lines.append(f"dimension {d} {b}")
         units[d] = [b]
     for name in rng.sample(["cup", "KiB", "hand", "ct", "wk"], rng.randint(0, 4)):
-        d, n, m = {"cup": ("volume", 250, 1), "KiB": ("data", 1024, 1), "hand": ("length", 127, 1250),
+        d, n, m = {"cup": ("liquid", 250, 1), "KiB": ("data", 1024, 1), "hand": ("length", 127, 1250),
                    "ct": ("mass", 1, 5), "wk": ("time", 604800, 1)}[name]
         if d not in units or n > 10000:
             continue

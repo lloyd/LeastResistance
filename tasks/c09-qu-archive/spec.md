@@ -50,7 +50,7 @@ These use the store in `quant_fixture.txt`.
 
 Input:
 ```
-archive shelf_log kg
+archive pantry_log kg
 flour
 sugar
 salt
@@ -60,12 +60,12 @@ yeast
 
 Output:
 ```
-flour: archived as shelf_log[2] = 2 kg
-sugar: archived as shelf_log[3] = 0 kg
-salt: archived as shelf_log[4] = 0 kg
+flour: archived as pantry_log[2] = 2 kg
+sugar: archived as pantry_log[3] = 0 kg
+salt: archived as pantry_log[4] = 0 kg
 spare: denied
-yeast: archived as shelf_log[5] = 0 kg
-shelf_log: 6 readings
+yeast: archived as pantry_log[5] = 0 kg
+pantry_log: 6 readings
 ```
 
 Input:
@@ -92,7 +92,7 @@ tanks: 3 readings
 
 Input:
 ```
-archive shelf_log g
+archive pantry_log g
 yeast
 yeast
 tank_a
@@ -102,16 +102,16 @@ sugar
 
 Output:
 ```
-yeast: archived as shelf_log[2] = 7 g
+yeast: archived as pantry_log[2] = 7 g
 yeast: not_found
 tank_a: mismatch
-sugar: archived as shelf_log[3] = 400 g
-flour: archived as shelf_log[4] = 2500 g
+sugar: archived as pantry_log[3] = 400 g
+flour: archived as pantry_log[4] = 2500 g
 oil: mismatch
-salt: archived as shelf_log[5] = 30 g
+salt: archived as pantry_log[5] = 30 g
 spare: denied
 tank_a: mismatch
 tank_b: mismatch
 tank_c: mismatch
-shelf_log: 6 readings
+pantry_log: 6 readings
 ```
