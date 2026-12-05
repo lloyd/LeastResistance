@@ -29,7 +29,7 @@ static uint32_t slot_of(const char *name) {
     if (!keys[h]) {
         keys[h] = k;
         slots[h] = used;
-        strcpy(names[used], name);
+        memcpy(names[used], name, sizeof names[used]);
         used++;
     }
     return slots[h];

@@ -44,6 +44,9 @@ int main(void) {
        meet at the cursor make every edit cost only the characters it touches.
        The text after the cursor is kept reversed, its first character last. */
     struct buf left = {0}, right = {0}, out = {0};
+    reserve(&left, 1);
+    reserve(&right, 1);
+    reserve(&out, 1);
     for (long n = 0; n < q; n++) {
         char cmd = p[0];
         p += 2;
