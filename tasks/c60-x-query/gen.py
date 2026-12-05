@@ -980,7 +980,7 @@ def _hidden_case(rng, n):
     if kv is not None:
         kvtext = _fixture(kv, [("notes", [("a", 1)])] if rng.random() < 0.3 else [])
     else:
-        kvtext = rng.choice(["tape other\nput x 1\n", "tape lift\n", "tape lift\ntape notes\nput b 2\n"])
+        kvtext = rng.choice(["", "tape other\nput x 1\n", "tape lift\n", "tape lift\ntape notes\nput b 2\n"])
     lines = [f"login {me} {w.pw[me] + ('x' if rng.random() < 0.04 else '')}"]
     qg = QueryGen(rng, names, sorted(w.exercises))
     cmds = []
