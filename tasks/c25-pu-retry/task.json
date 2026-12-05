@@ -1,0 +1,1 @@
+{"id": "c25-pu-retry", "tier": "C", "family": "pulse", "libs": ["pulse"], "title": "pulse: a session script with retries"}

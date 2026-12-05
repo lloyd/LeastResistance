@@ -101,7 +101,7 @@ int main(void) {
     while (fgets(buf, sizeof buf, stdin)) {
         char *cmd = strtok(buf, " \t\r\n");
         if (!cmd) continue;
-        int64_t n[MAX_WORDS];
+        int64_t n[MAX_WORDS] = {0};
         int count = 0;
         for (char *w = strtok(NULL, " \t\r\n"); w && count < MAX_WORDS; w = strtok(NULL, " \t\r\n"))
             n[count++] = strtoll(w, NULL, 10);

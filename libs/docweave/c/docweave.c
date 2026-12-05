@@ -402,7 +402,7 @@ static int cmp_entries(const void *a, const void *b) {
 
 static void save(docweave_client *c) {
     if (!c->save) return;
-    qsort(c->docs, c->ndocs, sizeof *c->docs, cmp_entries);
+    if (c->ndocs) qsort(c->docs, c->ndocs, sizeof *c->docs, cmp_entries);
     FILE *f = fopen("docweave_state.txt", "w");
     if (!f) return;
     for (size_t i = 0; i < c->ndocs; i++) {
@@ -809,7 +809,7 @@ int docweave_@@dw_docs(docweave_client *c, «const char *after, int64_t limit»,
                        int64_t *count) {
     c->calls++;
     if (limit < 1 || limit > 50) return done(c, DOCWEAVE_INVALID);
-    qsort(c->docs, c->ndocs, sizeof *c->docs, cmp_entries);
+    if (c->ndocs) qsort(c->docs, c->ndocs, sizeof *c->docs, cmp_entries);
     int64_t n = 0;
     for (size_t i = 0; i < c->ndocs && n < limit; i++)
         if (strcmp(c->docs[i].name, after) > 0) copy_out(names[n++], DOCWEAVE_NAME_MAX + 1, c->docs[i].name);
