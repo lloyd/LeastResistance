@@ -5,14 +5,14 @@
 int main(void) {
     size_t n = 0;
     long long q = 0;
-    if (scanf("%zu %lld", &n, &q) != 2) return 1;
+    if (scanf("%zu %lld", &n, &q) != 2) exit(1);
     long long *arrive = malloc(n * sizeof *arrive);
     long long *rem = malloc(n * sizeof *rem);
     /* A ring of n slots: no job is ever queued twice. */
     size_t *ring = malloc(n * sizeof *ring);
-    if (!arrive || !rem || !ring) return 1;
+    if (!arrive || !rem || !ring) exit(1);
     for (size_t i = 0; i < n; i++)
-        if (scanf("%lld %lld", &arrive[i], &rem[i]) != 2) return 1;
+        if (scanf("%lld %lld", &arrive[i], &rem[i]) != 2) exit(1);
 
     static char obuf[1 << 16];
     setvbuf(stdout, obuf, _IOFBF, sizeof obuf);

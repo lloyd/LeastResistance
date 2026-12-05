@@ -40,14 +40,14 @@ static int pop(struct heap *h) {
 int main(void) {
     size_t q = 0;
     if (scanf("%zu", &q) != 1) return 1;
-    struct heap low = {malloc((q + 1) * sizeof(int)), 0};
-    struct heap high = {malloc((q + 1) * sizeof(int)), 0};
-    if (!low.a || !high.a) return 1;
+    struct heap low = {calloc(q + 1, sizeof(int)), 0};
+    struct heap high = {calloc(q + 1, sizeof(int)), 0};
+    if (!low.a || !high.a) exit(1);
     static char obuf[1 << 16];
     setvbuf(stdout, obuf, _IOFBF, sizeof obuf);
     char t[16];
     for (size_t k = 0; k < q; k++) {
-        if (scanf("%15s", t) != 1) return 1;
+        if (scanf("%15s", t) != 1) exit(1);
         if (t[0] == '?') {
             printf("%d\n", -low.a[0]);
             continue;
