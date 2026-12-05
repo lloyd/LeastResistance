@@ -1,0 +1,24 @@
+# LeastResistance
+
+A benchmark for LLM programming-language fluency.
+
+## Purpose
+
+LeastResistance measures which programming languages a model writes fluently. Every task is a stdin-to-stdout program in Rust, Go, JavaScript, Lua, C, C++ and Python, run in an identical tool harness, so every cross-language comparison is paired on the same task. It answers, with a stated confidence: is a model better at Go or Rust, at JavaScript or Lua, how much does a Lua fine-tune gain over its base, and how much better is a new model version than the last.
+
+## Rules
+
+1. **No documentation.** The only hand-maintained prose in the tree is this README, `wip/`, and the task specs in `tasks/*/spec.md`, which are product: they are the prompts models see. `CLAUDE.md` and `AGENTS.md` say one thing: read the README. Generated artifacts (tests, results, reports) are allowed if one command regenerates them and nobody edits them by hand; they live outside the tree. *Why:* every extra prose file is a place for drift to hide. (Amends the Sassy default to name the task specs.)
+2. **Comments say why, never what.** No commented-out code, TODOs, changelogs or SOW references in code. *Why:* the code says what.
+3. **SOW refs live in commit titles only.** *Why:* `git log --grep` is the archive.
+4. **Every non-trivial change has a SOW** in `wip/`, shaped and sized per Sassy v0.2. *Why:* the approver must be able to read what they approve.
+5. **Every task exists in all seven languages,** with one spec and one hidden test corpus graded by byte comparison. *Why:* comparisons are only fair when paired on the same task.
+6. **Every task is deterministic.** Hashes, PRNGs and tie-breaks are specified, so there is exactly one correct output. *Why:* grading is byte comparison.
+7. **No task is trivialized by one language's built-ins,** and language-specific traps are kept on purpose. *Why:* the benchmark measures fluency, not library luck.
+8. **The harness is identical across languages.** One system prompt differing only in language name and toolchain line, the same six tools, the same budgets. *Why:* any difference would be measured as fluency.
+9. **Every reference solution passes its hidden tests and lints clean.** *Why:* resistance is measured against it.
+10. **Who rules:** Lloyd Hilaiel accepts SOWs and amendments to Purpose and Rules.
+
+## How it works
+
+Nothing is built yet. Two SOWs are in flight in `wip/`: the harness with tier A, and the analysis of trial rows.
