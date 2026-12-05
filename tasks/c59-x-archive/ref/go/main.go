@@ -14,8 +14,8 @@ import (
 )
 
 const (
-	uptoKey = "upto"
-	pageSize    = 100
+	uptoKey  = "upto"
+	pageSize = 100
 )
 
 var kinds = []struct {
@@ -60,8 +60,8 @@ func retried(fn func() (int64, error)) (int64, error) {
 }
 
 type archiver struct {
-	events *pulse.Client
-	tapes  *kvtape.Client
+	events    *pulse.Client
+	tapes     *kvtape.Client
 	batchSize int
 }
 
