@@ -10,9 +10,9 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
       - if: github.event_name == 'pull_request'
-        run: npx -y github:lloyd/sassy check --allow tasks/ --base origin/${{ github.base_ref }}
+        run: npx -y github:lloyd/sassy check --allow tasks/ --allow libs/ --base origin/${{ github.base_ref }}
       - if: github.event_name != 'pull_request'
-        run: npx -y github:lloyd/sassy check --allow tasks/
+        run: npx -y github:lloyd/sassy check --allow tasks/ --allow libs/
 
   test:
     runs-on: ubuntu-latest
@@ -20,6 +20,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
+      - run: pip install anthropic
       - run: python -m lr images --quiet
       - run: LR_TEST_BACKEND=docker python -m unittest discover -s tests -t .
       - run: python -m lr verify --backend docker
