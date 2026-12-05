@@ -64,7 +64,10 @@ int main(void) {
                 if ((size_t)seq >= ndates) {
                     size_t grown = (size_t)seq * 2 + 1;
                     int64_t *d = realloc(dates, grown * sizeof *d);
-                    if (!d) return 1;
+                    if (!d) {
+                        free(dates);
+                        return 1;
+                    }
                     memset(d + ndates, 0, (grown - ndates) * sizeof *d);
                     dates = d;
                     ndates = grown;

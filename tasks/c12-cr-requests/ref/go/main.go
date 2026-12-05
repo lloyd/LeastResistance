@@ -45,7 +45,8 @@ func bookOrBump(c *cronicle.Client, f []string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	id, err := c.@@cr_book(«res, s, s + length, who»)
+	stop := s + length
+	id, err := c.@@cr_book(«res, s, stop, who»)
 	if err == nil {
 		return fmt.Sprintf("#%d", id), nil
 	}
@@ -61,7 +62,8 @@ func bookOrBump(c *cronicle.Client, f []string) (string, error) {
 	if found/1000 != s/1000 {
 		return "taken", nil
 	}
-	if id, err = c.@@cr_book(«res, found, found + length, who»); err != nil {
+	stop = found + length
+	if id, err = c.@@cr_book(«res, found, stop, who»); err != nil {
 		return "", err
 	}
 	t, err := c.@@cr_format_time(«found % 1000»)
@@ -93,7 +95,8 @@ func request(c *cronicle.Client, f []string) (string, error) {
 		if err != nil {
 			return "", err
 		}
-		s, err := c.@@cr_stamp(«day, bk.Start % 1000»)
+		minute := bk.Start % 1000
+		s, err := c.@@cr_stamp(«day, minute»)
 		if err != nil {
 			return "", err
 		}

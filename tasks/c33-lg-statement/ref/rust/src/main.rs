@@ -49,13 +49,13 @@ fn main() {
         loop {
             let page = client.@@lg_register(«name, after, 100»).unwrap();
             for &(seq, amount) in &page {
-                if !dates.contains_key(&seq) {
+                let date = dates.entry(seq).or_insert_with(|| {
                     let d = client.@@lg_entry_date(«seq»).unwrap();
-                    dates.insert(seq, format!("{:04}-{:02}-{:02}", d / 10000, d / 100 % 100, d % 100));
-                }
+                    format!("{:04}-{:02}-{:02}", d / 10000, d / 100 % 100, d % 100)
+                });
                 total += amount;
                 n += 1;
-                writeln!(out, "{seq} {} {} {}", dates[&seq], money(amount, scale), money(total, scale)).unwrap();
+                writeln!(out, "{seq} {date} {} {}", money(amount, scale), money(total, scale)).unwrap();
             }
             if page.len() < 100 {
                 break;

@@ -473,7 +473,7 @@ class Client {
         return id;
     }
 
-    std::int64_t new_workout(std::int64_t a, std::int64_t day, const std::string &title, const std::string &key) {
+    std::int64_t make_workout(std::int64_t a, std::int64_t day, const std::string &title, const std::string &key) {
         std::int64_t id = new_id();
         workouts_[id] = {a, day, title, key};
         return id;
@@ -485,7 +485,7 @@ class Client {
         return 0;
     }
 
-    std::int64_t club_named(const std::string &name) const {
+    std::int64_t club_id_by_name(const std::string &name) const {
         for (const auto &[id, k] : clubs_)
             if (k.name == name) return id;
         return 0;
@@ -809,7 +809,7 @@ class Client {
         return run(token, true, [&](std::int64_t me) {
             detail::check_day(day);
             detail::check_word(title);
-            return new_workout(me, day, title, "");
+            return make_workout(me, day, title, "");
         });
     }
 
@@ -906,7 +906,7 @@ class Client {
             detail::check_day(day);
             auto src = workout(workout_id);
             see(me, src.athlete);
-            std::int64_t w = new_workout(me, day, src.title, "");
+            std::int64_t w = make_workout(me, day, src.title, "");
             for (const auto &s : sets_of(workout_id)) add_set(w, s.exercise, s.grams, s.reps);
             return w;
         });
@@ -1093,7 +1093,7 @@ class Client {
     std::int64_t @@ll_club_create(«const std::string &token, const std::string &name, bool open») {
         return run(token, true, [&](std::int64_t me) {
             detail::check_slug(name);
-            if (club_named(name)) throw Conflict("club " + name + " exists");
+            if (club_id_by_name(name)) throw Conflict("club " + name + " exists");
             std::int64_t id = new_id();
             clubs_[id] = {name, me, open};
             members_[{id, me}] = {me, "owner", today_};
@@ -1111,7 +1111,7 @@ class Client {
     Club @@ll_club_find(«const std::string &token, const std::string &name») {
         return run(token, true, [&](std::int64_t) {
             detail::check_slug(name);
-            std::int64_t id = club_named(name);
+            std::int64_t id = club_id_by_name(name);
             if (!id) throw NotFound("no club " + name);
             return club_view(id);
         });
@@ -1241,7 +1241,7 @@ class Client {
             detail::check_slug(name);
             auto &k = club(club_id);
             if (k.owner != me) throw Denied("not the owner");
-            if (club_named(name)) throw Conflict("club " + name + " exists");
+            if (club_id_by_name(name)) throw Conflict("club " + name + " exists");
             k.name = name;
         });
     }
@@ -1439,7 +1439,7 @@ class Client {
                 u.state = "failed";
                 throw Failed("upload damaged");
             }
-            std::int64_t w = new_workout(me, u.day, u.title, u.key);
+            std::int64_t w = make_workout(me, u.day, u.title, u.key);
             for (const auto &[e, g, r] : u.lines) add_set(w, e, g, r);
             u.state = "committed";
             u.workout = w;

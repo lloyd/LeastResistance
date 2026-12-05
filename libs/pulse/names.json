@@ -11,7 +11,7 @@
   "pu_map": ["scale", "transform", "affine", "remap"],
   "pu_filter": ["sieve", "keep_residue", "select_mod", "residue"],
   "pu_window": ["batch_sum", "chunk", "tumble", "group_sum"],
-  "pu_debounce": ["settle", "quiesce", "hush", "calm"],
+  "pu_debounce": ["settle", "quiesce", "hush", "dampen"],
   "pu_merge": ["join", "combine", "union_of", "interleave"],
   "pu_streams": ["list_streams", "stream_names", "catalog", "topics"],
   "pu_kind": ["kind_of", "stream_kind", "describe", "flavor"],
