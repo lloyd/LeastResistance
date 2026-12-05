@@ -19,7 +19,9 @@ def verify_cell(task, lang, backend):
             lint = sb.exec(lang.lint, timeout=120)
         g = grade_workspace(ws, lang, cases, backend, stop_on_fail=True)
     why = []
-    if not lint.ok:
+    if lint.timed_out:
+        why.append("lint: timed out after 120 s")
+    elif not lint.ok:
         why.append("lint: " + (lint.stdout + lint.stderr).decode(errors="replace").strip()[-1500:])
     if not g.built:
         why.append("build: " + g.build_log.strip())
