@@ -1006,5 +1006,26 @@ def _hidden_case(rng, n):
     return _finish(_case(_lines(lines), w.text(_config(rng)), kvtext))
 
 
+def _settled_case(rng):
+    """A large index that is mostly up to date, refreshed more than once: a run
+    that reads the sets of every listed workout, not only of the new and
+    changed ones, pays for it."""
+    count = rng.randint(5, 8)
+    names = sorted(rng.sample(NAMES, count))
+    w = World(rng, names, exercises=rng.randint(4, 10), workouts=(30, 50), days=(0, 200), sets=(1, 5))
+    me = rng.choice(names)
+    kv = _build_index(w, me, names if rng.random() < 0.7 else names[1:])
+    for h in rng.sample(names, rng.randint(1, 3)):
+        w.change(h, rng, rng.randint(1, 3))
+    lines = [f"login {me} {w.pw[me]}", "refresh"]
+    qg = QueryGen(rng, names, sorted(w.exercises))
+    for _ in range(rng.randint(6, 14)):
+        lines.append(qg.line())
+        if rng.random() < 0.25:
+            lines.append(rng.choice(["refresh", "refresh", f"track {rng.choice(names + ['zed'])}"]))
+    lines.append("refresh")
+    return _finish(_case(_lines(lines), w.text(_config(rng)), _fixture(kv)))
+
+
 def hidden(rng):
-    return [_hidden_case(rng, n) for n in range(60)]
+    return [_settled_case(rng) if n % 4 else _hidden_case(rng, n) for n in range(60)]

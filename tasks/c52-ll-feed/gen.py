@@ -190,13 +190,36 @@ def public():
     ]
 
 
+def _long_feed(rng):
+    """Many followed athletes with long histories, asked mostly about the last few
+    days: a run that reads the whole feed or looks things up one by one pays for it."""
+    w = World(rng, athletes=rng.randint(30, 60), exercises=rng.randint(10, 14), workouts=(15, 30), days=(0, 600),
+              sets=(0, 6), follow=0.0, hidden=0.15)
+    me = rng.choice(w.handles)
+    for h in w.handles:
+        if h != me and rng.random() < 0.8:
+            w.c.ll_follow(w.tok[me], w.ids[h])
+    lines = [f"login {me} {w.pw[me]}"]
+    for _ in range(rng.randint(2, 6)):
+        r = rng.random()
+        if r < 0.85:
+            day = w.today - rng.randint(20, 60)
+        elif r < 0.95:
+            day = rng.choice([w.today + 1, 100000])
+        else:
+            day = rng.randint(0, w.today)
+        lines.append(f"digest {day}")
+    return _case(_lines(lines), w.text())
+
+
 def hidden(rng):
     cases = []
     for n in range(40):
-        big = n >= 30
-        w = World(rng, athletes=rng.randint(12, 30) if big else rng.randint(2, 10), exercises=rng.randint(3, 14),
-                  workouts=(0, 12) if big else (0, 6), days=(0, 120), sets=(0, 6), follow=0.5 if big else 0.4,
-                  hidden=0.3)
+        if n >= 6:
+            cases.append(_long_feed(rng))
+            continue
+        w = World(rng, athletes=rng.randint(2, 10), exercises=rng.randint(3, 14), workouts=(0, 6), days=(0, 120),
+                  sets=(0, 6), follow=0.4, hidden=0.3)
         for h in rng.sample(w.handles, rng.randint(0, 2)):
             for _ in range(rng.randint(20, 60)):
                 w.workout(h, rng.randint(80, 120), rng.randint(0, 4))

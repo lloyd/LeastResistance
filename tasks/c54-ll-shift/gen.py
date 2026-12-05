@@ -236,10 +236,75 @@ def public():
     ]
 
 
+def _touch_up(rng, w, key):
+    """A `tags` line that keeps most of the workout's tags as they are now."""
+    k = next(k for k, x in w.c._workouts.items() if x.key == key)
+    tags = sorted(t for x, t in w.c._tags if x == k)
+    r = rng.random()
+    if r < 0.3 and tags:
+        tags.remove(rng.choice(tags))
+    elif r < 0.6 and len(tags) < 8:
+        tags.append(rng.choice(TAGS))
+    elif r < 0.8 and tags:
+        tags[rng.randrange(len(tags))] = rng.choice(TAGS)
+    tags += rng.sample(tags, min(len(tags), rng.choice([0, 0, 1, 2])))
+    rng.shuffle(tags)
+    return " ".join(["tags", key, *tags])
+
+
+def _heavy(rng, kind):
+    """Cases where a careless run pays far more than a careful one: long runs of
+    days with few workouts (per-day reads), or days crowded with one title (a
+    read per clash check) and well-tagged workouts that change little (calls
+    for tags that stay)."""
+    days = (0, 60) if kind == "crowded" else (0, 400)
+    w = World(rng, athletes=rng.randint(1, 4), exercises=rng.randint(3, 8), workouts=(0, 4), days=days,
+              sets=(1, 3), follow=0.3, hidden=0.2)
+    me = rng.choice(w.handles)
+    count = rng.randint(120, 200) if kind == "crowded" else rng.randint(60, 200)
+    titles = rng.sample(TITLES, 1 if kind == "crowded" else rng.randint(1, 3))
+    _mine(w, me, count, days, titles)
+    if kind == "crowded":
+        for k, x in w.c._workouts.items():
+            if x.key and rng.random() < 0.7:
+                for t in rng.sample(TAGS, 8):
+                    if sum(1 for y in w.c._tags if y[0] == k) < 8 and (k, t) not in w.c._tags:
+                        w.c.ll_workout_tag(w.tok[me], k, t)
+    pw = w.pw[me] + ("x" if rng.random() < 0.03 else "")
+    lines = [f"login {me} {pw}"]
+    share = 0.7 if kind == "sparse" else 0.4
+    for _ in range(rng.randint(6, 14)):
+        r = rng.random()
+        if r < share:
+            if kind == "crowded":
+                a = rng.randint(0, 50)
+                b = a + rng.randint(5, 20)
+                step = rng.choice([-1, 1]) * rng.choice([1, 1, 2, 3])
+            else:
+                a = rng.randint(0, 300)
+                b = a + rng.randint(40, 160)
+                step = rng.choice([-1, 1]) * rng.choice([1, 2, 3, 7, rng.randint(1, 40)])
+            if rng.random() < 0.05:
+                a, b = b + 1, a
+            lines.append(f"shift {a} {b} {step}")
+        elif kind == "crowded" or r < 0.92:
+            if rng.random() < 0.95:
+                lines.append(_touch_up(rng, w, f"w-{rng.randint(1, count)}"))
+            else:
+                lines.append(f"tags w-{count + 1} pr")
+        else:
+            old, new = rng.sample(TAGS + ["zz"], 2)
+            lines.append(f"retag {old} {new}")
+    return _case(_lines(lines), w.text())
+
+
 def hidden(rng):
     cases = []
     for n in range(50):
-        big = n >= 40
+        if n >= 10:
+            cases.append(_heavy(rng, "sparse" if n % 4 == 0 else "crowded"))
+            continue
+        big = n >= 6
         w = World(rng, athletes=rng.randint(1, 4), exercises=rng.randint(3, 8), workouts=(0, 4), days=(0, 120),
                   sets=(1, 3), follow=0.3, hidden=0.2)
         me = rng.choice(w.handles)

@@ -119,13 +119,13 @@ _SOURCES = ["clicks", "temps", "orders", "pings", "trades", "sensor"]
 _DERIVED = ["dbl", "evens", "trio", "calm", "both", "big", "odd", "neg", "tens", "pairs", "slow", "mix"]
 
 
-def _fixture(rng, subs=(0, 8), longest=6, sched=(0, 40)):
+def _fixture(rng, subs=(0, 8), longest=6, sched=(0, 40), sources=(1, 4), derived=(0, 7)):
     """A random store in the library's own dump format: a DAG of streams,
     future scheduled values, and subscriptions holding past events."""
     clock = rng.randint(0, 60)
-    srcs = rng.sample(_SOURCES, rng.randint(1, 4))
+    srcs = rng.sample(_SOURCES, rng.randint(*sources))
     names, lines = list(srcs), {s: f"stream {s} source {rng.randint(0, 80)}" for s in srcs}
-    for name in rng.sample(_DERIVED, rng.randint(0, 7)):
+    for name in rng.sample(_DERIVED, rng.randint(*derived)):
         kind = rng.choice(["map", "filter", "window", "debounce", "merge"])
         if kind == "merge" and len(names) < 2:
             kind = "map"
@@ -175,15 +175,20 @@ def _fixture(rng, subs=(0, 8), longest=6, sched=(0, 40)):
 def hidden(rng):
     cases = []
     for n in range(40):
-        fixture, _, names = _fixture(rng, subs=(0, 10), longest=rng.choice([6, 40, 120, 260]), sched=(0, 230))
+        fixture, _, names = _fixture(rng, subs=(8, 30), longest=rng.choice([6, 6, 6, 40, 120, 260]),
+                                     sched=(0, 230), sources=(2, 5), derived=(4, 12))
+        # Repeated names and several `*` make a run that rereads pay for it.
+        favourites = rng.sample(names, min(len(names), rng.randint(1, 3)))
         queries = []
-        for _ in range(rng.randint(1, 8)):
+        for _ in range(rng.randint(8, 24)):
             r = rng.random()
-            if r < 0.6:
+            if r < 0.35:
+                queries.append(rng.choice(favourites))
+            elif r < 0.6:
                 queries.append(rng.choice(names))
-            elif r < 0.75:
+            elif r < 0.8:
                 queries.append("*")
-            elif r < 0.9:
+            elif r < 0.92:
                 queries.append(rng.choice(["ghost", "zz9", "clicks", "dbl", "mix", "x_1"]))
             else:
                 queries.append(rng.choice(["Bad", "a-b", "x" * 17, "tab\\t"]))
