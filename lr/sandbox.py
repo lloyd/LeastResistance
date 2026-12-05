@@ -99,6 +99,23 @@ def runtime() -> str:
     return rt
 
 
+_RUNTIME_NAMES: dict = {}
+
+
+def runtime_name() -> str:
+    """What the runtime really is. A podman installed under the name docker
+    answers to docker but says podman in its version."""
+    rt = runtime()
+    if rt not in _RUNTIME_NAMES:
+        try:
+            r = subprocess.run([rt, "--version"], capture_output=True, text=True, timeout=30)
+            out = (r.stdout + r.stderr).lower()
+        except (OSError, subprocess.TimeoutExpired):
+            out = ""
+        _RUNTIME_NAMES[rt] = "podman" if "podman" in out else rt
+    return _RUNTIME_NAMES[rt]
+
+
 def user_args(rt: str) -> list[str]:
     # Files written in /work must belong to the invoking user. Rootless podman
     # cannot switch to an arbitrary uid, but keep-id maps the user through.

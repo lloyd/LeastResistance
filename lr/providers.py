@@ -5,6 +5,10 @@ from dataclasses import dataclass, field
 from .prompt import TOOLS
 
 
+# One response may use this many output tokens; the trial budget can be larger.
+TURN_TOKENS = 64_000
+
+
 @dataclass
 class ToolCall:
     id: str
@@ -47,6 +51,14 @@ class Provider:
     def settings(self) -> dict:
         return {"effort": self.effort or "default", "thinking": "default"}
 
+    def base_name(self) -> str:
+        """The built-in provider this one is or extends: a plug-in keeps its
+        own spec as its name, so rows can tell a gateway from the real thing."""
+        for cls in type(self).__mro__:
+            if cls in PROVIDERS.values():
+                return cls.name
+        return "plugin"
+
     def conversation(self, system: str, user: str, ctx: dict) -> "Conversation":
         raise NotImplementedError
 
@@ -78,6 +90,7 @@ class AnthropicProvider(Provider):
     ca           CA bundle to verify the gateway with
     region       AWS or Google Cloud region; project: Google Cloud project
     token_count  auto (default), api (count_tokens only) or probe (a one-token request)
+    turn_tokens  most output tokens one response may use (default 64000); the trial budget can be larger
     """
 
     name = "anthropic"
@@ -85,7 +98,8 @@ class AnthropicProvider(Provider):
                "vertex": "AnthropicVertex", "foundry": "AnthropicFoundry"}
 
     def __init__(self, model="claude-opus-5-5", effort=None, platform="anthropic", base_url=None, header=(),
-                 cert=None, key=None, ca=None, region=None, project=None, token_count="auto"):
+                 cert=None, key=None, ca=None, region=None, project=None, token_count="auto",
+                 turn_tokens=None):
         super().__init__(model, effort)
         import inspect
 
@@ -104,6 +118,7 @@ class AnthropicProvider(Provider):
         if token_count not in ("auto", "api", "probe"):
             raise SystemExit("token_count must be auto, api or probe")
         self.token_count = token_count
+        self.turn_tokens = int(turn_tokens or TURN_TOKENS)
         self._overhead = None
 
     @property
@@ -145,7 +160,8 @@ class AnthropicConversation(Conversation):
         self.messages = [{"role": "user", "content": user}]
 
     def next(self, max_output, timeout):
-        kwargs = dict(model=self.p.model, max_tokens=max_output, system=self.system, tools=TOOLS,
+        cap = getattr(self.p, "turn_tokens", TURN_TOKENS)
+        kwargs = dict(model=self.p.model, max_tokens=min(max_output, cap), system=self.system, tools=TOOLS,
                       messages=self.messages, cache_control={"type": "ephemeral"})
         if self.p.effort:
             kwargs["output_config"] = {"effort": self.p.effort}
@@ -254,4 +270,7 @@ def make(name: str, model: str | None, effort: str | None, opts: dict | None = N
     kw = dict(opts or {})
     if model:
         kw["model"] = model
-    return cls(effort=effort, **kw)
+    p = cls(effort=effort, **kw)
+    if name not in PROVIDERS:
+        p.name = name
+    return p

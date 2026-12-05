@@ -1,4 +1,5 @@
 import argparse
+import re
 import sys
 
 from . import langs as L
@@ -54,11 +55,17 @@ def cmd_calibrate(a):
 
 def cmd_run(a):
     from .run import run
+    from .tasks import PUBLIC_SEED, release_seed
+    if release_seed() == PUBLIC_SEED and not a.public_seed:
+        raise SystemExit("LR_SEED is not set, so hidden tests would come from the public seed and anyone could "
+                         "regenerate them. Set LR_SEED to a private value, or pass --public-seed for an "
+                         "unofficial run.")
     provider = _provider(a)
     if not a.skip_preflight:
         from .doctor import preflight
         preflight(_langs(a.langs), a.backend)
-    run_id = a.run_id or f"{provider.name}-{provider.model}" + (f"-{a.effort}" if a.effort else "")
+    run_id = a.run_id or re.sub(r"[^A-Za-z0-9._-]+", "_", f"{provider.name}-{provider.model}"
+                                + (f"-{a.effort}" if a.effort else ""))
     rows = run(provider, _tasks(a.tasks), _langs(a.langs), a.trials, a.backend, run_id, a.jobs)
     print(f"{sum(r['pass'] for r in rows)}/{len(rows)} new trials passed; rows in out/runs/{run_id}/trials.jsonl")
 
@@ -145,6 +152,8 @@ def main(argv=None):
     provider_args(sp, "anthropic")
     sp.add_argument("--trials", type=int, default=5)
     sp.add_argument("--skip-preflight", action="store_true", help="do not check each language's a01 reference first")
+    sp.add_argument("--public-seed", action="store_true",
+                    help="allow hidden tests from the public seed; the run is marked unofficial")
     sp.add_argument("--run-id", help="directory under out/runs; rerunning resumes it")
     sp.set_defaults(fn=cmd_run)
 
