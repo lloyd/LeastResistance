@@ -1,0 +1,1 @@
+{"id": "c38-lg-sync", "tier": "C", "family": "ledger", "libs": ["ledger"], "title": "ledger: sync a feed through a flaky store"}
