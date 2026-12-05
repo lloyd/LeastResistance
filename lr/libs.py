@@ -34,6 +34,7 @@ def _alternatives(lib: str) -> dict:
     return json.loads((LIBS_DIR / lib / "names.json").read_text())
 
 
+@cache
 def release_names(lib: str, seed: str) -> dict[str, str]:
     """Canonical function name to this release's name. Each library lists
     alternatives per function; the seed picks one, never a repeat."""
@@ -142,6 +143,7 @@ def name_index(libs) -> dict[str, str]:
     return idx
 
 
+@cache
 def all_names() -> dict[str, str]:
     return name_index(lib_names())
 
