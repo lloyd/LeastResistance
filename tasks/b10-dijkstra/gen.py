@@ -73,6 +73,17 @@ def random_graph(rng, n, m, wmax):
     return edges
 
 
+def reach_all(rng, n, m, wmax):
+    """A source and m edges over n vertices, a random tree from the source among them."""
+    order = list(range(1, n + 1))
+    rng.shuffle(order)
+    edges = [(order[rng.randrange(i)], order[i], rng.randint(1, wmax)) for i in range(1, n)]
+    while len(edges) < m:
+        edges.append((rng.randint(1, n), rng.randint(1, n), rng.randint(1, wmax)))
+    rng.shuffle(edges)
+    return order[0], edges
+
+
 def grid(rng, k, wmax):
     edges = []
     for r in range(k):
@@ -112,4 +123,9 @@ def hidden(rng):
             edges = random_graph(rng, n, m, wmax)
         q = rng.randint(1, min(n, 200))
         cases.append(fmt(n, rng.randint(1, n), edges, [rng.randint(1, n) for _ in range(q)]))
+    # Every vertex reachable in a large graph: picking the next vertex by scanning
+    # them all is quadratic and cannot finish in time.
+    for n, m, wmax in [(180000, 200000, 1000), (180000, 200000, 3), (200000, 200000, 50), (150000, 200000, 99)]:
+        s, edges = reach_all(rng, n, m, wmax)
+        cases.append(fmt(n, s, edges, [rng.randint(1, n) for _ in range(100)]))
     return cases

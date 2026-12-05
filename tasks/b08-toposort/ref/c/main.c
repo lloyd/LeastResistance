@@ -1,7 +1,7 @@
 #include <stdio.h>
 
-#define MAXN 100002
-#define MAXM 150000
+#define MAXN 200002
+#define MAXM 200000
 
 static int eu[MAXM], ev[MAXM], succ[MAXM], pred[MAXM];
 static int so[MAXN + 1], po[MAXN + 1], deg[MAXN], order[MAXN], pos[MAXN], walk[MAXN], heap[MAXN], hn;

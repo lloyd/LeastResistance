@@ -516,5 +516,5 @@ def hidden(rng):
     cases.append("push 3\njz 99\npush 0\njz 99\n")
     cases.append("ret\n")
     cases.append(".data 10 'h' 'i' 0x7fffffffffffffff -9223372036854775808\nld 13\nld 12\naddv\nprint\n")
-    cases += rng.sample(ASM_ERRORS, 14)
+    cases += ASM_ERRORS
     return cases

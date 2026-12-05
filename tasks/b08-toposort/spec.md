@@ -6,7 +6,7 @@ Library graph or topological-sort routines (such as Python's `graphlib`) are not
 
 ## Input
 
-- Line 1: `n m`, the number of vertices and edges, 1 ≤ n ≤ 100000, 0 ≤ m ≤ 150000. Vertices are numbered 1 to `n`.
+- Line 1: `n m`, the number of vertices and edges, 1 ≤ n ≤ 200000, 0 ≤ m ≤ 200000. Vertices are numbered 1 to `n`.
 - Then `m` lines `u v`, 1 ≤ u, v ≤ n: an edge from `u` to `v`, meaning `u` must come before `v`. Edges may repeat, and `u` may equal `v` (a self-loop).
 
 ## Algorithm

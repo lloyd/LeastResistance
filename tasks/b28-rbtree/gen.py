@@ -240,6 +240,25 @@ def script(rng, q, lim, mode, budget):
     return ops + ["dump"] if dumped + len(keys) <= budget else ops + ["select 1"]
 
 
+def rank_heavy(rng, n, q, churn):
+    """n random inserts, then rank and select near the top of the tree, with a
+    share churn of deletes and inserts among them."""
+    B = 10 ** 9
+    keys = rng.sample(range(-B, B + 1), n)
+    ops = [f"insert {k}" for k in keys]
+    keys.sort()
+    while len(ops) < q - 1:
+        r = rng.random()
+        if r < churn:
+            k = rng.randint(-B, B)
+            ops.append(f"{rng.choice(['insert', 'delete'])} {k if rng.random() < 0.5 else rng.choice(keys)}")
+        elif r < 0.5 + churn / 2:
+            ops.append(f"rank {keys[rng.randrange(len(keys) * 4 // 5, len(keys))] + rng.randint(-1, 1)}")
+        else:
+            ops.append(f"select {rng.randint(len(keys) * 4 // 5, len(keys) + 1)}")
+    return ops + ["dump"]
+
+
 def hidden(rng):
     B = 10 ** 9
     cases = []
@@ -252,4 +271,8 @@ def hidden(rng):
         else:
             mode = "asc" if i % 2 else "rand"
             cases.append(fmt(script(rng, 120000, B if mode == "rand" else 70000, mode, 200000)))
+    # A large tree asked for high ranks: counting keys by walking the tree in
+    # order cannot finish in time.
+    for n, churn in [(60000, 0.0), (60000, 0.1), (50000, 0.2), (70000, 0.05)]:
+        cases.append(fmt(rank_heavy(rng, n, 120000, churn)))
     return cases

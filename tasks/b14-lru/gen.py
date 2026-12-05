@@ -112,6 +112,35 @@ def gen_case(rng, q, keys, cap):
     return fmt(cap, ops + ["dump" if dumped + len(lru.val) <= 200000 else f"peek {base}"])
 
 
+def hot_case(rng, cap, fill, keys, q=300000):
+    """fill distinct puts, then q - fill operations, mostly on the least recently
+    used entries, the rest on random keys from 1 to keys."""
+    lru, sink = Lru(cap), []
+    ops = [f"put {k} {rng.randint(-99, 99)}" for k in rng.sample(range(1, keys + 1), fill)]
+    for op in ops:
+        lru.op(op.split(), sink)
+    while len(ops) < q - 1:
+        r, k = rng.random(), rng.randint(1, keys)
+        if rng.random() < 0.8:
+            # Mostly the least recently used entries: the far end of the order.
+            k = lru.prev[None]
+            for _ in range(rng.randint(0, 100)):
+                k = lru.prev[k]
+        if r < 0.3:
+            op = f"put {k} {rng.randint(-99, 99)}"
+        elif r < 0.7:
+            op = f"get {k}"
+        elif r < 0.8:
+            op = f"peek {k}"
+        elif r < 0.95:
+            op = f"add {k} {rng.randint(-99, 99)}"
+        else:
+            op = f"del {k}"
+        lru.op(op.split(), sink)
+        ops.append(op)
+    return fmt(cap, ops + ["dump"])
+
+
 def hidden(rng):
     cases = []
     for i in range(40):
@@ -122,4 +151,9 @@ def hidden(rng):
         else:
             q, keys, cap = 60000, rng.choice([20000, 300000]), rng.choice([1000, 100000])
         cases.append(gen_case(rng, q, keys, cap))
+    # A cache of 150000 or more entries, hit mostly at its far end: finding or moving an entry
+    # by walking the recency order cannot finish in time.
+    for cap, fill, keys in [(200000, 170000, 180000), (200000, 160000, 160000), (150000, 150000, 199999),
+                            (180000, 170000, 190000)]:
+        cases.append(hot_case(rng, cap, fill, keys))
     return cases

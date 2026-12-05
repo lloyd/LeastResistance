@@ -47,21 +47,35 @@ def word(rng, lo, hi):
 
 
 def random_cmds(rng, q, ins_hi, k_hi):
-    cmds = []
+    """Tracks the text length and cursor to keep moves and prints within budget."""
+    cmds, n, c, moved, printed = [], 0, 0, 0, 0
     for _ in range(q):
         r = rng.random()
+        k = rng.randint(0, k_hi)
         if r < 0.35:
-            cmds.append("i " + word(rng, 1, ins_hi))
-        elif r < 0.55:
-            cmds.append(f"l {rng.randint(0, k_hi)}")
-        elif r < 0.7:
-            cmds.append(f"r {rng.randint(0, k_hi)}")
+            w = word(rng, 1, ins_hi)
+            cmds.append("i " + w)
+            n, c = n + len(w), c + len(w)
+        elif r < 0.55 and moved + min(k, c) <= 2 * 10 ** 6:
+            cmds.append(f"l {k}")
+            moved += min(k, c)
+            c -= min(k, c)
+        elif r < 0.7 and moved + min(k, n - c) <= 2 * 10 ** 6:
+            cmds.append(f"r {k}")
+            moved += min(k, n - c)
+            c += min(k, n - c)
         elif r < 0.8:
-            cmds.append(f"b {rng.randint(0, k_hi)}")
+            cmds.append(f"b {k}")
+            n, c = n - min(k, c), c - min(k, c)
         elif r < 0.9:
-            cmds.append(f"d {rng.randint(0, k_hi)}")
+            cmds.append(f"d {k}")
+            n -= min(k, n - c)
+        elif printed + min(k, n - c) <= 2 * 10 ** 5:
+            cmds.append(f"p {k}")
+            printed += min(k, n - c)
         else:
-            cmds.append(f"p {rng.randint(0, k_hi)}")
+            cmds.append(f"p {rng.randint(0, 3)}")
+            printed += 3
     return cmds
 
 
