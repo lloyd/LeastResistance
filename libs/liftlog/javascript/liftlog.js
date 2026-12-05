@@ -261,12 +261,12 @@ class Client {
     return Client._get(this._exercises, e, "exercise");
   }
 
-  _isFollowing(a, b) {
+  _hasFollow(a, b) {
     return this._follows.some((p) => p[0] === a && p[1] === b);
   }
 
   _canSee(me, athlete) {
-    return athlete === me || !this._athletes.get(athlete).hidden || this._isFollowing(athlete, me);
+    return athlete === me || !this._athletes.get(athlete).hidden || this._hasFollow(athlete, me);
   }
 
   _see(me, athlete) {
@@ -360,7 +360,7 @@ class Client {
     return id;
   }
 
-  _newWorkout(athlete, d, title, key) {
+  _makeWorkout(athlete, d, title, key) {
     const w = { id: this._newId(), athlete, day: d, title, key };
     this._workouts.set(w.id, w);
     return w;
@@ -556,7 +556,7 @@ class Client {
     return this._call(token, true, (me) => {
       range(day, 0, MAX_DAY, "day");
       word(title);
-      return this._newWorkout(me, day, title, "").id;
+      return this._makeWorkout(me, day, title, "").id;
     });
   }
 
@@ -606,7 +606,7 @@ class Client {
     return this._call(token, true, (me) => {
       const off = cursorOffset(cursor, limit);
       const rows = [...this._workouts.values()]
-        .filter((w) => this._isFollowing(me, w.athlete) && this._canSee(me, w.athlete))
+        .filter((w) => this._hasFollow(me, w.athlete) && this._canSee(me, w.athlete))
         .sort((a, b) => b.day - a.day || b.id - a.id);
       return slice(this._workoutViews(rows), off, limit);
     });
@@ -648,7 +648,7 @@ class Client {
       range(day, 0, MAX_DAY, "day");
       const src = this._workout(workout);
       this._see(me, src.athlete);
-      const w = this._newWorkout(me, day, src.title, "");
+      const w = this._makeWorkout(me, day, src.title, "");
       for (const s of this._setsOf(src.id)) this._addSet(w, s.exercise, s.grams, s.reps);
       return w.id;
     });
@@ -1068,7 +1068,7 @@ class Client {
   @@ll_follow(«token, athlete») {
     return this._call(token, true, (me) => {
       this._athlete(athlete);
-      if (athlete === me || this._isFollowing(me, athlete)) throw new Conflict("cannot follow");
+      if (athlete === me || this._hasFollow(me, athlete)) throw new Conflict("cannot follow");
       this._follows.push([me, athlete]);
     });
   }
@@ -1076,7 +1076,7 @@ class Client {
   @@ll_unfollow(«token, athlete») {
     return this._call(token, true, (me) => {
       this._athlete(athlete);
-      if (!this._isFollowing(me, athlete)) throw new NotFound("not following");
+      if (!this._hasFollow(me, athlete)) throw new NotFound("not following");
       this._follows = this._follows.filter((p) => !(p[0] === me && p[1] === athlete));
     });
   }
@@ -1101,7 +1101,7 @@ class Client {
     return this._call(token, true, () => {
       this._athlete(follower);
       this._athlete(followee);
-      return this._isFollowing(follower, followee);
+      return this._hasFollow(follower, followee);
     });
   }
 
@@ -1158,7 +1158,7 @@ class Client {
         u.state = "failed";
         throw new Failed("upload damaged");
       }
-      const w = this._newWorkout(me, u.day, u.title, u.key);
+      const w = this._makeWorkout(me, u.day, u.title, u.key);
       for (const [e, g, r] of u.lines) this._addSet(w, e, g, r);
       u.state = "committed";
       u.workout = w.id;

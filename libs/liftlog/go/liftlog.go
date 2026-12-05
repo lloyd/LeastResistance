@@ -590,10 +590,10 @@ func (c *Client) club(id int64) *clubRow { return lookup(c.clubs, id, "club") }
 
 func (c *Client) exercise(id int64) *Exercise { return lookup(c.exercises, id, "exercise") }
 
-func (c *Client) isFollowing(a, b int64) bool { return hasPair(c.follows, a, b) >= 0 }
+func (c *Client) hasFollow(a, b int64) bool { return hasPair(c.follows, a, b) >= 0 }
 
 func (c *Client) canSee(me, athlete int64) bool {
-	return athlete == me || !c.athletes[athlete].hidden || c.isFollowing(athlete, me)
+	return athlete == me || !c.athletes[athlete].hidden || c.hasFollow(athlete, me)
 }
 
 func (c *Client) see(me, athlete int64) {
@@ -751,7 +751,7 @@ func (c *Client) addSet(w *workoutRow, exercise, grams, reps int64) int64 {
 	return id
 }
 
-func (c *Client) newWorkout(athlete, day int64, title, key string) *workoutRow {
+func (c *Client) makeWorkout(athlete, day int64, title, key string) *workoutRow {
 	w := &workoutRow{c.newID(), athlete, day, title, key}
 	c.workouts[w.id] = w
 	return w
@@ -766,7 +766,7 @@ func (c *Client) findAthlete(handle string) *athleteRow {
 	return nil
 }
 
-func (c *Client) clubNamed(name string) *clubRow {
+func (c *Client) clubIDByName(name string) *clubRow {
 	for _, k := range c.clubs {
 		if k.name == name {
 			return k
@@ -1038,7 +1038,7 @@ func (c *Client) @@ll_workout_create(«token string, day int64, title string») 
 	return call(c, token, true, func(me int64) int64 {
 		checkDay(day)
 		checkWord(title)
-		return c.newWorkout(me, day, title, "").id
+		return c.makeWorkout(me, day, title, "").id
 	})
 }
 
@@ -1105,7 +1105,7 @@ func (c *Client) @@ll_feed(«token string, cursor string, limit int64») (Page[W
 	return call(c, token, true, func(me int64) Page[Workout] {
 		off := cursorOffset(cursor, limit)
 		ws := filter(rows(c.workouts), func(w *workoutRow) bool {
-			return c.isFollowing(me, w.athlete) && c.canSee(me, w.athlete)
+			return c.hasFollow(me, w.athlete) && c.canSee(me, w.athlete)
 		})
 		sort.Slice(ws, func(i, j int) bool {
 			if ws[i].day != ws[j].day {
@@ -1167,7 +1167,7 @@ func (c *Client) @@ll_workout_copy(«token string, workout int64, day int64») (
 		checkDay(day)
 		src := c.workout(workout)
 		c.see(me, src.athlete)
-		w := c.newWorkout(me, day, src.title, "")
+		w := c.makeWorkout(me, day, src.title, "")
 		for _, s := range c.setsOf(src.id) {
 			c.addSet(w, s.Exercise, s.Grams, s.Reps)
 		}
@@ -1404,7 +1404,7 @@ func (c *Client) @@ll_records_since(«token string, athlete int64, day int64, cu
 func (c *Client) @@ll_club_create(«token string, name string, open bool») (int64, error) {
 	return call(c, token, true, func(me int64) int64 {
 		checkSlug(name)
-		if c.clubNamed(name) != nil {
+		if c.clubIDByName(name) != nil {
 			fail(ErrConflict, "club %s exists", name)
 		}
 		id := c.newID()
@@ -1423,7 +1423,7 @@ func (c *Client) @@ll_club_get(«token string, club int64») (Club, error) {
 func (c *Client) @@ll_club_find(«token string, name string») (Club, error) {
 	return call(c, token, true, func(int64) Club {
 		checkSlug(name)
-		k := c.clubNamed(name)
+		k := c.clubIDByName(name)
 		if k == nil {
 			fail(ErrNotFound, "no club %s", name)
 		}
@@ -1595,7 +1595,7 @@ func (c *Client) @@ll_club_rename(«token string, club int64, name string») err
 		if k.owner != me {
 			fail(ErrDenied, "not the owner")
 		}
-		if c.clubNamed(name) != nil {
+		if c.clubIDByName(name) != nil {
 			fail(ErrConflict, "club %s exists", name)
 		}
 		k.name = name
@@ -1731,7 +1731,7 @@ func (c *Client) @@ll_comments_count(«token string, kind string, target int64»
 func (c *Client) @@ll_follow(«token string, athlete int64») error {
 	return do(c, token, true, func(me int64) {
 		c.athlete(athlete)
-		if athlete == me || c.isFollowing(me, athlete) {
+		if athlete == me || c.hasFollow(me, athlete) {
 			fail(ErrConflict, "cannot follow")
 		}
 		c.follows = append(c.follows, [2]int64{me, athlete})
@@ -1778,7 +1778,7 @@ func (c *Client) @@ll_follows(«token string, follower int64, followee int64») 
 	return call(c, token, true, func(int64) bool {
 		c.athlete(follower)
 		c.athlete(followee)
-		return c.isFollowing(follower, followee)
+		return c.hasFollow(follower, followee)
 	})
 }
 
@@ -1861,7 +1861,7 @@ func (c *Client) @@ll_upload_commit(«token string, upload int64») (int64, erro
 			u.state = "failed"
 			fail(ErrFailed, "upload damaged")
 		}
-		w := c.newWorkout(me, u.day, u.title, u.key)
+		w := c.makeWorkout(me, u.day, u.title, u.key)
 		for _, l := range u.lines {
 			c.addSet(w, l[0], l[1], l[2])
 		}
