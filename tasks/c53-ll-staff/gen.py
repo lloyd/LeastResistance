@@ -303,6 +303,8 @@ def _script(rng, w, n):
             lines.append(" ".join([cmd, club, *hs]))
         else:
             lines.append(f"{cmd} {club} {who()}")
+    if all(x.startswith("login ") for x in lines):
+        lines.append(f"join {rng.choice(clubs)}")
     return lines
 
 
