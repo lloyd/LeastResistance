@@ -208,7 +208,7 @@ static int64_t by_key(const ledger_client *c, const char *key) {
     return 0;
 }
 
-static int64_t reversal_of(const ledger_client *c, int64_t seq) {
+static int64_t find_reversal(const ledger_client *c, int64_t seq) {
     for (size_t i = 0; i < c->nentries; i++)
         if (c->entries[i].reverses == seq) return c->entries[i].seq;
     return 0;
@@ -235,7 +235,7 @@ static void add_currency(ledger_client *c, const char *code, int64_t scale) {
     c->ncurrencies++;
 }
 
-static void put_rate(ledger_client *c, const char *base, const char *quote, int64_t num, int64_t den) {
+static void store_rate_rec(ledger_client *c, const char *base, const char *quote, int64_t num, int64_t den) {
     rate_t *r = find_rate(c, base, quote);
     if (!r) {
         c->rates = grow(c->rates, &c->caprates, c->nrates, sizeof *c->rates);
@@ -253,7 +253,7 @@ static void put_rate(ledger_client *c, const char *base, const char *quote, int6
     r->den = den;
 }
 
-static void add_account(ledger_client *c, const char *name, const char *kind, const char *currency, bool closed) {
+static void insert_account_rec(ledger_client *c, const char *name, const char *kind, const char *currency, bool closed) {
     c->accounts = grow(c->accounts, &c->capaccounts, c->naccounts, sizeof *c->accounts);
     size_t i = 0;
     while (i < c->naccounts && strcmp(c->accounts[i].name, name) < 0) i++;
@@ -304,7 +304,7 @@ static draft_t *add_draft(ledger_client *c, int64_t id, const char *memo) {
     return d;
 }
 
-static void drop_draft(ledger_client *c, int64_t id) {
+static void free_draft_rec(ledger_client *c, int64_t id) {
     for (size_t i = 0; i < c->ndrafts; i++) {
         if (c->drafts[i].id == id) {
             memmove(&c->drafts[i], &c->drafts[i + 1], (c->ndrafts - i - 1) * sizeof *c->drafts);
@@ -390,9 +390,9 @@ ledger_client *ledger_connect(void) {
         if (strcmp(op, "currency") == 0 && c->ncurrencies < LEDGER_CURRENCIES_MAX) {
             add_currency(c, a, strtoll(b, NULL, 10));
         } else if (strcmp(op, "rate") == 0) {
-            put_rate(c, a, b, strtoll(d, NULL, 10), strtoll(e, NULL, 10));
+            store_rate_rec(c, a, b, strtoll(d, NULL, 10), strtoll(e, NULL, 10));
         } else if (strcmp(op, "account") == 0) {
-            add_account(c, a, b, d, strcmp(e, "closed") == 0);
+            insert_account_rec(c, a, b, d, strcmp(e, "closed") == 0);
         } else if (strcmp(op, "period") == 0) {
             add_period(c, strtoll(a, NULL, 10));
         } else if (strcmp(op, "entry") == 0) {
@@ -460,7 +460,7 @@ static int commit(ledger_client *c, int64_t date, const char *key, const char *m
     }
     e->nlines = n;
     int64_t made = e->seq;
-    if (draft) drop_draft(c, draft);
+    if (draft) free_draft_rec(c, draft);
     if (strcmp(fault, "lost") == 0) return LEDGER_RETRYABLE;
     *seq = made;
     return LEDGER_OK;
@@ -518,12 +518,12 @@ int ledger_@@lg_set_rate(ledger_client *c, «const char *base, const char *quote
     if (!valid_code(base) || !valid_code(quote) || strcmp(base, quote) == 0) return done(c, LEDGER_INVALID);
     if (num < 1 || num > RATE_MAX || den < 1 || den > RATE_MAX) return done(c, LEDGER_INVALID);
     if (!find_currency(c, base) || !find_currency(c, quote)) return done(c, LEDGER_NOT_FOUND);
-    put_rate(c, base, quote, num, den);
+    store_rate_rec(c, base, quote, num, den);
     return done(c, LEDGER_OK);
 }
 
 /* Code checks, then both currencies, then the rate itself. */
-static int lookup_rate(ledger_client *c, const char *base, const char *quote, rate_t **out) {
+static int find_rate_rec(ledger_client *c, const char *base, const char *quote, rate_t **out) {
     if (!valid_code(base) || !valid_code(quote)) return LEDGER_INVALID;
     if (!find_currency(c, base) || !find_currency(c, quote)) return LEDGER_NOT_FOUND;
     *out = find_rate(c, base, quote);
@@ -533,7 +533,7 @@ static int lookup_rate(ledger_client *c, const char *base, const char *quote, ra
 int ledger_@@lg_rate(ledger_client *c, «const char *base, const char *quote», int64_t *num, int64_t *den) {
     c->calls++;
     rate_t *r = NULL;
-    int st = lookup_rate(c, base, quote, &r);
+    int st = find_rate_rec(c, base, quote, &r);
     if (st) return done(c, st);
     *num = r->num;
     *den = r->den;
@@ -543,7 +543,7 @@ int ledger_@@lg_rate(ledger_client *c, «const char *base, const char *quote», 
 int ledger_@@lg_drop_rate(ledger_client *c, «const char *base, const char *quote») {
     c->calls++;
     rate_t *r = NULL;
-    int st = lookup_rate(c, base, quote, &r);
+    int st = find_rate_rec(c, base, quote, &r);
     if (st) return done(c, st);
     size_t i = (size_t)(r - c->rates);
     memmove(&c->rates[i], &c->rates[i + 1], (c->nrates - i - 1) * sizeof *c->rates);
@@ -586,7 +586,7 @@ int ledger_@@lg_open_account(ledger_client *c, «const char *name, const char *k
         if (strcmp(p->kind, kind) != 0 || strcmp(p->currency, currency) != 0) return done(c, LEDGER_CONFLICT);
         if (p->closed) return done(c, LEDGER_CLOSED);
     }
-    add_account(c, name, kind, currency, false);
+    insert_account_rec(c, name, kind, currency, false);
     return done(c, LEDGER_OK);
 }
 
@@ -757,7 +757,7 @@ int ledger_@@lg_draft_imbalance(ledger_client *c, «int64_t draft, const char *c
 int ledger_@@lg_draft_discard(ledger_client *c, «int64_t draft») {
     c->calls++;
     if (!find_draft(c, draft)) return done(c, LEDGER_NOT_FOUND);
-    drop_draft(c, draft);
+    free_draft_rec(c, draft);
     return done(c, LEDGER_OK);
 }
 
@@ -804,7 +804,7 @@ int ledger_@@lg_reverse(ledger_client *c, «int64_t seq, const char *key, int64_
     if (!e) return done(c, LEDGER_NOT_FOUND);
     if (date < e->date) return done(c, LEDGER_INVALID);
     if (period_closed(c, date / 100)) return done(c, LEDGER_CLOSED);
-    if (reversal_of(c, seq)) return done(c, LEDGER_CONFLICT);
+    if (find_reversal(c, seq)) return done(c, LEDGER_CONFLICT);
     int st = any_closed(c, e->lines, e->nlines);
     if (st) return done(c, st);
     return done(c, commit(c, date, key, e->memo, seq, e->lines, e->nlines, true, 0, reversal));
@@ -863,7 +863,7 @@ int ledger_@@lg_entry_reverses(ledger_client *c, «int64_t seq», int64_t *origi
 int ledger_@@lg_entry_reversed_by(ledger_client *c, «int64_t seq», int64_t *reversal) {
     c->calls++;
     if (!find_entry(c, seq)) return done(c, LEDGER_NOT_FOUND);
-    *reversal = reversal_of(c, seq);
+    *reversal = find_reversal(c, seq);
     return done(c, LEDGER_OK);
 }
 
