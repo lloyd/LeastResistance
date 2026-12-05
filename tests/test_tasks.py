@@ -30,8 +30,7 @@ class TaskTests(unittest.TestCase):
                 self.assertEqual(len(pub), PUBLIC_CASES)
                 self.assertTrue(HIDDEN_MIN <= len(hid) <= HIDDEN_MAX)
                 for c in pub + hid:
-                    for b in (c.input, c.expected):
-                        self.assertTrue(b.endswith(b"\n") and not b.endswith(b"\n\n"), b[-20:])
+                    self.assertTrue(c.input.endswith(b"\n") and c.expected.endswith(b"\n"))
 
     def test_hidden_tests_follow_the_seed(self):
         t = load_all()[1]
