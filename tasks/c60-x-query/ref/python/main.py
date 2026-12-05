@@ -56,14 +56,14 @@ class Index:
         after = ""
         while True:
             try:
-                page = store.@@scan(«TAPE, "", after, SCAN»)
+                got = store.@@scan(«TAPE, "", after, SCAN»)
             except kvtape.NotFound:
                 store.@@create(«TAPE»)
                 return
-            self.keys.update(page)
-            if len(page) < SCAN:
+            self.keys.update(got)
+            if len(got) < SCAN:
                 return
-            after = page[-1][0]
+            after = got[-1][0]
 
     def tracked(self):
         return {k[4:]: v for k, v in self.keys.items() if k.startswith("ath:")}
