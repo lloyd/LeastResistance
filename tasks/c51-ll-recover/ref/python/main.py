@@ -17,11 +17,14 @@ class Session:
             try:
                 return fn(self.token)
             except liftlog.RateLimited:
-                ticks = self(lambda token: self.client.@@ll_retry_after(«token»))
-                if ticks > 0:
-                    self(lambda token: self.client.@@ll_wait(«token, ticks»))
+                self.pause()
             except liftlog.Expired:
                 self.token = self.client.@@ll_login(«self.handle, self.password»)
+
+    def pause(self):
+        ticks = self(lambda token: self.client.@@ll_retry_after(«token»))
+        if ticks > 0:
+            self(lambda token: self.client.@@ll_wait(«token, ticks»))
 
 
 class Broken(Exception):
@@ -43,10 +46,13 @@ class Importer:
     def __init__(self, client, s):
         self.client, self.s = client, s
 
+    def page(self, cursor):
+        return self.s(lambda token: self.client.@@ll_uploads_list(«token, cursor, 50»))
+
     def uploads(self):
-        client, items, cursor = self.client, [], ""
+        items, cursor = [], ""
         while True:
-            page, cursor = self.s(lambda token: client.@@ll_uploads_list(«token, cursor, 50»))
+            page, cursor = self.page(cursor)
             items += page
             if not cursor:
                 return items
@@ -73,7 +79,7 @@ class Importer:
                 if self.s(lambda token: client.@@ll_upload_get(«token, upload»)).lines == have + 1:
                     return have + 1
             except liftlog.Failed:
-                raise Broken()
+                raise Broken() from None
 
     def commit(self, upload):
         client, retried = self.client, False
@@ -87,7 +93,7 @@ class Importer:
                     raise
                 return self.s(lambda token: client.@@ll_upload_get(«token, upload»)).workout
             except liftlog.Failed:
-                raise Broken()
+                raise Broken() from None
 
     def abort(self, upload):
         self.s(lambda token: self.client.@@ll_upload_abort(«token, upload»))
@@ -137,31 +143,29 @@ def main():
                 exercises[name] = None
         return exercises[name]
 
-    for key, day, title, sets in parse(lines[1:]):
+    def line_for(key, day, title, sets):
         try:
             found = s(lambda token: client.@@ll_workout_find(«token, me, key»))
-            out.append(f"{key}: exists as {found.id}")
-            continue
+            return f"{key}: exists as {found.id}"
         except liftlog.Invalid:
-            out.append(f"{key}: invalid")
-            continue
+            return f"{key}: invalid"
         except liftlog.NotFound:
             pass
         if not sets:
-            out.append(f"{key}: empty")
-            continue
+            return f"{key}: empty"
         unknown = next((name for name, _, _ in sets if exercise_id(name) is None), None)
         if unknown is not None:
-            out.append(f"{key}: unknown exercise {unknown}")
-            continue
+            return f"{key}: unknown exercise {unknown}"
         workout = im.run(day, title, key, [(exercises[n], g, r) for n, g, r in sets])
         if workout is None:
-            out.append(f"{key}: invalid")
-        elif workout == 0:
-            out.append(f"{key}: failed")
-        else:
-            out.append(f"{key}: imported as {workout}")
-            imported += 1
+            return f"{key}: invalid"
+        if workout == 0:
+            return f"{key}: failed"
+        return f"{key}: imported as {workout}"
+
+    for workout in parse(lines[1:]):
+        out.append(line_for(*workout))
+        imported += " imported as " in out[-1]
     out.append(f"imported {imported}")
     sys.stdout.write("".join(x + "\n" for x in out))
 

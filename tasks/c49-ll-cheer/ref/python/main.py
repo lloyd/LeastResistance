@@ -33,14 +33,15 @@ def cheer(client, token, me, cheered, name, day):
     handles = {}
     for ids in chunks(others, 50):
         handles.update((a.id, a.handle) for a in client.@@ll_athletes_get_many(«token, ids»))
-    todo = []
-    for athlete in others:
+    def fresh_records(athlete):
+        """The athlete's records since the day not yet cheered, or None if hidden from you."""
         try:
             records = read_all(lambda cursor: client.@@ll_records_since(«token, athlete, day, cursor, 50»))
         except liftlog.Denied:
-            todo.append((athlete, None))
-            continue
-        todo.append((athlete, [r for r in records if r.id not in cheered]))
+            return None
+        return [r for r in records if r.id not in cheered]
+
+    todo = [(athlete, fresh_records(athlete)) for athlete in others]
     names = {}
     exercises = sorted({r.exercise for _, records in todo if records for r in records})
     for ids in chunks(exercises, 50):
