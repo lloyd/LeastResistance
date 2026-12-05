@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .langs import SANITIZER_ENV, Lang
-from .sandbox import BACKENDS
+from .sandbox import BACKENDS, HarnessError, harness_fault
 from .tasks import Case
 
 BUILD_TIMEOUT = 120
@@ -46,6 +46,9 @@ def run_cases(sb, lang: Lang, cases: list[Case], stop_on_fail=False) -> tuple[in
     passed, failures = 0, []
     for n, c in enumerate(cases):
         r = sb.exec(lang.run, stdin=c.input, timeout=RUN_TIMEOUT, env=env)
+        why = harness_fault(r)
+        if why:
+            raise HarnessError(why)
         if r.ok and r.stdout == c.expected:
             passed += 1
             continue
@@ -64,6 +67,9 @@ def grade_workspace(workspace: Path, lang: Lang, cases: list[Case], backend: str
         copy_workspace(workspace, Path(tmp))
         with BACKENDS[backend](lang, Path(tmp)) as sb:
             b = sb.exec(lang.grade_build or lang.build, timeout=BUILD_TIMEOUT)
+            why = harness_fault(b)
+            if why:
+                raise HarnessError(why)
             log = (b.stdout + b.stderr).decode(errors="replace")[-4000:]
             if not b.ok:
                 return Grade(False, 0, len(cases), log, seconds=b.seconds)

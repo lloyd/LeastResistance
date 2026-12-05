@@ -12,8 +12,14 @@ SEED = 20261205
 LEVEL = 0.95
 
 
-def load_rows(sources: list[str]) -> list[dict]:
-    """Rows from run ids, run directories or trials.jsonl files."""
+def harness_errors(rows) -> int:
+    return sum(1 for r in rows if r.get("ended") == "harness_error")
+
+
+def load_rows(sources: list[str], dropped: list | None = None) -> list[dict]:
+    """Rows from run ids, run directories or trials.jsonl files. Rows where the
+    harness failed are not evidence about the model, so they are dropped and,
+    if a list is given, collected there."""
     rows = []
     for s in sources:
         p = Path(s)
@@ -26,6 +32,10 @@ def load_rows(sources: list[str]) -> list[dict]:
         rows += [json.loads(line) for line in p.read_text().splitlines() if line.strip()]
     seen, unique = set(), []
     for r in rows:
+        if r.get("ended") == "harness_error":
+            if dropped is not None:
+                dropped.append(r)
+            continue
         k = (r["run"], r["task"], r["lang"], r["trial"])
         if k not in seen:
             seen.add(k)
@@ -114,9 +124,39 @@ def scores(rows, run) -> dict:
     return out
 
 
-def path_of_least_resistance(sc: dict):
-    finite = {l: s["resistance"] for l, s in sc.items() if math.isfinite(s["resistance"])}
-    return min(finite, key=finite.get) if finite else None
+def path_of_least_resistance(rows, run) -> dict:
+    """The language with the lowest resistance, named outright only when the
+    interval of every other language's resistance minus its own, paired by
+    task, lies above zero. Otherwise also the languages it cannot be told from."""
+    by_lang = {l: select(rows, run, l) for l in LANGS}
+    by_lang = {l: r for l, r in by_lang.items() if r}
+    point = {l: resistance(r) for l, r in by_lang.items()}
+    finite = {l: v for l, v in point.items() if math.isfinite(v)}
+    if not finite:
+        return {"best": None, "tied": [], "decided": False, "resistance": point}
+    best = min(finite, key=finite.get)
+    tied = []
+    for l, lrows in by_lang.items():
+        if l == best:
+            continue
+        b_by, l_by = defaultdict(list), defaultdict(list)
+        for r in by_lang[best]:
+            b_by[r["task"]].append(r)
+        for r in lrows:
+            l_by[r["task"]].append(r)
+        common = sorted(set(b_by) & set(l_by))
+
+        def gap(ts, b_by=b_by, l_by=l_by):
+            lv = resistance([r for t in ts for r in l_by[t]])
+            bv = resistance([r for t in ts for r in b_by[t]])
+            if math.isinf(bv):
+                return None
+            return lv - bv if math.isfinite(lv) else 1e9
+
+        _, lo, _ = bootstrap(common, _families(by_lang[best] + lrows), gap) if common else (None, None, None)
+        if lo is None or lo <= 0:
+            tied.append(l)
+    return {"best": best, "tied": sorted(tied, key=lambda l: point[l]), "decided": not tied, "resistance": point}
 
 
 def bootstrap(units: list, families: dict, stat, draws=DRAWS, seed=SEED):

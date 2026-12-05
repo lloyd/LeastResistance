@@ -29,6 +29,17 @@ def _gap(c, money=False):
            f"{_f(c['hi'] * 100 if c['hi'] is not None else None, '{:+.1f}')}]"
 
 
+def plr_line(plr) -> str:
+    if not plr["best"]:
+        return "No language had a passing trial."
+    best = f"**{LANGS[plr['best']].display}**, at {_f(plr['resistance'][plr['best']])}x the reference minimum"
+    if plr["decided"]:
+        return best + f", ahead of every other language at {A.LEVEL:.0%}."
+    others = ", ".join(f"{LANGS[l].display} ({_f(plr['resistance'][l])}x)" for l in plr["tied"])
+    return (best + f". Not decided: at {A.LEVEL:.0%} it cannot be told apart from {others}, "
+            "so there is no single path of least resistance yet.")
+
+
 def scores_table(sc: dict) -> list[str]:
     tiers = sorted({t for s in sc.values() for t in s["tiers"]})
     head = ["Language", "Score", *[f"Tier {t}" for t in tiers], "First build", "Calls to green", "Lint clean",
@@ -48,7 +59,7 @@ def compare_lines(title, c) -> list[str]:
             f"Cost per passed task, A minus B: {_gap(c, money=True)}.", ""]
 
 
-def report(rows, run, panel=None, base=None, previous=None) -> str:
+def report(rows, run, panel=None, base=None, previous=None, dropped=0) -> str:
     mine = A.select(rows, run)
     if not mine:
         raise SystemExit(f"no rows for run {run!r}")
@@ -57,15 +68,16 @@ def report(rows, run, panel=None, base=None, previous=None) -> str:
            f"Model `{mine[0]['model']}` ({mine[0]['provider']}), effort {mine[0]['effort']}, "
            f"backend {mine[0]['backend']}. {len(mine)} trials. Intervals are {A.LEVEL:.0%} bootstrap intervals "
            f"over task families; a verdict names a winner only when its interval excludes zero.", ""]
+    if dropped:
+        out += [f"> {dropped} trials ended in a harness error (a missing tool or a dead container) and are "
+                "left out. Rerun them: they say nothing about the model.", ""]
     if any(r["backend"] != "docker" for r in mine):
         out += ["> These rows ran on the local backend: no isolation or pinned toolchains. "
                 "They are not benchmark results.", ""]
     if any(r["provider"] == "reference" for r in mine):
         out += ["> These rows come from the scripted reference agent, not a model.", ""]
-    plr = A.path_of_least_resistance(sc)
-    out += ["## Path of least resistance", "",
-            f"**{LANGS[plr].display}**, at {_f(sc[plr]['resistance'])}x the reference minimum." if plr
-            else "No language had a passing trial.", "", "## Scores by language", ""]
+    plr = A.path_of_least_resistance(rows, run)
+    out += ["## Path of least resistance", "", plr_line(plr), "", "## Scores by language", ""]
     out += scores_table(sc) + [""]
     out += ["## Questions", ""]
     for a, b in (("go", "rust"), ("javascript", "lua")):
@@ -105,12 +117,13 @@ def report(rows, run, panel=None, base=None, previous=None) -> str:
     return "\n".join(out)
 
 
-def print_scores(rows, runs):
+def print_scores(rows, runs, dropped=0):
     for run in runs:
         sc = A.scores(rows, run)
-        plr = A.path_of_least_resistance(sc)
-        print(f"\n{run}: path of least resistance = {LANGS[plr].display if plr else 'none'}")
+        print(f"\n{run}: path of least resistance: " + plr_line(A.path_of_least_resistance(rows, run)).replace("**", ""))
         print("\n".join(scores_table(sc)))
+    if dropped:
+        print(f"\n{dropped} rows with harness errors were left out; they say nothing about the model.")
 
 
 def main_compare(rows, a: str, b: str, versions=False):

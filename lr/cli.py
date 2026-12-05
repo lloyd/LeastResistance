@@ -14,8 +14,26 @@ def _tasks(arg):
 
 
 def cmd_images(a):
-    from .sandbox import build_images
-    build_images(_langs(a.langs), quiet=a.quiet)
+    from .sandbox import build_images, load_images, save_images
+    if a.load:
+        load_images(a.load)
+        return
+    langs = _langs(a.langs)
+    if not a.no_build:
+        build_images(langs, quiet=a.quiet, network=a.network, proxy=a.proxy, registry=a.registry)
+    if a.save:
+        save_images(langs, a.save)
+
+
+def _provider(a):
+    from .providers import make, parse_opts
+    return make(a.provider, a.model, a.effort, parse_opts(a.opt))
+
+
+def cmd_doctor(a):
+    from .doctor import doctor
+    provider = _provider(a) if a.provider else None
+    sys.exit(0 if doctor(_langs(a.langs), a.backend, provider) else 1)
 
 
 def cmd_gen(a):
@@ -35,9 +53,11 @@ def cmd_calibrate(a):
 
 
 def cmd_run(a):
-    from .providers import make
     from .run import run
-    provider = make(a.provider, a.model, a.effort)
+    provider = _provider(a)
+    if not a.skip_preflight:
+        from .doctor import preflight
+        preflight(_langs(a.langs), a.backend)
     run_id = a.run_id or f"{provider.name}-{provider.model}" + (f"-{a.effort}" if a.effort else "")
     rows = run(provider, _tasks(a.tasks), _langs(a.langs), a.trials, a.backend, run_id, a.jobs)
     print(f"{sum(r['pass'] for r in rows)}/{len(rows)} new trials passed; rows in out/runs/{run_id}/trials.jsonl")
@@ -46,8 +66,9 @@ def cmd_run(a):
 def cmd_score(a):
     from .analysis import load_rows
     from .report import print_scores
-    rows = load_rows(a.runs)
-    print_scores(rows, sorted({r["run"] for r in rows}))
+    dropped = []
+    rows = load_rows(a.runs, dropped)
+    print_scores(rows, sorted({r["run"] for r in rows}), len(dropped))
 
 
 def cmd_compare(a):
@@ -62,8 +83,10 @@ def cmd_report(a):
     from .report import write_report
     panel = a.panel.split(",") if a.panel else []
     extra = [x for x in [a.base, a.previous] if x]
-    rows = load_rows([a.run, *panel, *extra])
-    print(write_report(rows, a.run, panel=panel, base=a.base, previous=a.previous))
+    dropped = []
+    rows = load_rows([a.run, *panel, *extra], dropped)
+    print(write_report(rows, a.run, panel=panel, base=a.base, previous=a.previous,
+                       dropped=sum(1 for r in dropped if r["run"] == a.run)))
 
 
 def main(argv=None):
@@ -77,10 +100,33 @@ def main(argv=None):
             sp.add_argument("--backend", choices=["docker", "local"], default="docker")
         sp.add_argument("--jobs", type=int, default=4)
 
-    sp = sub.add_parser("images", help="build the pinned language images")
+    def provider_args(sp, default):
+        sp.add_argument("--provider", default=default,
+                        help="anthropic, reference, or a plug-in as module:Class or path/file.py:Class")
+        sp.add_argument("--opt", action="append", metavar="KEY=VALUE",
+                        help="provider option, repeatable (anthropic: platform, base_url, header, cert, key, ca, "
+                             "region, project, token_count)")
+        sp.add_argument("--model", help="model id; default depends on the provider")
+        sp.add_argument("--effort", help="reasoning effort; default is the provider's own")
+
+    sp = sub.add_parser("images", help="build the pinned language images, or save or load them")
     sp.add_argument("--langs")
     sp.add_argument("--quiet", action="store_true")
+    sp.add_argument("--network", help="build network, e.g. host when the registry is only reachable that way")
+    sp.add_argument("--proxy", action="store_true",
+                    help="pass this shell's HTTP(S)_PROXY and NO_PROXY to the build; add --network host "
+                         "when the proxy listens on loopback")
+    sp.add_argument("--registry", help="registry mirror for the pinned base images (default docker.io)")
+    sp.add_argument("--save", metavar="TARBALL", help="after building, write the images to one tarball")
+    sp.add_argument("--no-build", action="store_true", help="with --save, save what is already built")
+    sp.add_argument("--load", metavar="TARBALL", help="load images from a tarball instead of building")
     sp.set_defaults(fn=cmd_images)
+
+    sp = sub.add_parser("doctor", help="check runtime, images, toolchains and (with --provider) the model")
+    sp.add_argument("--langs")
+    sp.add_argument("--backend", choices=["docker", "local"], default="docker")
+    provider_args(sp, None)
+    sp.set_defaults(fn=cmd_doctor)
 
     sp = sub.add_parser("gen", help="generate public and hidden tests")
     sp.add_argument("--tasks")
@@ -96,10 +142,9 @@ def main(argv=None):
 
     sp = sub.add_parser("run", help="run trials and append one row per trial")
     common(sp)
-    sp.add_argument("--provider", choices=["anthropic", "reference"], default="anthropic")
-    sp.add_argument("--model", help="model id; default depends on the provider")
-    sp.add_argument("--effort", help="reasoning effort; default is the provider's own")
+    provider_args(sp, "anthropic")
     sp.add_argument("--trials", type=int, default=5)
+    sp.add_argument("--skip-preflight", action="store_true", help="do not check each language's a01 reference first")
     sp.add_argument("--run-id", help="directory under out/runs; rerunning resumes it")
     sp.set_defaults(fn=cmd_run)
 

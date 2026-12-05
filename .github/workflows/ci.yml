@@ -23,3 +23,17 @@ jobs:
       - run: python -m lr images --quiet
       - run: LR_TEST_BACKEND=docker python -m unittest discover -s tests -t .
       - run: python -m lr verify --backend docker
+
+  release-images:
+    # Hosts that cannot build the images load this tarball: python3 -m lr images --load lr-images.tar
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python -m lr images --quiet --save lr-images.tar && gzip lr-images.tar
+      - run: gh release create "$GITHUB_REF_NAME" lr-images.tar.gz --title "$GITHUB_REF_NAME" --notes "Images for $GITHUB_REF_NAME" || gh release upload "$GITHUB_REF_NAME" lr-images.tar.gz --clobber
+        env: { GH_TOKEN: "${{ github.token }}" }

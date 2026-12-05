@@ -20,6 +20,7 @@ PRICES = {
 
 
 def cost(model: str, usage: dict) -> float | None:
+    model = model.split("anthropic.")[-1].split("@")[0]
     if model not in PRICES:
         return None
     inp, out, read = PRICES[model]
