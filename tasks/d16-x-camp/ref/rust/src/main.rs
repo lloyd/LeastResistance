@@ -173,7 +173,7 @@ impl Camp {
             currency: get("camp", 2),
             days: number(&get("days", 0)),
             length: number(&get("length", 0)),
-            threshold: number(&get("lift", 1)),
+            threshold: number(&get("cutoff", 1)),
             exercise: 0,
             first: 0,
             tracks,
@@ -193,7 +193,7 @@ impl Camp {
         let me = s.call(site, |c, t| c.@@ll_whoami(«t»)).unwrap();
         let club_name = self.cfg["club"][0].clone();
         let club = s.call(site, |c, t| c.@@ll_club_find(«t, &club_name»)).map_err(|e| format!("club: {}", ll_kind(&e)))?;
-        let lift = self.cfg["lift"][0].clone();
+        let lift = self.cfg["cutoff"][0].clone();
         let exercise = s.call(site, |c, t| c.@@ll_exercise_find(«t, &lift»)).map_err(|e| format!("lift: {}", ll_kind(&e)))?;
         self.exercise = exercise.id;
         let start = self.cfg["start"][0].clone();

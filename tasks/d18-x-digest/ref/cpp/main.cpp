@@ -69,7 +69,7 @@ static Config parse(std::istream &in) {
             f >> cfg.size >> cfg.first >> cfg.until;
         } else if (word == "notify") {
             f >> cfg.source;
-        } else if (word == "watch") {
+        } else if (word == "follow") {
             Watch w;
             f >> w.sub >> w.floor;
             f.get();

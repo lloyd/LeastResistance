@@ -24,12 +24,12 @@ contents.
 tape TAPE
 today DATE
 machine NAME SERIES RESOURCE AMOUNT UNIT LENGTH
-retire NAME
+decommission NAME
 ...
 ```
 
 The first two lines come in this order, then any number of `machine` and
-`retire` lines in any order. DATE is cronicle date text `Y.MM.DD`; AMOUNT
+`decommission` lines in any order. DATE is cronicle date text `Y.MM.DD`; AMOUNT
 and LENGTH are integers; every other value is a single word, not
 necessarily a valid name.
 
@@ -97,7 +97,7 @@ To book a service on RESOURCE:
    failure of either call makes the status `unbooked KIND` (`refused` after
    3 refusals).
 
-## A retire line
+## A decommission line
 
 The machine leaves the fleet. If @@get of `job:NAME` fails other than with
 `not_found`, print `NAME: KIND` and go on to the next line. If it has a job,
@@ -115,7 +115,7 @@ If the tape holds more than twice as many records (@@records) as live keys
 returned. Then print
 `checked C due D booked B adopted A serviced S retired R`: the machine lines
 that printed a status, how many of those needed a booking, how many were
-booked and adopted, the services found to have taken place and the retire
+booked and adopted, the services found to have taken place and the decommission
 lines that printed `retired`.
 
 KIND is always the failure's kind as the library's reference names it. Use
@@ -184,8 +184,8 @@ today 415.02.14
 machine press press_hours bay 12 h 300
 machine lathe lathe_hours bay 600 min 200
 machine mill mill_hours shop_a 9 h 400
-retire pump
-retire drill
+decommission pump
+decommission drill
 machine saw saw_hours shop_a 40 h 100
 ```
 

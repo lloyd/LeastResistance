@@ -43,8 +43,8 @@ local function parse(text)
       cfg.size, cfg.first, cfg.until_tick = int(f[2]), int(f[3]), int(f[4])
     elseif f[1] == "notify" then
       cfg.source = f[2]
-    elseif f[1] == "watch" then
-      local sub, floor, label = line:match("^%s*watch%s+(%S+)%s+(%S+) (.*)$")
+    elseif f[1] == "follow" then
+      local sub, floor, label = line:match("^%s*follow%s+(%S+)%s+(%S+) (.*)$")
       cfg.watches[#cfg.watches + 1] = { sub = int(sub), floor = int(floor), label = label, rejected = 0 }
     end
   end

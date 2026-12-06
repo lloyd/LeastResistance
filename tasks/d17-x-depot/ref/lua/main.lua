@@ -16,7 +16,7 @@ local cfg, orders = {}, {}
 for line in io.read("a"):gmatch("[^\n]+") do
   local f = {}
   for x in line:gmatch("%S+") do f[#f + 1] = x end
-  if f[1] == "order" then
+  if f[1] == "ship" then
     orders[#orders + 1] = { table.unpack(f, 2) }
   elseif #f > 0 then
     cfg[f[1]] = { table.unpack(f, 2) }

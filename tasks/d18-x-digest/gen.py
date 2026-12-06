@@ -12,7 +12,7 @@ DERIVED = ["dbl", "evens", "trio", "calm", "both", "big", "odd", "neg", "tens", 
 LABELS = ["Clicks", "Front door", "Orders (eu)", "Temps", "Pings", "Trades", "Big sums", "Quiet spells",
           "Audit trail", "Meter 7", "Odd ones", "Mixed bag"]
 PREFIXES = ["rep", "digest_", "w", "daily", "r_"]
-INDEXES = ["index", "toc", "contents", "all_reports"]
+INDEXES = ["index", "toc", "chapters", "all_reports"]
 
 
 def _lines(xs):
@@ -82,7 +82,7 @@ class Run:
                 self.size, self.first, self.until = int(f[1]), int(f[2]), int(f[3])
             elif f[0] == "notify":
                 self.source = f[1]
-            elif f[0] == "watch":
+            elif f[0] == "follow":
                 self.watches_in.append((int(f[1]), line.split(" ", 3)[3], int(f[2])))
         self.lines = []
 
@@ -350,14 +350,14 @@ def _other_docs(rng, names):
         out.append(f"doc {name} 4")
         out.append("node 1 0 root")
         out.append(f"node 2 1 para")
-        out.append(f"node 3 2 span plain {rng.choice(['draft', 'old notes', 'keep me'])}")
+        out.append(f"node 3 2 span plain {rng.choice(['first try', 'old notes', 'keep me'])}")
     return out
 
 
 def _stdin(tape, prefix, index, size, first, until, source, watches):
     rows = [f"tape {tape}", f"reports {prefix}", f"index {index}", f"window {size} {first} {until}",
             f"notify {source}"]
-    rows += [f"watch {s} {floor} {label}" for s, label, floor in watches]
+    rows += [f"follow {s} {floor} {label}" for s, label, floor in watches]
     return _lines(rows)
 
 
@@ -411,7 +411,7 @@ def _default():
                [(2, "Clicks", 0), (3, "Front door", 10), (4, "Both", -100)]),
         _stdin("digest", "rep", "toc", 20, 100, 240, "audit",
                [(2, "Clicks", 0), (3, "Front door", 10), (4, "Both", -100), (6, "Doubled", 50)]),
-        _stdin("fresh", "w", "contents", 30, 90, 200, "audit", [(5, "Quiet spells", 0), (6, "Doubled", 0)]),
+        _stdin("fresh", "w", "chapters", 30, 90, 200, "audit", [(5, "Quiet spells", 0), (6, "Doubled", 0)]),
         _stdin("digest", "rep", "toc", 20, 100, 200, "clicks",
                [(2, "Clicks", 0), (9, "Nobody", 0), (2, "Again", 0), (3, "Front door", 10)]),
         _stdin("Bad", "rep", "toc", 20, 100, 200, "audit", [(2, "Clicks", 0)]),
@@ -467,7 +467,7 @@ def hidden(rng):
         elif r < 0.1:
             watches.append((watched[0], "Twice", 0))
         elif r < 0.13:
-            watches[0] = (watches[0][0], "A label far too long for any section title, as titles stop at 64", 0)
+            watches[0] = (watches[0][0], "A heading far too long for any section title, as titles stop at 64", 0)
         tape = rng.choice(["digest", "log", "reports_tape"])
         prefix = rng.choice(PREFIXES)
         index = rng.choice(INDEXES)
@@ -482,7 +482,7 @@ def hidden(rng):
         elif r < 0.15:
             source = rng.choice([x for x in ev.names if x not in ev.sources] or ["nope"])
         stdin = _stdin(tape, prefix, index, size, first, until, source, watches)
-        docs = _other_docs(rng, rng.sample(["notes", "old", f"{prefix}1"[:16], "draft"], rng.randint(1, 3)))
+        docs = _other_docs(rng, rng.sample(["notes", "old", f"{prefix}1"[:16], "sketch"], rng.randint(1, 3)))
         kv = [f"tape {rng.choice(['misc', 'old'])}", "put k1 3"]
         if rng.random() < 0.2:
             kv += [f"tape {tape}", "put note 1"]

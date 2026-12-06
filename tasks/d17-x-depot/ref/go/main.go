@@ -349,7 +349,7 @@ func main() {
 		f := strings.Fields(line)
 		switch {
 		case len(f) == 0:
-		case f[0] == "order":
+		case f[0] == "ship":
 			orders = append(orders, f[1:])
 		default:
 			cfg[f[0]] = f[1:]

@@ -342,7 +342,7 @@ static void run() {
         for (std::string w; in >> w;) f.push_back(w);
         if (f.empty()) continue;
         std::vector<std::string> rest(f.begin() + 1, f.end());
-        if (f[0] == "order")
+        if (f[0] == "ship")
             orders.push_back(rest);
         else
             cfg[f[0]] = rest;

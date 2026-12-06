@@ -368,7 +368,7 @@ fn main() {
     for line in input.lines() {
         let f: Vec<&str> = line.split_whitespace().collect();
         match f.split_first() {
-            Some((&"order", rest)) => orders.push(rest.to_vec()),
+            Some((&"ship", rest)) => orders.push(rest.to_vec()),
             Some((head, rest)) => {
                 cfg.insert(head, rest.to_vec());
             }

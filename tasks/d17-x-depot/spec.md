@@ -27,13 +27,13 @@ dock ADDRESS
 map MAP
 value REGISTER
 date DATE
-order ID SKU QTY TO LENGTH WIDTH HEIGHT CARRIER SERVICE
+ship ID SKU QTY TO LENGTH WIDTH HEIGHT CARRIER SERVICE
 ...
 ```
 
 NAME is the warehouse's shipping account and ADDRESS its dock, the address
 every parcel ships from. MAP is the warehouse map, REGISTER the quant
-register holding the stock value, DATE an integer `YYYYMMDD`. Each `order`
+register holding the stock value, DATE an integer `YYYYMMDD`. Each `ship`
 line asks to ship QTY (a positive integer) units of item SKU (an integer)
 to address TO in a parcel with the given sides, by CARRIER and SERVICE.
 Every value is a single word, not necessarily a valid one.
@@ -126,13 +126,13 @@ dock A1
 map aisle
 value value
 date 20260315
-order o1 101 3 A2 30 20 10 arrow ground
-order o2 102 2 A3 20 20 20 arrow rapid
-order o3 103 3 A2 10 10 10 arrow ground
-order o4 104 16 A4 40 30 30 arrow ground
-order o5 101 6 A3 30 20 10 arrow ground
-order o6 105 1 A2 10 10 10 arrow ground
-order o1 101 3 A2 30 20 10 arrow ground
+ship o1 101 3 A2 30 20 10 arrow ground
+ship o2 102 2 A3 20 20 20 arrow rapid
+ship o3 103 3 A2 10 10 10 arrow ground
+ship o4 104 16 A4 40 30 30 arrow ground
+ship o5 101 6 A3 30 20 10 arrow ground
+ship o6 105 1 A2 10 10 10 arrow ground
+ship o1 101 3 A2 30 20 10 arrow ground
 ```
 
 Output:
@@ -154,13 +154,13 @@ dock A1
 map aisle
 value value
 date 20260315
-order o7 103 2 A2 10 10 10 comet ground
-order o8 106 8 A3 60 40 40 arrow ground
-order o9 104 2 A1 20 20 20 arrow ground
-order o10 101 20 A2 30 20 10 kite economy
-order o11 102 1 A4 20 20 20 arrow priority
-order o12 101 2 A3 20 10 10 arrow rapid
-order o13 107 1 A3 20 10 10 arrow rapid
+ship o7 103 2 A2 10 10 10 comet ground
+ship o8 106 8 A3 60 40 40 arrow ground
+ship o9 104 2 A1 20 20 20 arrow ground
+ship o10 101 20 A2 30 20 10 kite economy
+ship o11 102 1 A4 20 20 20 arrow priority
+ship o12 101 2 A3 20 10 10 arrow rapid
+ship o13 107 1 A3 20 10 10 arrow rapid
 ```
 
 Output:
@@ -182,12 +182,12 @@ dock A1
 map aisle
 value value
 date 20260315
-order b0 102 2 A2 20 20 20 arrow ground
-order b1 102 3 A3 20 20 20 arrow ground
-order b2 102 4 A4 20 20 20 arrow ground
-order b3 102 5 A2 20 20 20 arrow ground
-order b4 102 6 A3 20 20 20 arrow ground
-order b5 102 7 A4 20 20 20 arrow ground
+ship b0 102 2 A2 20 20 20 arrow ground
+ship b1 102 3 A3 20 20 20 arrow ground
+ship b2 102 4 A4 20 20 20 arrow ground
+ship b3 102 5 A2 20 20 20 arrow ground
+ship b4 102 6 A3 20 20 20 arrow ground
+ship b5 102 7 A4 20 20 20 arrow ground
 ```
 
 Output:

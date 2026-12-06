@@ -25,12 +25,12 @@ reports PREFIX
 index INDEX
 window SIZE FIRST UNTIL
 notify SOURCE
-watch SUB FLOOR LABEL
-watch SUB FLOOR LABEL
+follow SUB FLOOR LABEL
+follow SUB FLOOR LABEL
 ...
 ```
 
-The first five lines come in this order, then one or more `watch` lines.
+The first five lines come in this order, then one or more `follow` lines.
 SIZE (1 or more), FIRST, UNTIL (both from 0 to 10^11), SUB and FLOOR are
 integers; TAPE, PREFIX, INDEX and SOURCE are single words, not necessarily
 valid names. LABEL is the rest of the line after the space that follows
@@ -42,7 +42,7 @@ FLOOR, and may hold single spaces.
    fails, print `tape: KIND` and stop.
 2. The tape's live key `next` holds the tick the next window starts at; if
    it has none, the next window starts at FIRST. Print `start NEXT`.
-3. Handle the watch lines in order. Attach a handler to SUB with
+3. Handle the follow lines in order. Attach a handler to SUB with
    @@pu_attach. The handler handles an event (returns true) when its value
    is FLOOR or more, and rejects it otherwise; count every event a handler
    rejects during the run, whenever that happens. If attaching fails, print
@@ -156,9 +156,9 @@ reports rep
 index toc
 window 20 100 200
 notify audit
-watch 2 0 Clicks
-watch 3 10 Front door
-watch 4 -100 Both
+follow 2 0 Clicks
+follow 3 10 Front door
+follow 4 -100 Both
 ```
 
 Output:
@@ -182,10 +182,10 @@ reports rep
 index toc
 window 20 100 240
 notify audit
-watch 2 0 Clicks
-watch 3 10 Front door
-watch 4 -100 Both
-watch 6 50 Doubled
+follow 2 0 Clicks
+follow 3 10 Front door
+follow 4 -100 Both
+follow 6 50 Doubled
 ```
 
 Output:
@@ -209,11 +209,11 @@ Input:
 ```
 tape fresh
 reports w
-index contents
+index chapters
 window 30 90 200
 notify audit
-watch 5 0 Quiet spells
-watch 6 0 Doubled
+follow 5 0 Quiet spells
+follow 6 0 Doubled
 ```
 
 Output:
@@ -224,7 +224,7 @@ start 90
 120: w120 made 16 events 4 acked 6
 150: w150 made 22 events 7 acked 7
 180: w180 made 18 events 5 acked 5
-index contents added 3
+index chapters added 3
 notified 232
 reported 3 windows 16 events rejected 34
 ```

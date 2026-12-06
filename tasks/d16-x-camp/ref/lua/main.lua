@@ -64,7 +64,7 @@ local camp, currency = cfg.camp[1], cfg.camp[3]
 local date = math.tointeger(tonumber(cfg.camp[2]))
 local days = math.tointeger(tonumber(cfg.days[1]))
 local length = math.tointeger(tonumber(cfg.length[1]))
-local threshold = math.tointeger(tonumber(cfg.lift[2]))
+local threshold = math.tointeger(tonumber(cfg.cutoff[2]))
 local tracks = {}
 for _, level in ipairs({ "heavy", "light" }) do
   local t = cfg[level]
@@ -85,7 +85,7 @@ local function setup()
   club, err = s:call(function(token) return site:@@ll_club_find(«token, cfg.club[1]») end)
   if not club then return "club: " .. kind(err) end
   local lift
-  lift, err = s:call(function(token) return site:@@ll_exercise_find(«token, cfg.lift[1]») end)
+  lift, err = s:call(function(token) return site:@@ll_exercise_find(«token, cfg.cutoff[1]») end)
   if not lift then return "lift: " .. kind(err) end
   exercise = lift.id
   local day

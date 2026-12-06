@@ -326,7 +326,7 @@ int main(void) {
             days = number(a);
         } else if (strcmp(word, "length") == 0) {
             length = number(a);
-        } else if (strcmp(word, "lift") == 0) {
+        } else if (strcmp(word, "cutoff") == 0) {
             snprintf(lift, sizeof lift, "%s", a);
             threshold = number(b);
         } else if (strcmp(word, "heavy") == 0 || strcmp(word, "light") == 0) {

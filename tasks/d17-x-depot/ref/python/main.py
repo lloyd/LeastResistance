@@ -220,7 +220,7 @@ def main():
     cfg, orders = {}, []
     for line in sys.stdin.read().splitlines():
         f = line.split()
-        if f and f[0] == "order":
+        if f and f[0] == "ship":
             orders.append(f[1:])
         elif f:
             cfg[f[0]] = f[1:]

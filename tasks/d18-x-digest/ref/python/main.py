@@ -44,7 +44,7 @@ class Config:
                 self.size, self.first, self.until = int(f[1]), int(f[2]), int(f[3])
             elif f[0] == "notify":
                 self.source = f[1]
-            elif f[0] == "watch":
+            elif f[0] == "follow":
                 self.watches.append(Watch(int(f[1]), int(f[2]), line.split(" ", 3)[3]))
 
 

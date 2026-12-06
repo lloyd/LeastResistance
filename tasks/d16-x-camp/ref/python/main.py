@@ -56,7 +56,7 @@ class Camp:
         self.cfg = cfg
         self.camp, self.date, self.currency = cfg["camp"][0], int(cfg["camp"][1]), cfg["camp"][2]
         self.days, self.length = int(cfg["days"][0]), int(cfg["length"][0])
-        self.threshold = int(cfg["lift"][1])
+        self.threshold = int(cfg["cutoff"][1])
         self.tracks = {level: Track(level, *cfg[level]) for level in ("heavy", "light")}
         self.billed = self.booked = self.total = 0
 
@@ -75,7 +75,7 @@ class Camp:
             club = s(lambda token: site.@@ll_club_find(«token, name»))
         except liftlog.Error as e:
             return f"club: {e.kind}"
-        lift = self.cfg["lift"][0]
+        lift = self.cfg["cutoff"][0]
         try:
             self.exercise = s(lambda token: site.@@ll_exercise_find(«token, lift»)).id
         except liftlog.Error as e:
