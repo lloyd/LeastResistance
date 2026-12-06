@@ -18,8 +18,10 @@ def prepare(ws: Path, lang: Lang, task: Task, with_reference=False):
     start = task.dir / "start" / lang.name
     if start.is_dir():
         for f in sorted(start.rglob("*")):
-            if f.is_file():
-                dst = ws / f.relative_to(start)
+            rel = f.relative_to(start)
+            # Tool caches left by running a linter in place are not part of the program.
+            if f.is_file() and not any(part.startswith(".") or part == "__pycache__" for part in rel.parts):
+                dst = ws / rel
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 dst.write_text(task.render(f.read_text(), lang))
     if with_reference:
