@@ -202,6 +202,29 @@ class Game:
                 s.score += w.ipoints[i]
             out.append(f"taken {i}")
             return True
+        if op == "drop" and n == 2 and f[1] == "all":
+            its = self.contents(("inv", ""))
+            if not its:
+                raise Err("not carried")
+            for i in its:
+                s.loc[i] = ("room", s.room)
+                out.append(f"dropped {i}")
+            return True
+        if op == "examine" and n == 2:
+            i = f[1]
+            if not self.reachable(i):
+                raise Err("no such item")
+            t = f"{i} weight={self.weight(i)}"
+            if "container" in w.flags[i]:
+                t += " open" if i in s.open else " closed"
+            if "light" in w.flags[i]:
+                t += " lit" if i in s.lit else " unlit"
+            if i in s.fuel:
+                t += f" fuel={s.fuel[i]}"
+            if "fixed" in w.flags[i]:
+                t += " fixed"
+            out.append(t)
+            return False
         if op == "drop" and n == 2:
             i = f[1]
             if s.loc.get(i) != ("inv", ""):
@@ -449,7 +472,8 @@ def rand_commands(rng, world, n, new):
             i = rng.choice(pool or lights)
             cmd = f"{'extinguish' if i in s.lit and rng.random() < 0.5 else 'light'} {i}"
         elif r < 0.72:
-            cmd = rng.choice(["look", "inventory", "score", "wait", "look"])
+            cmd = rng.choice(["look", "inventory", "score", "wait", "look", "drop all",
+                              f"examine {rng.choice(reach or items)}", f"examine {rng.choice(reach or items)}"])
         elif r < 0.74:
             cmd = rng.choice(["dance", "take", "go", "put coin on box", "look around", "", "fly north",
                               "light", "unlock", "take nothing", "drop  " + rng.choice(items)])
