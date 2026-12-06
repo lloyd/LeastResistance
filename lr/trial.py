@@ -1,4 +1,5 @@
 import json
+import re
 import tempfile
 import time
 from pathlib import Path
@@ -6,8 +7,8 @@ from pathlib import Path
 from . import prices
 from .grade import RUN_TIMEOUT, BUILD_TIMEOUT, grade_workspace, run_cases
 from .langs import Lang
-from .prompt import MAX_OUTPUT_TOKENS, MAX_SECONDS, MAX_TOOL_CALLS, system_prompt
-from .providers import Provider, empty_usage
+from .prompt import MAX_OUTPUT_TOKENS, MAX_TOOL_CALLS, MAX_TOOL_SECONDS, MAX_TRIAL_SECONDS, system_prompt
+from .providers import ContextBudget, Provider, empty_usage
 from .sandbox import BACKENDS, HarnessError, harness_fault, image_id, runtime_name
 from .tasks import Task
 from .workspace import prepare
@@ -28,9 +29,27 @@ def _clip(b: bytes) -> str:
 def _result(r, with_output=True) -> str:
     parts = [f"exit code: {r.exit_code}" + (" (timed out)" if r.timed_out else "")]
     if with_output:
-        parts.append("stdout:\n" + _clip(r.stdout))
+        out = "stdout:\n" + _clip(r.stdout)
+        if r.stdout and not r.stdout.endswith(b"\n"):
+            # Otherwise invisible here, and fatal under byte-exact grading.
+            out += "\n(no trailing newline)"
+        parts.append(out)
     parts.append("stderr:\n" + _clip(r.stderr))
     return "\n".join(parts)
+
+
+_CONTEXT = re.compile(r"prompt is too long|context (?:length|window|limit)|maximum context|"
+                      r"context_length_exceeded|too many (?:input )?tokens", re.I)
+
+
+def ending_for(e: Exception, elapsed: float) -> str:
+    """What a provider exception means for the trial. Running out of the
+    trial's time or the model's context is a budget, not an outage."""
+    if isinstance(e, ContextBudget) or _CONTEXT.search(str(e)):
+        return "context_budget"
+    if isinstance(e, TimeoutError) or elapsed >= MAX_TRIAL_SECONDS - 5:
+        return "time_budget"
+    return "provider_error"
 
 
 class Tools:
@@ -140,17 +159,18 @@ def run_trial(provider: Provider, task: Task, lang: Lang, backend: str, ref_toke
                 convo = provider.conversation(system_prompt(lang, max_output), task.prompt(lang), {"lang": lang, "task": task})
                 while ended is None:
                     left_out = max_output - usage["output"]
-                    left_s = MAX_SECONDS - (time.monotonic() - started)
+                    left_s = MAX_TRIAL_SECONDS - (time.monotonic() - started)
                     if left_out <= 0:
                         ended = "output_budget"
                         break
-                    if left_s <= 0:
+                    if left_s <= 0 or tools.tool_seconds > MAX_TOOL_SECONDS:
                         ended = "time_budget"
                         break
                     try:
                         turn = convo.next(left_out, left_s)
                     except Exception as e:  # any provider failure ends this trial, not the run
-                        ended, error = "provider_error", f"{type(e).__name__}: {e}"
+                        ended = ending_for(e, time.monotonic() - started)
+                        error = f"{type(e).__name__}: {e}"
                         break
                     model_seconds += turn.seconds
                     for k in usage:
@@ -159,6 +179,9 @@ def run_trial(provider: Provider, task: Task, lang: Lang, backend: str, ref_toke
                                 "stop": turn.stop, "usage": turn.usage})
                     if turn.stop == "refusal":
                         ended = "refusal"
+                        break
+                    if turn.stop == "model_context_window_exceeded":
+                        ended = "context_budget"
                         break
                     if usage["output"] > max_output or turn.stop == "max_tokens":
                         ended = "output_budget"
@@ -183,7 +206,8 @@ def run_trial(provider: Provider, task: Task, lang: Lang, backend: str, ref_toke
                         log.append({"tool": c.name, "result": text[:4000], "is_error": err})
                     if ended is None:
                         convo.reply(results)
-                    if time.monotonic() - started > MAX_SECONDS:
+                    if ended is None and (tools.tool_seconds > MAX_TOOL_SECONDS
+                                          or time.monotonic() - started > MAX_TRIAL_SECONDS):
                         ended = "time_budget"
 
                 graded = ended in ("submit", "implicit_submit")

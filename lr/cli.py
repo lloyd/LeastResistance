@@ -101,7 +101,7 @@ def main(argv=None):
     sub = p.add_subparsers(dest="cmd", required=True)
 
     def common(sp, backend=True):
-        sp.add_argument("--tasks", help="comma-separated task ids, id prefixes (a01) or tiers (A)")
+        sp.add_argument("--tasks", help="comma-separated tiers (A) or prefixes of task ids (a01, c0, d16-x-camp)")
         sp.add_argument("--langs", help="comma-separated languages: " + ",".join(L.LANGS))
         if backend:
             sp.add_argument("--backend", choices=["docker", "local"], default="docker")

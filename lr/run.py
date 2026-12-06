@@ -10,7 +10,7 @@ from pathlib import Path
 from .grade import BUILD_TIMEOUT, RUN_TIMEOUT
 from .langs import LANGS, ROOT
 from .prompt import output_budget
-from .sandbox import BACKENDS
+from .sandbox import BACKENDS, runtime_name, sweep_stale
 from .tasks import OUT_DIR, seed_key
 from .trial import run_trial
 from .workspace import prepare
@@ -91,8 +91,14 @@ def run(provider, tasks, langs, trials, backend, run_id, jobs=4):
     rows_path = rundir / "trials.jsonl"
     rundir.mkdir(parents=True, exist_ok=True)
     provenance = {"commit": _git_sha(), "seed_key": seed_key()}
-    meta = {"run": run_id, "provider": provider.name, "model": provider.model, **provider.settings(),
-            "backend": backend, **provenance, "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    if backend == "docker":
+        swept = sweep_stale()
+        if swept:
+            print(f"removed {swept} containers left by runs that were killed", flush=True)
+    meta = {"run": run_id, "provider": provider.name, "provider_base": provider.base_name(),
+            "model": provider.model, **provider.settings(), "backend": backend,
+            "runtime": runtime_name() if backend == "docker" else "host",
+            **provenance, "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     if not (rundir / "meta.json").exists():
         (rundir / "meta.json").write_text(json.dumps(meta, indent=1))
     done = set()

@@ -9,6 +9,12 @@ from .prompt import TOOLS
 TURN_TOKENS = 64_000
 
 
+class ContextBudget(Exception):
+    """The conversation no longer fits the model's context. A provider or
+    plug-in raises it so the trial ends as context_budget, not provider_error.
+    (Errors whose message says so are recognized without it.)"""
+
+
 @dataclass
 class ToolCall:
     id: str

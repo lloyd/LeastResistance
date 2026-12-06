@@ -1,6 +1,7 @@
 import os
 import re
 import shutil
+import socket
 import subprocess
 import tempfile
 import time
@@ -124,6 +125,45 @@ def user_args(rt: str) -> list[str]:
     return ["--user", f"{os.getuid()}:{os.getgid()}"]
 
 
+# Every container says which host and process started it, so one that a
+# killed run left behind can be found and removed. Its main process sleeps
+# no longer than a trial may last, so even one never swept ends by itself.
+LABEL = "lr.owner"
+HOST = socket.gethostname()
+LIFETIME = 3 * 60 * 60
+
+
+def _alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError:
+        return False
+    except PermissionError:
+        return True
+    return True
+
+
+def sweep_stale() -> int:
+    """Remove containers that an lr process on this host started and that
+    outlived it. Returns how many went."""
+    rt = runtime()
+    try:
+        r = subprocess.run([rt, "ps", "-a", "--filter", f"label={LABEL}",
+                            "--format", "{{.ID}} {{.Label \"" + LABEL + "\"}}"],
+                           capture_output=True, text=True, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return 0
+    stale = []
+    for line in r.stdout.splitlines():
+        cid, _, owner = line.strip().partition(" ")
+        host, _, pid = owner.rpartition(":")
+        if host == HOST and pid.isdigit() and not _alive(int(pid)):
+            stale.append(cid)
+    if stale:
+        subprocess.run([rt, "rm", "-f", *stale], capture_output=True)
+    return len(stale)
+
+
 class DockerSandbox(Sandbox):
     """The benchmark environment: the language's pinned image, no network,
     4 vCPU and 8 GB, the workspace bind-mounted at /work. Runs on docker or
@@ -139,8 +179,9 @@ class DockerSandbox(Sandbox):
             envs += ["-e", f"{k}={v}"]
         argv = [self.rt, "run", "-d", "--rm", "--name", self.name, "--network", "none",
                 "--cpus", CPUS, "--memory", MEMORY, "--pids-limit", "1024", *user_args(self.rt),
+                "--label", f"{LABEL}={HOST}:{os.getpid()}",
                 "-v", f"{self.workspace.resolve()}:/work", "-w", "/work", *envs,
-                self.lang.image, "sleep", "infinity"]
+                self.lang.image, "sleep", str(LIFETIME)]
         r = _run(argv, None, 60)
         if not r.ok:
             raise HarnessError(f"{self.rt} run failed: {r.stderr.decode(errors='replace').strip()}")
@@ -154,9 +195,17 @@ class DockerSandbox(Sandbox):
         envs = []
         for k, v in (env or {}).items():
             envs += ["-e", f"{k}={v}"]
-        argv = [self.rt, "exec", "-i", *envs, self.name,
-                "timeout", "-k", "2", str(timeout), "sh", "-c", cmd]
-        return _run(argv, stdin, timeout)
+        # Stdin comes from a file in the workspace, never an attached pipe:
+        # `exec -i` can race a program that exits without reading its stdin
+        # and lose output (about 1 run in 1,400 on podman).
+        feed = f".lr-stdin-{uuid.uuid4().hex[:12]}"
+        self.path(feed).write_bytes(stdin or b"")
+        argv = [self.rt, "exec", *envs, self.name, "timeout", "-k", "2", str(timeout),
+                "sh", "-c", f"({cmd}) < /work/{feed}"]
+        try:
+            return _run(argv, None, timeout)
+        finally:
+            self.path(feed).unlink(missing_ok=True)
 
 
 BACKENDS = {"local": LocalSandbox, "docker": DockerSandbox}

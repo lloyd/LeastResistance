@@ -25,8 +25,10 @@ batch's events acknowledged with one @@pu_ack through that id.
 The tape's watermark is the value of its live key `upto`, or 0 if it has
 none. Every event up to the watermark is on the tape for good. A run that
 stopped part way can leave event puts after the last `upto` record; they are
-not durable, and the program removes them before writing (they are exactly
-the live event keys above the watermark). It can also leave events up to
+not durable, and the program takes them back before writing: they are
+exactly the live event keys above the watermark, and the last records on
+the tape, so @@rewind cuts the tape back to just before them. Removing them
+one by one with @@remove would add records instead of taking them back. It can also leave events up to
 the watermark unacknowledged.
 
 ## Input
@@ -52,8 +54,9 @@ Handle the drain lines in order:
    fails, print `SUB: KIND` and go on to the next line.
 3. If the subscription has dead letters, redrive them with @@pu_redrive,
    repeating the call while it fails with `retryable`.
-4. Read the watermark and remove the records after it; D is how many.
-   Read live keys with @@scan in pages of 100.
+4. Read the watermark and count the live event keys above it with @@scan
+   in pages of 100; D is how many. If D is not 0, @@rewind the tape to
+   @@records minus D.
 5. Read the pending events with @@pu_pending in pages of 100. If any are at
    or below the watermark, acknowledge them with one @@pu_ack through the
    watermark. Write the others in batches of N as above, acknowledging

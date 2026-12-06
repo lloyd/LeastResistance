@@ -16,14 +16,19 @@ You work only through tools:
 - run(stdin) runs the program with the given stdin and returns stdout, stderr and the exit code.
 - submit() ends the session and grades the workspace against the hidden tests. It can be called once.
 
-Budgets: {max_calls} tool calls, {max_output:,} output tokens and {max_minutes} minutes of wall clock. Exceeding any one fails the task."""
+Every line the program writes, the last one included, ends with a newline.
+
+Budgets: {max_calls} tool calls, {max_output:,} output tokens and {max_minutes} minutes of tool time (builds, runs and lints). Exceeding any one fails the task."""
 
 MAX_TOOL_CALLS = 40
 MAX_OUTPUT_TOKENS = 60_000
 # A task whose references are long gets more: the budget must leave room for
 # drafts and fixes, and stays the same in every language of the task.
 OUTPUT_PER_REFERENCE = 12
-MAX_SECONDS = 20 * 60
+# Tool time is budgeted, not wall clock: time spent waiting for the model
+# measures the serving hardware. The trial cap only stops a stuck trial.
+MAX_TOOL_SECONDS = 20 * 60
+MAX_TRIAL_SECONDS = 2 * 60 * 60
 
 
 def output_budget(largest_reference_tokens: int) -> int:
@@ -32,7 +37,7 @@ def output_budget(largest_reference_tokens: int) -> int:
 
 def system_prompt(lang: Lang, max_output: int = MAX_OUTPUT_TOKENS) -> str:
     return SYSTEM.format(display=lang.display, toolchain=lang.toolchain, max_calls=MAX_TOOL_CALLS,
-                         max_output=max_output, max_minutes=MAX_SECONDS // 60)
+                         max_output=max_output, max_minutes=MAX_TOOL_SECONDS // 60)
 
 
 TOOLS = [
