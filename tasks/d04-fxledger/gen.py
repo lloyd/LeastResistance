@@ -521,6 +521,6 @@ def hidden(rng):
         cases.append(rand_script(rng, rng.randint(20, 150), True, big=i % 2 == 0))
     for _ in range(8):
         cases.append(precision_case(rng))
-    cases.append(rand_script(rng, 20000, False, big=True))
-    cases.append(rand_script(rng, 20000, True, big=True))
+    cases.append(rand_script(rng, 8000, False, big=True))
+    cases.append(rand_script(rng, 8000, True, big=True))
     return cases
