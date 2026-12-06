@@ -60,7 +60,15 @@ def headline_lines(rows) -> list[str]:
         how = f"tier {h['tiers'][0]} only, tier A (a smoke test) left out"
     else:
         how = f"tiers {', '.join(h['tiers'])} weigh the same, tier A (a smoke test) left out"
-    out = [f"**Score: {100 * h['score']:.1f}%** {_ival(h['lo'], h['hi'])}, over {h['tasks']} tasks; {how}.", ""]
+    out = [f"**Score: {100 * h['score']:.1f}%** {_ival(h['lo'], h['hi'])}, over {h['tasks']} tasks; {how}."]
+    e = A.efficiency(rows)
+    if e["bytes"] is not None:
+        ival = "[no interval]" if e["lo"] is None else f"[{e['lo']:.2f}, {e['hi']:.2f}]"
+        cost = "" if e["cost_per_pass"] is None else f"; cost per pass {_f(e['cost_per_pass'], '{:.4f}')} USD"
+        out += ["", f"**Efficiency: {e['bytes']:.2f}** output tokens per reference byte of passed work {ival}, "
+                    f"resistance {_f(e['resistance'])}x{cost}. Lower is better; it separates models that pass "
+                    "the same tasks."]
+    out += [""]
     ls = A.language_scores(rows)
     ranked = sorted(ls["languages"].items(), key=lambda kv: -(kv[1]["score"] or 0))
     out += ["| Language | Score | 95% interval |", "|---|---|---|"]
@@ -98,9 +106,28 @@ def scores_table(sc: dict) -> list[str]:
     return lines
 
 
+def _eff(c) -> str:
+    if c.get("eff_gap") is None:
+        return "no data"
+    return f"{c['eff_gap']:+.2f} [{_f(c['eff_lo'], '{:+.2f}')}, {_f(c['eff_hi'], '{:+.2f}')}], {c['eff_verdict']}"
+
+
 def compare_lines(title, c) -> list[str]:
     return [f"**{title}:** {c['verdict']}. Gap {_gap(c)}, over {c['tasks']} tasks in {c['families']} families. "
+            f"Output tokens per reference byte, A minus B: {_eff(c)}. "
             f"Cost per passed task, A minus B: {_gap(c, money=True)}.", ""]
+
+
+def audit_lines(rows) -> list[str]:
+    found = A.identical_failures(rows)
+    if not found:
+        return []
+    out = ["## Specs to audit", "",
+           "These tasks failed on the same number of hidden cases in three or more languages: a reading the "
+           "oracle rejects. Check the spec before calling it the model's mistake.", ""]
+    out += [f"- `{d['task']}`: {d['passed']}/{d['total']} in {len(d['langs'])} languages "
+            f"({', '.join(LANGS[l].display for l in d['langs'])})" for d in found]
+    return out + [""]
 
 
 def report(rows, run, panel=None, base=None, previous=None, dropped=0) -> str:
@@ -128,6 +155,7 @@ def report(rows, run, panel=None, base=None, previous=None, dropped=0) -> str:
             "Lint clean compares a language with itself across models, never two languages: each has its own "
             "linter and rules.", ""]
     out += scores_table(sc) + [""]
+    out += audit_lines(mine)
     out += ["## Questions", ""]
     for a, b in (("go", "rust"), ("javascript", "lua")):
         if a in sc and b in sc:
@@ -151,6 +179,7 @@ def report(rows, run, panel=None, base=None, previous=None, dropped=0) -> str:
         v = A.compare_versions(mine, A.select(rows, previous), run, previous)
         out += [f"### Against previous version `{previous}`", "",
                 f"**Overall:** {v['verdict']}. Gap {_gap(v)} over {v['cells']} cells. "
+                f"Output tokens per reference byte, new minus old: {_eff(v)}. "
                 f"Cost per passed task: {_f(v['cost_new'], '{:.4f}')} USD, was {_f(v['cost_old'], '{:.4f}')}.", ""]
         for lang, c in v["per_lang"].items():
             out += [f"- {LANGS[lang].display}: {c['verdict']}, {_gap(c)}"]
@@ -173,6 +202,9 @@ def print_scores(rows, runs, dropped=0):
         print("\n".join(headline_lines(A.select(rows, run))).replace("**", ""))
         print("\nPath of least resistance: " + plr_line(A.path_of_least_resistance(rows, run)).replace("**", ""))
         print("\n".join(scores_table(sc)))
+        for line in audit_lines(A.select(rows, run)):
+            if line.startswith("- "):
+                print("Audit spec:" + line[1:])
         for c in caveats(A.select(rows, run)):
             print(f"Note: {c}")
     if dropped:

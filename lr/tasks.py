@@ -168,7 +168,8 @@ def select(ids: list[str] | None) -> list[Task]:
         return tasks
     out = []
     for want in ids:
-        hit = [t for t in tasks if t.id == want or t.id.startswith(want + "-") or t.tier == want.upper()]
+        hit = [t for t in tasks if t.tier == want.upper()] if len(want) == 1 else \
+            [t for t in tasks if t.id.startswith(want)]
         if not hit:
             raise SystemExit(f"no task matches {want!r}")
         out += [t for t in hit if t not in out]

@@ -120,6 +120,41 @@ def headline(rows) -> dict:
     return {"score": point, "lo": lo, "hi": hi, "tasks": len(tasks), "tiers": use}
 
 
+def efficiency(rows) -> dict:
+    """The headline's partner: output tokens per reference byte of passed
+    work (tokenizer-free, so models compare), with a bootstrap interval over
+    task families, and cost per pass. Same tiers as the score."""
+    if not rows:
+        return {"bytes": None, "lo": None, "hi": None, "cost_per_pass": None}
+    tier_of = {r["task"]: r["tier"] for r in rows}
+    use = scored_tiers(set(tier_of.values()))
+    by = defaultdict(list)
+    for r in rows:
+        if tier_of[r["task"]] in use:
+            by[r["task"]].append(r)
+    tasks = sorted(by)
+
+    def stat(ts):
+        v = _bytes_resistance([r for t in ts for r in by[t]])
+        return v if math.isfinite(v) else None
+    point, lo, hi = bootstrap(tasks, _families(rows), stat)
+    kept = [r for t in tasks for r in by[t]]
+    return {"bytes": point, "lo": lo, "hi": hi, "resistance": resistance(kept),
+            "cost_per_pass": cost_per_pass(kept)}
+
+
+def identical_failures(rows, min_langs=3) -> list[dict]:
+    """Tasks where 3 or more languages failed on the same number of hidden
+    cases: a shared reading the oracle rejects, so audit the spec first."""
+    groups = defaultdict(set)
+    for r in rows:
+        if not r["pass"] and r.get("ended") in ("submit", "implicit_submit") and r.get("hidden_total"):
+            groups[(r["task"], r["hidden_passed"], r["hidden_total"])].add(r["lang"])
+    out = [{"task": t, "passed": p, "total": n, "langs": sorted(ls)}
+           for (t, p, n), ls in groups.items() if len(ls) >= min_langs]
+    return sorted(out, key=lambda d: (-len(d["langs"]), d["task"]))
+
+
 def language_scores(rows) -> dict:
     """Each language's headline, and the gap from the best language to the
     worst with its interval, paired by task."""
@@ -290,10 +325,19 @@ def compare(a_rows, b_rows, a_name="A", b_name="B") -> dict:
         return ca - cb
 
     c_point, c_lo, c_hi = bootstrap(common, fam, cost_gap)
+
+    def eff_gap(ts):
+        ea = _bytes_resistance([r for t in ts for r in ta[t]])
+        eb = _bytes_resistance([r for t in ts for r in tb[t]])
+        return ea - eb if math.isfinite(ea) and math.isfinite(eb) else None
+
+    e_point, e_lo, e_hi = bootstrap(common, fam, eff_gap)
     return {"a": a_name, "b": b_name, "tasks": len(common), "families": len({fam[t] for t in common}),
             "gap": point, "lo": lo, "hi": hi,
             "verdict": verdict(lo, hi, f"{a_name} is better", f"{b_name} is better"),
-            "cost_gap": c_point, "cost_lo": c_lo, "cost_hi": c_hi}
+            "cost_gap": c_point, "cost_lo": c_lo, "cost_hi": c_hi,
+            "eff_gap": e_point, "eff_lo": e_lo, "eff_hi": e_hi,
+            "eff_verdict": verdict(e_lo, e_hi, f"{b_name} is more efficient", f"{a_name} is more efficient")}
 
 
 def compare_versions(new_rows, old_rows, new_name, old_name) -> dict:
@@ -312,11 +356,26 @@ def compare_versions(new_rows, old_rows, new_name, old_name) -> dict:
         return sum(_mean(pn[c]) - _mean(po[c]) for c in cs) / len(cs)
 
     point, lo, hi = bootstrap(cells, fam, gap)
+    rn, ro = defaultdict(list), defaultdict(list)
+    for r in new_rows:
+        rn[(r["task"], r["lang"])].append(r)
+    for r in old_rows:
+        ro[(r["task"], r["lang"])].append(r)
+
+    def eff_gap(cs):
+        en = _bytes_resistance([r for c in cs for r in rn[c]])
+        eo = _bytes_resistance([r for c in cs for r in ro[c]])
+        return en - eo if math.isfinite(en) and math.isfinite(eo) else None
+
+    e_point, e_lo, e_hi = bootstrap(cells, fam, eff_gap)
     per_lang = {l: compare(select(new_rows, lang=l), select(old_rows, lang=l), new_name, old_name)
                 for l in LANGS if select(new_rows, lang=l) and select(old_rows, lang=l)}
     return {"cells": len(cells), "gap": point, "lo": lo, "hi": hi,
             "verdict": verdict(lo, hi, f"{new_name} is better", f"{old_name} is better"),
-            "cost_new": cost_per_pass(new_rows), "cost_old": cost_per_pass(old_rows), "per_lang": per_lang}
+            "cost_new": cost_per_pass(new_rows), "cost_old": cost_per_pass(old_rows),
+            "eff_gap": e_point, "eff_lo": e_lo, "eff_hi": e_hi,
+            "eff_verdict": verdict(e_lo, e_hi, f"{old_name} is more efficient", f"{new_name} is more efficient"),
+            "per_lang": per_lang}
 
 
 def nativeness(rows, run, panel_rows, lang) -> dict:
