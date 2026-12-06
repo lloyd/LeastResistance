@@ -8,7 +8,7 @@ The suffix of `s` at position `i` is `s[i..n-1]`. Suffixes are compared lexicogr
 - The **LCP array** `lcp` has `lcp[0] = 0` and, for `1 ≤ i < n`, `lcp[i]` is the length of the longest common prefix of the suffixes at `sa[i-1]` and `sa[i]`.
 - The number of **distinct substrings** (non-empty) of `s` is `n(n+1)/2` minus the sum of `lcp`.
 
-Inputs include long strings with very long repeats, such as `aaa...a` with n = 200000, so sorting the suffixes by direct comparison is too slow; an `O(n log^2 n)` or faster construction is required. Library suffix arrays and suffix structures (such as Go's `index/suffixarray`) are not allowed.
+Inputs include long strings with very long repeats, such as `aaa...a` with n = 200000, so sorting the suffixes by direct comparison is too slow in most languages and risky in all; an `O(n log^2 n)` or faster construction is the intended one. Library suffix arrays and suffix structures (such as Go's `index/suffixarray`) are not allowed.
 
 ## Input
 
