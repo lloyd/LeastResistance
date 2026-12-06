@@ -85,7 +85,7 @@ fn parse(text: &str) -> Config {
                 cfg.until = f[3].parse().unwrap();
             }
             Some(&"notify") => cfg.source = f[1].to_string(),
-            Some(&"watch") => cfg.watches.push(Watch {
+            Some(&"follow") => cfg.watches.push(Watch {
                 sub: f[1].parse().unwrap(),
                 floor: f[2].parse().unwrap(),
                 label: line.splitn(4, ' ').nth(3).unwrap_or("").to_string(),

@@ -82,7 +82,7 @@ class Run:
                 self.cfg[f[0]] = f[1:]
         cfg = self.cfg
         self.camp, self.date, self.currency = cfg["camp"][0], int(cfg["camp"][1]), cfg["camp"][2]
-        self.days, self.length, self.threshold = int(cfg["days"][0]), int(cfg["length"][0]), int(cfg["lift"][1])
+        self.days, self.length, self.threshold = int(cfg["days"][0]), int(cfg["length"][0]), int(cfg["cutoff"][1])
         self.tracks = {lv: {"res": cfg[lv][0], "n": int(cfg[lv][1]), "fee": int(cfg[lv][2]), "held": None,
                             "why": None} for lv in ("heavy", "light")}
         self.billed = self.booked = self.total = 0
@@ -100,7 +100,7 @@ class Run:
         except ll.Error as e:
             return f"club: {e.kind}"
         try:
-            self.exercise = s(c.ll_exercise_find, self.cfg["lift"][0]).id
+            self.exercise = s(c.ll_exercise_find, self.cfg["cutoff"][0]).id
         except ll.Error as e:
             return f"lift: {e.kind}"
         try:
@@ -359,7 +359,7 @@ def _text_without(text, prefix):
 
 def _stdin(coach, pw, club, camp, date, currency, start, days, length, lift, grams, heavy, light):
     return _lines([f"coach {coach} {pw}", f"club {club}", f"camp {camp} {date} {currency}", f"start {start}",
-                   f"days {days}", f"length {length}", f"lift {lift} {grams}", "heavy " + " ".join(map(str, heavy)),
+                   f"days {days}", f"length {length}", f"cutoff {lift} {grams}", "heavy " + " ".join(map(str, heavy)),
                    "light " + " ".join(map(str, light))])
 
 

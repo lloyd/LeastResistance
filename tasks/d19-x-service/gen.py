@@ -408,7 +408,7 @@ def _default():
     inputs = [
         _stdin("fleet", today, rows),
         _stdin("fleet", _date_text(day0), rows),
-        _stdin("fleet", today, rows[:3] + ["retire pump", "retire drill"] + rows[3:4]),
+        _stdin("fleet", today, rows[:3] + ["decommission pump", "decommission drill"] + rows[3:4]),
         _stdin("fresh", today, rows[2:5] + ["machine Big big_hours bay 5 h 100", "machine drill drill_hours nope 1 h 50"]),
         _stdin("fleet", "414.15.01", rows),
     ]
@@ -462,7 +462,7 @@ def hidden(rng):
         order = rows[:]
         rng.shuffle(order)
         for m in rng.sample(machines, rng.randint(0, 2)):
-            order.insert(rng.randint(0, len(order)), f"retire {m['name']}")
+            order.insert(rng.randint(0, len(order)), f"decommission {m['name']}")
         r = rng.random()
         if r < 0.05:
             order.insert(rng.randint(0, len(order)), "machine Bad bad_hours bay 5 h 100")
@@ -475,7 +475,7 @@ def hidden(rng):
         elif r < 0.19:
             order.insert(rng.randint(0, len(order)), f"machine long long_hours {resources[0]} 1 h 1200")
         if rng.random() < 0.05:
-            order.append("retire Bad")
+            order.append("decommission Bad")
         if not big and rng.random() < 0.04:
             tape = "Bad"
         if not big and rng.random() < 0.03:

@@ -312,7 +312,7 @@ int main(void) {
     while (fgets(line, sizeof line, stdin)) {
         char word[FIELD], a[FIELD] = "";
         if (sscanf(line, "%63s %63s", word, a) < 1) continue;
-        if (strcmp(word, "order") == 0 && n_orders < 1024) {
+        if (strcmp(word, "ship") == 0 && n_orders < 1024) {
             char(*f)[FIELD] = orders[n_orders];
             if (sscanf(line, "%*s %63s %63s %63s %63s %63s %63s %63s %63s %63s", f[0], f[1], f[2], f[3], f[4], f[5], f[6],
                        f[7], f[8]) == 9)

@@ -282,7 +282,7 @@ function main() {
   const orders = [];
   for (const line of require("fs").readFileSync(0, "utf8").split("\n")) {
     const f = line.trim().split(/\s+/);
-    if (f[0] === "order") orders.push(f.slice(1));
+    if (f[0] === "ship") orders.push(f.slice(1));
     else if (f[0] !== "") cfg[f[0]] = f.slice(1);
   }
   const d = new Depot(cfg);

@@ -76,7 +76,7 @@ class Camp {
     this.date = Number(cfg.camp[1]);
     this.days = Number(cfg.days[0]);
     this.length = Number(cfg.length[0]);
-    this.threshold = Number(cfg.lift[1]);
+    this.threshold = Number(cfg.cutoff[1]);
     this.tracks = {};
     for (const level of ["heavy", "light"]) {
       const [resource, sessions, fee] = cfg[level];
@@ -105,7 +105,7 @@ class Camp {
       return `club: ${kindOf(e, liftlog)}`;
     }
     try {
-      this.exercise = s.call((token) => site.@@ll_exercise_find(«token, this.cfg.lift[0]»)).id;
+      this.exercise = s.call((token) => site.@@ll_exercise_find(«token, this.cfg.cutoff[0]»)).id;
     } catch (e) {
       return `lift: ${kindOf(e, liftlog)}`;
     }

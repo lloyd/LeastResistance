@@ -26,7 +26,7 @@ function parse(text) {
     else if (f[0] === "index") cfg.index = f[1];
     else if (f[0] === "window") [cfg.size, cfg.first, cfg.until] = f.slice(1, 4).map(Number);
     else if (f[0] === "notify") cfg.source = f[1];
-    else if (f[0] === "watch") {
+    else if (f[0] === "follow") {
       const label = line.split(" ").slice(3).join(" ");
       cfg.watches.push({ sub: Number(f[1]), floor: Number(f[2]), label, rejected: 0 });
     }

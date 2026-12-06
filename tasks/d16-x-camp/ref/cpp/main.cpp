@@ -131,7 +131,7 @@ class Camp {
         currency_ = cfg_["camp"][2];
         days_ = std::stoll(cfg_["days"][0]);
         length_ = std::stoll(cfg_["length"][0]);
-        threshold_ = std::stoll(cfg_["lift"][1]);
+        threshold_ = std::stoll(cfg_["cutoff"][1]);
         for (const char *level : {"heavy", "light"}) {
             const auto &t = cfg_[level];
             tracks_[level] = Track{t[0], std::stoll(t[1]), std::stoll(t[2]), false, {}, ""};
@@ -155,7 +155,7 @@ class Camp {
             return "club: " + kind(e);
         }
         try {
-            exercise_ = s.call([&](const std::string &t) { return site_.@@ll_exercise_find(«t, cfg_["lift"][0]»); }).id;
+            exercise_ = s.call([&](const std::string &t) { return site_.@@ll_exercise_find(«t, cfg_["cutoff"][0]»); }).id;
         } catch (const liftlog::Error &e) {
             return "lift: " + kind(e);
         }

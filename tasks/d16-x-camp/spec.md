@@ -29,7 +29,7 @@ camp CAMP DATE CURRENCY
 start FIRST
 days DAYS
 length MINUTES
-lift EXERCISE GRAMS
+cutoff EXERCISE GRAMS
 heavy RESOURCE SESSIONS FEE
 light RESOURCE SESSIONS FEE
 ```
@@ -133,7 +133,7 @@ camp spring 20260315 USD
 start 414.13.20
 days 8
 length 200
-lift squat 100000
+cutoff squat 100000
 heavy platform 3 4000
 light rack_a 2 2500
 ```
@@ -160,7 +160,7 @@ camp fold_camp 20260316 USD
 start 414.13.24
 days 4
 length 300
-lift deadlift 150000
+cutoff deadlift 150000
 heavy platform 2 5000
 light rack_a 3 3000
 ```
@@ -187,7 +187,7 @@ camp winter_camp_2026 20260317 USD
 start 414.13.20
 days 8
 length 100
-lift squat 100000
+cutoff squat 100000
 heavy platform 1 4000
 light rack_a 1 2500
 ```

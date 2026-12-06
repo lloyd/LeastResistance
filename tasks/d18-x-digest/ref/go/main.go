@@ -86,7 +86,7 @@ func parse(text string) config {
 			cfg.size, cfg.first, cfg.until = atoi(f[1]), atoi(f[2]), atoi(f[3])
 		case "notify":
 			cfg.source = f[1]
-		case "watch":
+		case "follow":
 			label := strings.SplitN(line, " ", 4)[3]
 			cfg.watches = append(cfg.watches, &watch{sub: atoi(f[1]), floor: atoi(f[2]), label: label})
 		}

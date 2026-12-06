@@ -144,7 +144,7 @@ func number(text string) int64 {
 func newCamp(cfg map[string][]string) *camp {
 	c := &camp{site: liftlog.Connect(), cal: cronicle.Connect(), books: ledger.Connect(), cfg: cfg,
 		name: cfg["camp"][0], date: number(cfg["camp"][1]), currency: cfg["camp"][2], days: number(cfg["days"][0]),
-		length: number(cfg["length"][0]), threshold: number(cfg["lift"][1]), tracks: map[string]*track{}}
+		length: number(cfg["length"][0]), threshold: number(cfg["cutoff"][1]), tracks: map[string]*track{}}
 	for _, level := range []string{"heavy", "light"} {
 		t := cfg[level]
 		c.tracks[level] = &track{resource: t[0], sessions: number(t[1]), fee: number(t[2])}
@@ -167,7 +167,7 @@ func (c *camp) setup() string {
 	if err != nil {
 		return "club: " + kind(err)
 	}
-	lift := c.cfg["lift"][0]
+	lift := c.cfg["cutoff"][0]
 	exercise, err := call(c.s, func(token string) (liftlog.Exercise, error) { return site.@@ll_exercise_find(«token, lift») })
 	if err != nil {
 		return "lift: " + kind(err)

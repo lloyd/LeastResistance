@@ -85,7 +85,7 @@ static void parse(void) {
             size = a;
             first_tick = b;
             until = c;
-        } else if (strcmp(word, "watch") == 0 && nwatches < MAX_WATCHES &&
+        } else if (strcmp(word, "follow") == 0 && nwatches < MAX_WATCHES &&
                    sscanf(line, "%*s %lld %lld%n", &a, &b, &at) == 2 && line[at] == ' ') {
             watch *w = &watches[nwatches++];
             w->sub = a;

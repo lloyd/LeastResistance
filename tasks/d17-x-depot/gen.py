@@ -35,7 +35,7 @@ class Run:
         self.cfg, self.orders = {}, []
         for line in stdin.splitlines():
             f = line.split()
-            if f and f[0] == "order":
+            if f and f[0] == "ship":
                 self.orders.append(f[1:])
             elif f:
                 self.cfg[f[0]] = f[1:]
@@ -358,7 +358,7 @@ def _units(rng, skus, value, value_unit="ct", sealed=False):
 
 
 def _order(oid, sku, qty, dst, dims, carrier, service):
-    return f"order {oid} {sku} {qty} {dst} {dims[0]} {dims[1]} {dims[2]} {carrier} {service}"
+    return f"ship {oid} {sku} {qty} {dst} {dims[0]} {dims[1]} {dims[2]} {carrier} {service}"
 
 
 def _stdin(account, dock, mapname, date, orders):

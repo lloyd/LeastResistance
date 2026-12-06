@@ -338,7 +338,7 @@ static void run(void) {
         if (strcmp(word, "machine") == 0 && sscanf(line, "%*s %63s %63s %63s %lld %63s %lld", name, series, resource,
                                                    &amount, unit, &length) == 6) {
             machine(name, series, resource, amount, unit, length, text, sizeof text);
-        } else if (strcmp(word, "retire") == 0 && sscanf(line, "%*s %63s", name) == 1) {
+        } else if (strcmp(word, "decommission") == 0 && sscanf(line, "%*s %63s", name) == 1) {
             retire(name, text, sizeof text);
         } else {
             continue;
