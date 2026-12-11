@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeastResistance</title><meta name="description" content="A benchmark of which programming languages a model writes fluently, and what it found so far."><style>
+:root{--paper:#f3f0e8;--card:#fbfaf6;--ink:#1c211e;--soft:#5d655f;--line:#ddd8cb;--copper:#e8743b;--deep:#9b4524;
+--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 28px}h1,h2{font-family:var(--serif);font-weight:600;line-height:1.15;text-wrap:balance;margin:0}
+a{color:var(--deep)}.kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--deep);font-weight:600}
+header{padding:72px 0 8px}h1{font-size:clamp(38px,6vw,60px);margin:12px 0 18px}.lede{font-size:21px;line-height:1.5;margin:0}
+h2{font-size:28px;margin:56px 0 12px}p{margin:0 0 16px}
+.tablewrap{overflow-x:auto;margin:20px 0}table{border-collapse:collapse;width:100%;font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line)}th{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);font-weight:600}
+tr:last-child td{border-bottom:0}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.note{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--copper);border-radius:12px;padding:18px 22px;margin:20px 0;font-size:16px;color:var(--soft)}
+.note b{color:var(--ink)}ul{padding-left:22px;margin:0 0 16px}li{margin:0 0 8px}
+code{font:14px ui-monospace,Menlo,monospace;background:#ebe6d9;padding:2px 6px;border-radius:5px}
+pre{background:#171d1a;color:#e6e2d6;padding:16px 18px;border-radius:12px;overflow-x:auto;font:14px/1.5 ui-monospace,Menlo,monospace}
+footer{padding:48px 0 64px;font-size:14px;color:var(--soft)}
+</style></head>
+<body>
+<header class="wrap"><div class="kicker">A benchmark, and its first results</div>
+<h1>LeastResistance</h1>
+<p class="lede">Which programming languages does a model write fluently? It is often said that models are simply better at JavaScript. We tried to measure it, and so far we cannot find the difference.</p></header>
+<main class="wrap">
+<h2>What it measures</h2>
+<p>Every task is a small program that reads input and writes output. Each one exists in seven languages: Rust, Go, JavaScript, Lua, C, C++ and Python. The model gets the same instructions, the same six tools and the same budgets in every language, and its program is graded against hidden tests by exact comparison. Because every language is tried on the same tasks, any comparison between two languages is paired.</p>
+
+<h2>What we found</h2>
+<div class="tablewrap"><table>
+<tr><th>Model</th><th class="n">Tasks passed</th><th>Out of</th></tr>
+<tr><td>Claude Haiku 5.5</td><td class="n">95%</td><td>110 tasks, each in 7 languages</td></tr>
+<tr><td>Claude Sonnet 5.5</td><td class="n">98%</td><td>110 tasks, each in 7 languages</td></tr>
+</table></div>
+<div class="tablewrap"><table>
+<tr><th>Haiku 5.5, by language</th><th class="n">Passed</th></tr>
+<tr><td>JavaScript</td><td class="n">98%</td></tr>
+<tr><td>Lua</td><td class="n">91%</td></tr>
+</table></div>
+<p><b>No language stood out.</b> The gap between JavaScript and Lua on Haiku is within the noise of this many tasks: the benchmark's own test only names a winner when the 95% interval excludes zero, and here it does not.</p>
+<p>We also saw that tasks which failed in several languages tended to fail on the same hidden cases. That points to the reasoning or to an unclear task, not to the language.</p>
+
+<h2>What this does and does not show</h2>
+<div class="note"><b>Read this as an early signal.</b> It suggests that choosing a small, sandboxed language such as Lua costs a model little. It does not prove it.</div>
+<ul>
+<li>These were unofficial runs on the public test seed, on two models from one company.</li>
+<li>Both models pass nearly everything, so the benchmark is close to its ceiling. A real gap between languages could be hiding there. Harder tasks are in the tree for that reason, and they have not been run at scale yet.</li>
+<li>The tasks are short, self-contained programs. Fluency in a large codebase, or with a language's wider libraries, is a different question.</li>
+<li>Only the summary numbers above are published so far. The full table by language and model, with intervals, will be added here when the next run is done.</li>
+</ul>
+
+<h2>Why it matters to us</h2>
+<p><a href="https://lloyd.github.io/OpposableThumbs/">Opposable Thumbs</a> has models write small tools in Lua, inside a sandbox written in Rust, because a tool that acts with your accounts has to be safe before it is fast. If models were much worse at Lua, that choice would be expensive. On this evidence it is not.</p>
+
+<h2>Run it yourself</h2>
+<pre>python3 -m lr gen
+python3 -m lr run --provider anthropic --model MODEL --public-seed
+python3 -m lr score</pre>
+<p>The code, the tasks and the method are in the <a href="https://github.com/lloyd/LeastResistance">repository</a>. If you run it and get a different answer, we would like to know.</p>
+</main>
+<footer class="wrap">Lloyd Hilaiel, December 2026 · <a href="https://github.com/lloyd/LeastResistance">Source</a></footer>
+</body></html>
