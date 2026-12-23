@@ -1,7 +1,7 @@
 """Turn scan rows into short evidence blocks with ids, shuffle with a fixed seed, and cut batches for a model.
 Usage: python3 05_batches.py SCAN.jsonl META.jsonl (xplat|script) OUTDIR PER_BATCH TAG [ONLY.txt] [SKIP.txt]
 TAG goes into batch ids. ONLY keeps the listed projects, in that order; SKIP leaves projects out."""
-import json,sys,os,random,re
+import gzip,json,sys,os,random,re
 SCAN,META,MODE,OUT=sys.argv[1:5]; N=int(sys.argv[5]) if len(sys.argv)>5 else 5
 meta={}
 for l in open(META):
@@ -15,6 +15,7 @@ MAIL=re.compile(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+')
 NOISE=re.compile(r'auto-initialize'); PYO3=re.compile(r'pyo3|python',re.I)
 def real(h): return not(h[1]=='PyO3' and NOISE.search(h[4]) and not PYO3.search(h[4]+h[2]))
 def own(x): return sorted({f'{h[0]}|{h[1]}' for h in x.get('embed',[]) if h[5]=='own' and real(h)})
+CORE=re.compile(r'(^|/)(l(auxlib|baselib|init|ua|tablib|oslib|iolib|strlib|mathlib|corolib|bitlib|dblib|oadlib|utf8lib|state|api)\.(c|h|cpp)|embed\.h|pybind11\.h)$')  # the engine's own files say nothing about the host
 STRONG=re.compile(r'(embed(s|ded|dable)?|script(able|ing)|extensib|extend(ed)?|plugins?|add-?ons?|macros?|mods?|modding|hooks?|automat\w+|configur\w+|custom\w*) .{0,60}\b(lua(jit|u)?|python|m?ruby|javascript|quickjs|starlark|rhai|tcl|scheme|squirrel|angelscript|wren|groovy)\b|\b(lua(jit|u)?|python|m?ruby|javascript|quickjs|starlark|rhai|tcl|scheme|squirrel|angelscript|wren|groovy)\b.{0,40}(script|plugin|macro|mod(s|ding)\b|hook|add-?on|engine|interpreter|runtime|vm\b)',re.I)
 def script_candidate(x):
     """An interpreter call in the project's own code, a vendored engine, or a README line that says scripts extend it."""
@@ -34,10 +35,11 @@ def ev(x,m):
         for l in x.get('script_lines',[])[:6]: a('README on scripts',l[:240])
         a('interpreter calls found (language|engine|where: hits)',', '.join(f'{k}: {v}' for k,v in list(x.get('embed_n',{}).items())[:10] if not k.startswith('python|PyO3') or 'python|PyO3' in own(x)))
         seen={}
-        for h in x.get('embed',[]):
+        EH=[h for h in x.get('embed',[]) if not CORE.search(h[2])] or x.get('embed',[])
+        for h in EH:
             if real(h) and (h[5]=='own' or not own(x)):
                 if seen.setdefault((h[0],h[1]),0)<2: seen[(h[0],h[1])]+=1; a('code',f'{h[2]}:{h[3]} {h[4][:130]}')
-        for h in x.get('host_api',[])[:8]: a('functions given to scripts',f'{h[0]} {h[1][:120]}')
+        for h in ([h for h in x.get('host_api',[]) if not CORE.search(h[0])] or x.get('host_api',[])[:2])[:8]: a('functions given to scripts',f'{h[0]} {h[1][:120]}')
         a('script files',', '.join(x.get('scripts',[])[:8])); a('docs on scripting',', '.join(x.get('script_docs',[])[:6]))
         for l in x.get('doc_heads',[])[:2]: a('doc text',l[:420])
         a('top folders',' '.join(x.get('top',[])[:14]))
@@ -50,5 +52,6 @@ if only: ok=set(sel); sel=[k for k in only if k in ok]
 sel=[k for k in sel if k not in skip]
 os.makedirs(OUT,exist_ok=True); allb=[]
 for i in range(0,len(sel),N): allb.append({'id':f'{MODE}-{TAG}-{i//N:04d}','items':[{'repo':rows[k]['repo'],'ev':ev(rows[k],meta[k])} for k in sel[i:i+N]]})
-for j in range(0,len(allb),25): json.dump(allb[j:j+25],open(f'{OUT}/{MODE}-{TAG}-{j//25:03d}.json','w'),ensure_ascii=False)
+for j in range(0,len(allb),25): 
+    with gzip.GzipFile(f'{OUT}/{MODE}-{TAG}-{j//25:03d}.json.gz','wb',mtime=0) as f: f.write(json.dumps(allb[j:j+25],ensure_ascii=False).encode())
 print(MODE,'projects',len(sel),'batches',len(allb),'chars/project',sum(len(json.dumps(b['items'],ensure_ascii=False)) for b in allb)//max(1,len(sel)))

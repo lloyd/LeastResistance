@@ -7,10 +7,10 @@
 
 Backends: claude = the Claude Code command line, already signed in. anthropic = ANTHROPIC_API_KEY. gemini = GEMINI_API_KEY.
 Every row records the model that answered, as the service reports it. A reply that fails the checks is retried once, then kept in failed.jsonl."""
-import argparse,concurrent.futures as cf,glob,hashlib,json,os,re,subprocess,tempfile,threading,time,urllib.error,urllib.request
+import argparse,concurrent.futures as cf,glob,gzip,hashlib,json,os,re,subprocess,tempfile,threading,time,urllib.error,urllib.request
 ap=argparse.ArgumentParser()
 for a,d in (('--backend','claude'),('--model','haiku'),('--evidence','evidence'),('--prompts','prompts'),('--out','labels'),('--version','v1')): ap.add_argument(a,default=d)
-ap.add_argument('--mode',choices=['xplat','script','both'],default='both'); ap.add_argument('--workers',type=int,default=4); ap.add_argument('--limit',type=int,default=0,help='batches per mode, 0 = all'); ap.add_argument('--max-usd',type=float,default=0,help='stop once reported or estimated cost passes this'); ap.add_argument('--price-in',type=float,default=0); ap.add_argument('--price-out',type=float,default=0)
+ap.add_argument('--tag',default='*',help='only batches with this tag'); ap.add_argument('--mode',choices=['xplat','script','both'],default='both'); ap.add_argument('--workers',type=int,default=4); ap.add_argument('--limit',type=int,default=0,help='batches per mode, 0 = all'); ap.add_argument('--max-usd',type=float,default=0,help='stop once reported or estimated cost passes this'); ap.add_argument('--price-in',type=float,default=0); ap.add_argument('--price-out',type=float,default=0)
 A=ap.parse_args(); os.makedirs(A.out,exist_ok=True); lock=threading.Lock(); tot={'in':0,'out':0,'usd':0.0,'ok':0,'bad':0}
 PF={'xplat':'crossplatform','script':'scripting'}
 P={m:open(f'{A.prompts}/{PF[m]}_{A.version}.md').read() for m in PF}
@@ -76,7 +76,7 @@ def job(mode,b):
             with lock:
                 with open(f'{A.out}/{mode}.jsonl','a') as f: f.write(json.dumps({'batch':b['id'],'model':model,'prompt':hashlib.sha256(P[mode].encode()).hexdigest()[:12],'evidence':hashlib.sha256(user.encode()).hexdigest()[:12],'in':i,'out':o,'usd':usd,'rows':rows},ensure_ascii=False)+'\n')
                 tot['ok']+=1
-                if tot['ok']%10==0: print(tot,flush=True)
+                if tot['ok']%50==0: print(tot,flush=True)
             return
         except Exception as e: err=repr(e)[:300]
     with lock:
@@ -86,7 +86,7 @@ todo=[]
 for mode in (['xplat','script'] if A.mode=='both' else [A.mode]):
     done=set(); fn=f'{A.out}/{mode}.jsonl'
     if os.path.exists(fn): done={json.loads(l)['batch'] for l in open(fn)}
-    bs=[b for f in sorted(glob.glob(f'{A.evidence}/{mode}-*.json')) for b in json.load(open(f))]
+    bs=[b for f in sorted(glob.glob(f'{A.evidence}/{mode}-{A.tag}-*.json*')) for b in json.load(gzip.open(f,'rt') if f.endswith('.gz') else open(f))]
     if A.limit: bs=bs[:A.limit]
     todo+=[(mode,b) for b in bs if b['id'] not in done]
 print(len(todo),'batches to do'); t0=time.time()

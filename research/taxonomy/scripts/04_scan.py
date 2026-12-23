@@ -32,7 +32,7 @@ def which(t):
         CACHE[t]=[(pr,osn) for pr,osn,rx in PC if rx.search(t)]
     return CACHE[t]
 def scan(n):
-    d=tempfile.mkdtemp(dir=TMP); r={'repo':n}; t0=time.time()
+    d=tempfile.mkdtemp(dir=TMP); r={'repo':n,'v':2}; t0=time.time()
     try:
         c=subprocess.run(['git','clone','-q','--depth','1','--no-tags','--filter=blob:limit=200k','--no-checkout','https://github.com/'+n,d+'/r'],capture_output=True,timeout=150,env=ENV); g=d+'/r'
         if c.returncode: r['error']=c.stderr.decode('utf8','replace')[-200:]; return r
@@ -64,7 +64,8 @@ def scan(n):
             if m[1]=='blob' and m[0]!='120000' and m[2] not in miss and want.search(path): src.append(path)
         r['src_files']=len(src); r['skipped_big']=len(miss)
         if src:
-            _,e=git(g,'-c','core.symlinks=false','-c','core.hooksPath=/dev/null','--literal-pathspecs','checkout','HEAD','--pathspec-from-file=-','--pathspec-file-nul',t=90,inp='\0'.join(src).encode())
+            _,e1=git(g,'read-tree','HEAD',t=60)
+            _,e=git(g,'-c','core.symlinks=false','checkout-index','-z','--stdin','-f','-q',t=90,inp='\0'.join(src).encode()+b'\0'); e=e or e1
             if e: r['checkout_err']=e
         def rg(rx,*a,globs=()):
             try: p=subprocess.run(['rg','--no-config','--no-ignore','--hidden','--color=never','--no-heading','--with-filename','-j2','--dfa-size-limit','200M','--max-columns=400',*a,*[x for v in globs for x in ('-g',v)],'-e','(?-u)'+rx,'.'],cwd=g,capture_output=True,timeout=60)
@@ -83,7 +84,7 @@ def scan(n):
         hits=[]
         for l in rg(ER,'-n','--max-count=3',globs=['!.git']):
             p=['']+l.split(':',2)
-            if len(p)<4: continue
+            if len(p)<4 or '// indirect' in p[3]: continue
             for k,rx in EC:
                 if rx.search(p[3]): hits.append([k[0],k[1],p[1],int(p[2]),p[3].strip()[:170],'vendor' if vend.search(p[1]) else 'test' if testy.search(p[1]) else 'own']); break
         r['embed_n']=dict(collections.Counter(f'{h[0]}|{h[1]}|{h[5]}' for h in hits)); seen=collections.Counter(); keep=[]
