@@ -27,6 +27,7 @@ LeastResistance measures which programming languages a model writes fluently. Ev
 5. **The harness is identical across languages.** One system prompt differing only in language name and toolchain line, the same six tools, the same budgets. *Why:* any difference would be measured as fluency.
 6. **Every reference solution passes its hidden tests and lints clean.** *Why:* resistance is measured against it.
 7. **Owner:** Lloyd Hilaiel accepts SOWs and amendments to Purpose and the rules.
+8. **Every change lands through a pull request, and the agent that opens it sees it through.** GitHub refuses direct pushes to `main`. The agent fixes failing checks, answers each review finding with a fix or a reason, then merges with a merge commit, never bypassing a check. It needs Lloyd's yes first for a new SOW or a change to Purpose or the rules, given in its session or by Lloyd on the pull request, and says there where it got it. Anything else merges once checks pass. *Why:* people decide what changes, and agents do the rest.
 
 ## How it works
 
