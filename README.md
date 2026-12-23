@@ -6,18 +6,27 @@ A benchmark for LLM programming-language fluency.
 
 LeastResistance measures which programming languages a model writes fluently. Every task is a stdin-to-stdout program in Rust, Go, JavaScript, Lua, C, C++ and Python, run in an identical tool harness, so every cross-language comparison is paired on the same task. It answers, with a stated confidence: is a model better at Go or Rust, at JavaScript or Lua, how much does a Lua fine-tune gain over its base, and how much better is a new model version than the last.
 
-## Rules
+## Sassy core 0.3: don't edit in place, override below
 
-1. **No documentation.** The only hand-maintained prose in the tree is this README, `wip/`, and the task specs in `tasks/*/spec.md` and library references in `libs/*/API.md` and `libs/_shape/*.md`, which are product: they are the prompts and files models see. `CLAUDE.md` and `AGENTS.md` say one thing: read the README. Generated artifacts (tests, results, reports) are allowed if one command regenerates them and nobody edits them by hand; they live outside the tree. *Why:* every extra prose file is a place for drift to hide. (Amends the Sassy default to name the task specs and library references.)
-2. **Comments say why, never what.** No commented-out code, TODOs, changelogs or SOW references in code. *Why:* the code says what.
-3. **SOW refs live in commit titles only.** *Why:* `git log --grep` is the archive.
-4. **Every non-trivial change has a SOW** in `wip/`, shaped and sized per Sassy v0.2. *Why:* the approver must be able to read what they approve.
-5. **Every task exists in all seven languages,** with one spec and one hidden test corpus graded by byte comparison. *Why:* comparisons are only fair when paired on the same task.
-6. **Every task is deterministic.** Hashes, PRNGs and tie-breaks are specified, so there is exactly one correct output. *Why:* grading is byte comparison.
-7. **No task is trivialized by one language's built-ins,** and language-specific traps are kept on purpose. *Why:* the benchmark measures fluency, not library luck.
-8. **The harness is identical across languages.** One system prompt differing only in language name and toolchain line, the same six tools, the same budgets. *Why:* any difference would be measured as fluency.
-9. **Every reference solution passes its hidden tests and lints clean.** *Why:* resistance is measured against it.
-10. **Who rules:** Lloyd Hilaiel accepts SOWs and amendments to Purpose and Rules.
+*[Sassy](https://github.com/lloyd/sassy) 0.3, by Lloyd Hilaiel: a minimal spec system of one README plus one statement of work (SOW) per change in flight. To override a rule, delete it here and write your own under Local rules.*
+
+- **This README is the source of truth** for what this project is and why. *Why:* one source can't drift from itself.
+- **One SOW per piece of work in `wip/`, opening with a TL;DR (Goal, Context, In, Out); when it's done or abandoned, fold what matters into this README and delete it.** *Why:* truth lives here, history in git.
+- **A SOW's TL;DR runs 100 words at most, and the whole SOW 600 words at most.** *Why:* the approver can read what they approve.
+- **If the code and this README disagree, that's a bug.** Fix one of them. *Why:* drift is what Sassy exists to stop.
+- **The owner named under Local rules accepts every SOW, and every change to Purpose or the rules, before its work lands.** *Why:* humans decide, agents execute.
+- **Comments say why, never what.** Required on every `unsafe` block and any non-obvious constant, workaround or math. Banned: commented-out code, TODOs, changelogs and SOW refs. *Why:* the code says what.
+- **Commits for a SOW start their title with `[SOW <id>]`,** the id being the SOW's file name, `YYYYMMDD-slug`. *Why:* `git log --grep` is the archive.
+
+## Local rules
+
+1. **No documentation.** The only hand-maintained prose in the tree is this README, `wip/`, and the task specs in `tasks/*/spec.md` and library references in `libs/*/API.md` and `libs/_shape/*.md`, which are product: they are the prompts and files models see. `CLAUDE.md` and `AGENTS.md` say one thing: read the README. Generated artifacts (tests, results, reports) are allowed if one command regenerates them and nobody edits them by hand; they live outside the tree. *Why:* every extra prose file is a place for drift to hide. (Overrides the core rule to name the task specs and library references.)
+2. **Every task exists in all seven languages,** with one spec and one hidden test corpus graded by byte comparison. *Why:* comparisons are only fair when paired on the same task.
+3. **Every task is deterministic.** Hashes, PRNGs and tie-breaks are specified, so there is exactly one correct output. *Why:* grading is byte comparison.
+4. **No task is trivialized by one language's built-ins,** and language-specific traps are kept on purpose. *Why:* the benchmark measures fluency, not library luck.
+5. **The harness is identical across languages.** One system prompt differing only in language name and toolchain line, the same six tools, the same budgets. *Why:* any difference would be measured as fluency.
+6. **Every reference solution passes its hidden tests and lints clean.** *Why:* resistance is measured against it.
+7. **Owner:** Lloyd Hilaiel accepts SOWs and amendments to Purpose and the rules.
 
 ## How it works
 
