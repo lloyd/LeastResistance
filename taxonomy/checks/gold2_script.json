@@ -1,0 +1,591 @@
+{
+"by": "Claude Opus 5.6, reading the same evidence, before any Haiku label for these projects was seen. A fresh random sample, none of it used to write the prompts. First entry preferred, later ones also accepted.",
+"labels": {
+"apijson/apijson": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"server_side_logic",
+"data_transform"
+]
+}
+},
+"rolldown/rolldown": {
+"role": [
+"same_language_plugins",
+"not_scripting",
+"unclear",
+"host"
+],
+"jobs": {
+"javascript": [
+"plugins",
+"build_definitions"
+]
+}
+},
+"tontinton/maki": {
+"role": [
+"host"
+],
+"jobs": {
+"lua": [
+"plugins",
+"agent_code"
+]
+}
+},
+"tair-opensource/redisshake": {
+"role": [
+"host"
+],
+"jobs": {
+"lua": [
+"data_transform",
+"traffic_rules"
+]
+}
+},
+"klayout/klayout": {
+"role": [
+"host"
+],
+"jobs": {
+"ruby": [
+"modeling_and_science",
+"automation_macros"
+],
+"python": [
+"modeling_and_science",
+"automation_macros"
+]
+}
+},
+"liyupi/codefather": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"aimhubio/aim": {
+"role": [
+"host"
+],
+"jobs": {
+"python": [
+"formulas_expressions",
+"data_transform",
+"user_code_execution"
+]
+}
+},
+"opentenbase/txsql": {
+"role": [
+"not_scripting",
+"host"
+],
+"jobs": {
+"javascript": [
+"test_scenarios",
+"other"
+]
+}
+},
+"bufbuild/buf": {
+"role": [
+"not_scripting",
+"host"
+],
+"jobs": {
+"expression": [
+"formulas_expressions",
+"test_scenarios"
+]
+}
+},
+"devi766/diodos": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"configuration",
+"traffic_rules",
+"data_transform"
+]
+}
+},
+"raulmur/orb_slam2": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"home-assistant/core": {
+"role": [
+"host",
+"same_language_plugins"
+],
+"jobs": {
+"python": [
+"automation_macros",
+"device_control"
+]
+}
+},
+"meta/jscodeshift": {
+"role": [
+"same_language_plugins"
+],
+"jobs": {
+"javascript": [
+"data_transform",
+"automation_macros",
+"plugins"
+]
+}
+},
+"mozilla-firefox/firefox": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"page_scripts"
+]
+}
+},
+"farmbot/farmbot_os": {
+"role": [
+"host"
+],
+"jobs": {
+"lua": [
+"device_control",
+"automation_macros"
+]
+}
+},
+"onyx-dot-app/onyx": {
+"role": [
+"host"
+],
+"jobs": {
+"python": [
+"agent_code"
+]
+}
+},
+"labs42io/clean-code-typescript": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"tizonia/tizonia-openmax-il": {
+"role": [
+"host",
+"not_scripting"
+],
+"jobs": {
+"python": [
+"other",
+"content_extractors",
+"plugins"
+]
+}
+},
+"gerbera/gerbera": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"data_transform",
+"configuration",
+"content_extractors"
+]
+}
+},
+"stackstorm/st2": {
+"role": [
+"same_language_plugins",
+"outside_only",
+"host"
+],
+"jobs": {
+"python": [
+"workflow_steps",
+"plugins"
+]
+}
+},
+"terralang/terra": {
+"role": [
+"engine_or_binding"
+],
+"jobs": {}
+},
+"kde/kdenlive": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"mkiol/dsnote": {
+"role": [
+"host",
+"not_scripting"
+],
+"jobs": {
+"python": [
+"other",
+"plugins"
+]
+}
+},
+"ghuntley/how-to-build-a-coding-agent": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"chakra-ui/chakra-ui": {
+"role": [
+"not_scripting",
+"same_language_plugins"
+],
+"jobs": {
+"javascript": [
+"configuration"
+]
+}
+},
+"alexpusch/rust-magic-patterns": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"cheat-engine/cheat-engine": {
+"role": [
+"host"
+],
+"jobs": {
+"lua": [
+"automation_macros",
+"plugins",
+"game_logic"
+]
+}
+},
+"tweenjs/tween.js": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"foambubble/foam": {
+"role": [
+"host",
+"same_language_plugins"
+],
+"jobs": {
+"javascript": [
+"automation_macros",
+"data_transform",
+"formulas_expressions",
+"content_extractors"
+]
+}
+},
+"slint-ui/slint": {
+"role": [
+"not_scripting",
+"engine_or_binding"
+],
+"jobs": {}
+},
+"sql-js/sql.js": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"hylang/hy": {
+"role": [
+"engine_or_binding"
+],
+"jobs": {}
+},
+"universal-tool-calling-protocol/code-mode": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"agent_code"
+],
+"python": [
+"agent_code"
+]
+}
+},
+"asymptote-labs/agent-beacon": {
+"role": [
+"host"
+],
+"jobs": {
+"expression": [
+"formulas_expressions",
+"data_transform"
+]
+}
+},
+"nethermindeth/nethermind": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"other",
+"data_transform",
+"user_code_execution",
+"server_side_logic",
+"test_scenarios"
+]
+}
+},
+"mcp-use/mcp-use": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"agent_code"
+]
+}
+},
+"jupytext/jupytext": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"dnscontrol/dnscontrol": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"configuration",
+"build_definitions"
+]
+}
+},
+"nhost/nhost": {
+"role": [
+"outside_only",
+"not_scripting",
+"unclear"
+],
+"jobs": {}
+},
+"pachyderm/pachyderm": {
+"role": [
+"host"
+],
+"jobs": {
+"starlark": [
+"automation_macros",
+"workflow_steps",
+"configuration",
+"other"
+]
+}
+},
+"googlecloudplatform/k8s-config-connector": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"phpv8/v8js": {
+"role": [
+"engine_or_binding"
+],
+"jobs": {}
+},
+"ackites/killwxapkg": {
+"role": [
+"host",
+"not_scripting",
+"unclear"
+],
+"jobs": {
+"javascript": [
+"content_extractors",
+"data_transform",
+"other"
+]
+}
+},
+"pibigstar/go-demo": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"osaurus-ai/osaurus": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"agent_code",
+"plugins"
+]
+}
+},
+"cppla/serverstatus": {
+"role": [
+"host"
+],
+"jobs": {
+"expression": [
+"formulas_expressions"
+]
+}
+},
+"vale-cli/vale": {
+"role": [
+"host"
+],
+"jobs": {
+"other": [
+"test_scenarios",
+"plugins",
+"formulas_expressions",
+"other",
+"configuration"
+],
+"expression": [
+"formulas_expressions"
+]
+}
+},
+"eclipsesource/j2v8": {
+"role": [
+"engine_or_binding"
+],
+"jobs": {}
+},
+"you-dont-need/you-dont-need-lodash-underscore": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"langfuse/langfuse": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"user_code_execution",
+"test_scenarios",
+"data_transform"
+]
+}
+},
+"lorien/awesome-web-scraping": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"z-siqi/clash-for-windows_chinese": {
+"role": [
+"not_scripting",
+"host"
+],
+"jobs": {
+"javascript": [
+"configuration",
+"traffic_rules"
+]
+}
+},
+"whyour/qinglong": {
+"role": [
+"outside_only"
+],
+"jobs": {}
+},
+"0x4m4/hexstrike-ai": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"qri-io/qri": {
+"role": [
+"host"
+],
+"jobs": {
+"starlark": [
+"data_transform"
+]
+}
+},
+"quickjs-zh/quickjs": {
+"role": [
+"engine_or_binding"
+],
+"jobs": {}
+},
+"openbmb/chatdev": {
+"role": [
+"same_language_plugins",
+"outside_only"
+],
+"jobs": {
+"python": [
+"agent_code",
+"plugins",
+"workflow_steps"
+]
+}
+},
+"ycm-core/youcompleteme": {
+"role": [
+"not_scripting",
+"same_language_plugins"
+],
+"jobs": {
+"python": [
+"configuration"
+]
+}
+},
+"shekhargulati/52-technologies-in-2016": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"strukto-ai/mirage": {
+"role": [
+"host"
+],
+"jobs": {
+"python": [
+"agent_code",
+"user_code_execution"
+]
+}
+}
+}
+}

@@ -1,0 +1,210 @@
+{
+"by": "Claude Opus 5.6, reading the same evidence, before any Haiku label for these projects was seen. A fresh random sample, none of it used to write the prompts. First entry preferred, later ones also accepted.",
+"labels": {
+"lucide-icons/lucide": [
+"runtime_only"
+],
+"pixijs/pixijs": [
+"runtime_only"
+],
+"gleam-lang/gleam": [
+"ships_multi"
+],
+"raulmur/orb_slam2": [
+"portable_code",
+"one_system",
+"unclear"
+],
+"kirodotdev/kirocrew": [
+"ships_multi"
+],
+"sai2fast/zword": [
+"ships_multi"
+],
+"ayn2op/discordo": [
+"ships_multi"
+],
+"basketikun/infinite-canvas": [
+"web_service",
+"ships_multi"
+],
+"ffmpeg-builds/ffmpeg-builds": [
+"ships_multi"
+],
+"librespark/libretv": [
+"web_service"
+],
+"abi/screenshot-to-code": [
+"web_service"
+],
+"threedotslabs/wild-workouts-go-ddd-example": [
+"web_service",
+"runtime_only",
+"not_software"
+],
+"mautic/mautic": [
+"web_service"
+],
+"filp/whoops": [
+"runtime_only"
+],
+"zeyi-lin/hivisionidphotos": [
+"runtime_only",
+"web_service"
+],
+"motion-canvas/motion-canvas": [
+"runtime_only"
+],
+"open-metadata/openmetadata": [
+"web_service"
+],
+"eduardolundgren/tracking.js": [
+"runtime_only"
+],
+"kde/kdenlive": [
+"ships_multi"
+],
+"microsoft/rusttraining": [
+"not_software"
+],
+"google/exoplayer": [
+"one_system"
+],
+"tweenjs/tween.js": [
+"runtime_only"
+],
+"hrkfdn/ncspot": [
+"ships_multi"
+],
+"microsoft/synapseml": [
+"runtime_only",
+"one_system"
+],
+"zuiidea/antd-admin": [
+"web_service",
+"runtime_only"
+],
+"yansongda/pay": [
+"runtime_only"
+],
+"webmozarts/assert": [
+"runtime_only"
+],
+"anthropics/claude-code-action": [
+"runtime_only",
+"one_system",
+"web_service"
+],
+"diygod/aplayer": [
+"runtime_only"
+],
+"infisical/infisical": [
+"web_service",
+"ships_multi"
+],
+"databasus/databasus": [
+"web_service",
+"ships_multi"
+],
+"modelcontextprotocol/registry": [
+"web_service",
+"ships_multi"
+],
+"daybrush/moveable": [
+"runtime_only"
+],
+"openreplay/openreplay": [
+"web_service",
+"ships_multi"
+],
+"bishopfox/unredacter": [
+"runtime_only",
+"ships_multi",
+"unclear"
+],
+"stuk/jszip": [
+"runtime_only"
+],
+"type-challenges/type-challenges": [
+"not_software"
+],
+"osaurus-ai/osaurus": [
+"one_system"
+],
+"zpoint/cpython-internals": [
+"not_software"
+],
+"poteto/hiring-without-whiteboards": [
+"not_software"
+],
+"vandadnp/flutter-tips-and-tricks": [
+"not_software"
+],
+"robb/cartography": [
+"one_system"
+],
+"rxhanson/rectangle": [
+"one_system"
+],
+"vbenjs/vue-vben-admin": [
+"web_service",
+"runtime_only"
+],
+"qiurunze123/miaosha": [
+"web_service",
+"not_software",
+"runtime_only"
+],
+"spotify/luigi": [
+"runtime_only",
+"one_system"
+],
+"vale-cli/vale": [
+"ships_multi"
+],
+"reactide/reactide": [
+"ships_multi"
+],
+"aksonov/react-native-router-flux": [
+"runtime_only",
+"ships_multi"
+],
+"you-dont-need/you-dont-need-lodash-underscore": [
+"not_software",
+"runtime_only"
+],
+"chia-network/chia-blockchain": [
+"ships_multi"
+],
+"langchain-ai/langchain": [
+"runtime_only"
+],
+"searxng/searxng": [
+"web_service"
+],
+"crater-invoice-inc/crater": [
+"web_service"
+],
+"pockethub/pockethub": [
+"one_system"
+],
+"ohmybash/oh-my-bash": [
+"runtime_only",
+"not_software",
+"ships_multi",
+"one_system"
+],
+"darkflippers/unleashed-firmware": [
+"one_system"
+],
+"offa/android-foss": [
+"not_software"
+],
+"comfy-org/comfyui-manager": [
+"runtime_only"
+],
+"hackl0us/ss-rule-snippet": [
+"not_software"
+]
+}
+}

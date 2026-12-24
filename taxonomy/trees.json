@@ -1,0 +1,3769 @@
+{
+ "scripting": [
+  {
+   "family": "Extend the program",
+   "share": [
+    26.9,
+    23.9,
+    30.0
+   ],
+   "kinds": [
+    {
+     "kind": "plugins",
+     "share": [
+      11.3,
+      9.2,
+      13.7
+     ],
+     "projects": 98,
+     "languages": {
+      "javascript": 45,
+      "lua": 30,
+      "python": 22,
+      "other language": 3
+     },
+     "authors": {
+      "third_party_developer": 84,
+      "project_itself": 13,
+      "end_user": 8
+     },
+     "leaves": [
+      {
+       "area": "editors_and_ides",
+       "count": 14,
+       "examples": [
+        {
+         "repo": "vim/vim",
+         "language": "python",
+         "engine": "CPython",
+         "scripts_do": "Third-party Python plugins run through Vim's embedded interpreter.",
+         "at": "https://github.com/vim/vim/blob/4fabb7cb36b19bcb4713336d29c12226f395eeb6/src/if_python3.c#L256"
+        },
+        {
+         "repo": "vim/vim",
+         "language": "lua",
+         "engine": "Lua C API",
+         "scripts_do": "Lua scripts for configuration and plugins via the vim module.",
+         "at": "https://github.com/vim/vim/blob/4fabb7cb36b19bcb4713336d29c12226f395eeb6/src/if_lua.c#L143"
+        }
+       ]
+      },
+      {
+       "area": "ai_agents_and_assistants",
+       "count": 13,
+       "examples": [
+        {
+         "repo": "getpaseo/paseo",
+         "language": "javascript",
+         "engine": "Node vm",
+         "scripts_do": "Plugins add daemon RPCs, UI panels, commands, themes",
+         "at": "https://github.com/getpaseo/paseo"
+        },
+        {
+         "repo": "TEN-framework/ten-framework",
+         "language": "python",
+         "engine": "CPython",
+         "scripts_do": "Python extensions implement ASR, TTS and agent logic.",
+         "at": "https://github.com/TEN-framework/ten-framework/blob/44c24670c7ae51754b1e6ae4bf37d5b7fd9fcecf/core/src/ten_runtime/binding/python/native/common/common.c#L34"
+        }
+       ]
+      },
+      {
+       "area": "audio_video",
+       "count": 10,
+       "examples": [
+        {
+         "repo": "iina/iina",
+         "language": "javascript",
+         "engine": "JavaScriptCore",
+         "scripts_do": "JavaScript plugins control playback, UI and events inside the player.",
+         "at": "https://github.com/iina/iina/blob/8f92756a1ed274c526946eb67c11ecfe75ed970a/iina/JavascriptPluginInstance.swift#L141"
+        },
+        {
+         "repo": "qier222/YesPlayMusic",
+         "language": "javascript",
+         "engine": "QuickJS",
+         "scripts_do": "Add-on JavaScript modules extend the player inside a QuickJS sandbox.",
+         "at": "https://github.com/qier222/YesPlayMusic"
+        }
+       ]
+      },
+      {
+       "area": "communication",
+       "count": 10,
+       "examples": [
+        {
+         "repo": "weechat/weechat",
+         "language": "scheme/lisp",
+         "engine": "Guile",
+         "scripts_do": "Guile scheme scripts extend the chat client with add-ons.",
+         "at": "https://github.com/weechat/weechat"
+        },
+        {
+         "repo": "weechat/weechat",
+         "language": "lua",
+         "engine": "C API",
+         "scripts_do": "Lua scripts extend the chat client with add-ons.",
+         "at": "https://github.com/weechat/weechat/blob/557d3098d2bfc3a81eb1ed46c80b8de99dffa824/src/plugins/lua/weechat-lua.c#L545"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "automation_macros",
+     "share": [
+      8.8,
+      6.9,
+      10.7
+     ],
+     "projects": 74,
+     "languages": {
+      "javascript": 29,
+      "lua": 24,
+      "python": 21,
+      "tcl": 5
+     },
+     "authors": {
+      "end_user": 63,
+      "third_party_developer": 11,
+      "admin_or_operator": 7
+     },
+     "leaves": [
+      {
+       "area": "editors_and_ides",
+       "count": 13,
+       "examples": [
+        {
+         "repo": "dail8859/NotepadNext",
+         "language": "lua",
+         "engine": "Lua C API",
+         "scripts_do": "Scripts call the editor global to drive app commands and print output.",
+         "at": "https://github.com/dail8859/NotepadNext/blob/594670bc397a7319cded5e95114105576b095af3/src/LuaState.cpp#L81"
+        },
+        {
+         "repo": "macvim-dev/macvim",
+         "language": "python",
+         "engine": "CPython",
+         "scripts_do": "Scripts drive Vim commands, buffers and windows through the embedded interpreter.",
+         "at": "https://github.com/macvim-dev/macvim/blob/fb26a828f91ee55248db54c4eaa8ab2edae9dbaa/src/if_python3.c#L256"
+        }
+       ]
+      },
+      {
+       "area": "graphics_and_3d",
+       "count": 10,
+       "examples": [
+        {
+         "repo": "aseprite/aseprite",
+         "language": "lua",
+         "engine": "C API",
+         "scripts_do": "Scripts drive sprite editing, dialogs and file exports via app API.",
+         "at": "https://github.com/aseprite/aseprite/blob/a42748c7b79641a45c4356285678be1a73c21e68/src/app/script/engine.cpp#L217"
+        },
+        {
+         "repo": "blender/blender",
+         "language": "python",
+         "engine": "CPython",
+         "scripts_do": "Python API and add-ons drive modeling, rendering, and import/export.",
+         "at": "https://github.com/blender/blender/blob/fd544825489ae00bc60451a5adcd85de71648eef/intern/mantaflow/intern/MANTA_main.cpp#L2031"
+        }
+       ]
+      },
+      {
+       "area": "science_and_engineering",
+       "count": 9,
+       "examples": [
+        {
+         "repo": "tangency-labs/solidcraft",
+         "language": "rhai",
+         "engine": "Rhai",
+         "scripts_do": "Scripts drive every CAD command; JSON command lists build parts.",
+         "at": "https://github.com/tangency-labs/solidcraft/blob/412667ed043342ca84390d0daf69b071d370168b/crates/script/src/run.rs#L11"
+        },
+        {
+         "repo": "tangency-labs/solidcraft",
+         "language": "javascript",
+         "engine": "QuickJS",
+         "scripts_do": "TypeScript and JS scripts run in embedded QuickJS, same command API.",
+         "at": "https://github.com/tangency-labs/solidcraft/blob/412667ed043342ca84390d0daf69b071d370168b/crates/script/src/ts/run.rs#L8"
+        }
+       ]
+      },
+      {
+       "area": "games_and_engines",
+       "count": 9,
+       "examples": [
+        {
+         "repo": "cheat-engine/cheat-engine",
+         "language": "lua",
+         "engine": "Lua",
+         "scripts_do": "Lua scripts for memory scanning, cheat tables and autorun startup.",
+         "at": "https://github.com/cheat-engine/cheat-engine/blob/ec45d5f47f92a239ba0bf51ec5d04a7509c3fd37/dbvm/vmm/luahandler.c#L198"
+        },
+        {
+         "repo": "o3de/o3de",
+         "language": "python",
+         "engine": "CPython",
+         "scripts_do": "Editor Python bindings run scripts driving editor and tests.",
+         "at": "https://github.com/o3de/o3de/blob/6148370d42745204d130a2fe2f951ae13b7436e3/Gems/EditorPythonBindings/Code/Source/PythonMarshalTuple.cpp#L13"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "configuration",
+     "share": [
+      3.5,
+      2.3,
+      4.8
+     ],
+     "projects": 30,
+     "languages": {
+      "lua": 15,
+      "javascript": 8,
+      "starlark": 4,
+      "C#": 1
+     },
+     "authors": {
+      "end_user": 18,
+      "admin_or_operator": 8,
+      "language_model": 2
+     },
+     "leaves": [
+      {
+       "area": "window_managers_and_desktops",
+       "count": 6,
+       "examples": [
+        {
+         "repo": "awesomeWM/awesome",
+         "language": "lua",
+         "engine": "C API",
+         "scripts_do": "Config and rc.lua drive layouts, keys, widgets, and themes.",
+         "at": "https://github.com/awesomeWM/awesome/blob/ddd835c1934e32317448ecfd8373c78441e6900c/awesome.c#L628"
+        },
+        {
+         "repo": "OmniNull/OmniWM",
+         "language": "lua",
+         "engine": "Luau",
+         "scripts_do": "Loads user settings and shell apps written in Luau.",
+         "at": "https://github.com/OmniNull/OmniWM/blob/c818c88d8d3793c0ab79d6a90c55349c04687ff7/Sources/OmniWMLuau/VM/src/lvmload.cpp#L829"
+        }
+       ]
+      },
+      {
+       "area": "proxies_and_web_servers",
+       "count": 4,
+       "examples": [
+        {
+         "repo": "clash-verge-rev/clash-verge-rev",
+         "language": "javascript",
+         "engine": "Boa",
+         "scripts_do": "Profile scripts rewrite the generated Clash proxy configuration.",
+         "at": "https://github.com/clash-verge-rev/clash-verge-rev/blob/903451e6fc9a6d47632d6e40f771f21749e888bf/crates/clash-verge-profile-script/src/lib.rs#L1"
+        },
+        {
+         "repo": "mihomo-party-org/clash-party",
+         "language": "javascript",
+         "engine": "Node vm",
+         "scripts_do": "Runs user JavaScript overrides that rewrite the Mihomo profile config.",
+         "at": "https://github.com/mihomo-party-org/clash-party/blob/fd23c42642689bcec9acf3c547970d83a1d07649/src/main/core/factory.ts#L513"
+        }
+       ]
+      },
+      {
+       "area": "ai_agents_and_assistants",
+       "count": 4,
+       "examples": [
+        {
+         "repo": "openai/codex",
+         "language": "starlark",
+         "engine": "Starlark",
+         "scripts_do": "Parses command execution policy rules written in Starlark",
+         "at": "https://github.com/openai/codex/blob/ae869789b465aa894bfcfde1cf6b5e9c9e69b30e/codex-rs/execpolicy/src/parser.rs#L5"
+        },
+        {
+         "repo": "limecloud/lime",
+         "language": "starlark",
+         "engine": "Starlark",
+         "scripts_do": "Command execution policy rules are parsed from Starlark files.",
+         "at": "https://github.com/limecloud/lime/blob/ed21e0870ee17077378a4adbff199b15bd757657/lime-rs/crates/execpolicy/src/parser.rs#L5"
+        }
+       ]
+      },
+      {
+       "area": "terminals_and_shells",
+       "count": 4,
+       "examples": [
+        {
+         "repo": "atuinsh/atuin",
+         "language": "lua",
+         "engine": "mlua",
+         "scripts_do": "Lua config files set sync, sharing and upload behavior.",
+         "at": "https://github.com/atuinsh/atuin/blob/fbc8ce875b654fe9f88e6ee3b243ad5f12a7ac0b/crates/atuin-client/src/lua_config/sharing.rs#L24"
+        },
+        {
+         "repo": "wezterm/wezterm",
+         "language": "lua",
+         "engine": "mlua/rlua",
+         "scripts_do": "Users write Lua config files and plugins that extend terminal behavior and key bindings.",
+         "at": "https://github.com/wezterm/wezterm/blob/e3620e52c17892b3a2ef84025e89258a4d12924c/config/src/config.rs#L32"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "ui_customization",
+     "share": [
+      3.3,
+      2.2,
+      4.6
+     ],
+     "projects": 27,
+     "languages": {
+      "javascript": 17,
+      "lua": 9,
+      "own language": 2,
+      "groovy": 1
+     },
+     "authors": {
+      "third_party_developer": 22,
+      "project_itself": 5,
+      "end_user": 3
+     },
+     "leaves": [
+      {
+       "area": "other",
+       "count": 9,
+       "examples": [
+        {
+         "repo": "microsoft/react-native-windows",
+         "language": "javascript",
+         "engine": "Hermes",
+         "scripts_do": "Runs React JavaScript app code rendering native Windows UI",
+         "at": "https://github.com/microsoft/react-native-windows/blob/066bceae9688f7842ebc5428155150d408a53001/vnext/Shared/HermesRuntimeHolder.cpp#L264"
+        },
+        {
+         "repo": "software-mansion/react-native-reanimated",
+         "language": "javascript",
+         "engine": "Hermes",
+         "scripts_do": "Worklets run JS animation and gesture code on the UI thread",
+         "at": "https://github.com/software-mansion/react-native-reanimated/blob/198926d2d03f4431feda0ef08922195e08f2e9a3/packages/react-native-worklets/Common/cpp/worklets/WorkletRuntime/WorkletRuntime.cpp#L72"
+        }
+       ]
+      },
+      {
+       "area": "ai_agents_and_assistants",
+       "count": 5,
+       "examples": [
+        {
+         "repo": "apache/maka",
+         "language": "javascript",
+         "engine": "QuickJS, deno_core",
+         "scripts_do": "Plugin UI and runtime code runs in QuickJS or deno_core",
+         "at": "https://github.com/apache/maka/blob/80621ac14d476d79fae9105d1cb694a325689609/platform/js-runtime/build.rs#L20"
+        },
+        {
+         "repo": "apache/maka",
+         "language": "own language",
+         "engine": "NSH",
+         "scripts_do": "UI packages run in a shared NSH client VM",
+         "at": "https://github.com/apache/maka"
+        }
+       ]
+      },
+      {
+       "area": "window_managers_and_desktops",
+       "count": 5,
+       "examples": [
+        {
+         "repo": "ianyh/Amethyst",
+         "language": "javascript",
+         "engine": "JavaScriptCore",
+         "scripts_do": "User JavaScript defines custom window tiling layouts.",
+         "at": "https://github.com/ianyh/Amethyst/blob/b130b3b54ecc27b29619d4d6248e71467f571b7c/Amethyst/Layout/Layouts/CustomLayout.swift#L55"
+        },
+        {
+         "repo": "noctalia-dev/noctalia",
+         "language": "lua",
+         "engine": "Luau",
+         "scripts_do": "Luau plugins add widgets, shortcuts, launcher entries, and desktop widgets.",
+         "at": "https://github.com/noctalia-dev/noctalia/blob/aced0db29aff5f6c9f6e85b68bce336e786ffbc9/src/scripting/luau_host.cpp#L2663"
+        }
+       ]
+      },
+      {
+       "area": "games_and_engines",
+       "count": 4,
+       "examples": [
+        {
+         "repo": "yvt/openspades",
+         "language": "other language",
+         "engine": "AngelScript",
+         "scripts_do": "Ships scripts driving the game's menus, GUI and client interface.",
+         "at": "https://github.com/yvt/openspades"
+        },
+        {
+         "repo": "liangxiegame/QFramework",
+         "language": "lua",
+         "engine": "MoonSharp",
+         "scripts_do": "Lua scripts supply window render info for PackageKit editor views.",
+         "at": "https://github.com/liangxiegame/QFramework/blob/965630644db2b9cb2c4523a0bfe6952fc01f770c/QFramework.Unity2018+/Assets/QFramework/Toolkits/_CoreKit/PackageKit/Framework/Window/RenderInfo/PackageKitScriptViewRenderInfo.cs#L13"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "family": "Decide and reshape data",
+   "share": [
+    30.7,
+    27.8,
+    34.0
+   ],
+   "kinds": [
+    {
+     "kind": "data_transform",
+     "share": [
+      9.1,
+      7.1,
+      11.1
+     ],
+     "projects": 75,
+     "languages": {
+      "javascript": 39,
+      "lua": 21,
+      "python": 10,
+      "rhai": 5
+     },
+     "authors": {
+      "admin_or_operator": 31,
+      "end_user": 26,
+      "third_party_developer": 8
+     },
+     "leaves": [
+      {
+       "area": "databases",
+       "count": 12,
+       "examples": [
+        {
+         "repo": "debezium/debezium",
+         "language": "javascript",
+         "engine": "GraalVM JS via javax.script",
+         "scripts_do": "Runs user JavaScript to transform change events in Kafka Connect.",
+         "at": "https://github.com/debezium/debezium/blob/57766a02f4e175d1faed832929f29189c69b37cb/debezium-scripting/debezium-scripting/src/main/java/io/debezium/transforms/scripting/GraalJsEngine.java#L12"
+        },
+        {
+         "repo": "tair-opensource/RedisShake",
+         "language": "lua",
+         "engine": "gopher-lua",
+         "scripts_do": "User Lua filters decide which keys and commands migrate.",
+         "at": "https://github.com/tair-opensource/RedisShake/blob/31cbcb94cfe713f1e85fc14c2382def939025725/internal/filter/function.go#L10"
+        }
+       ]
+      },
+      {
+       "area": "observability_and_logs",
+       "count": 11,
+       "examples": [
+        {
+         "repo": "openobserve/openobserve",
+         "language": "javascript",
+         "engine": "QuickJS",
+         "scripts_do": "Runs user JavaScript functions to transform log records in pipelines.",
+         "at": "https://github.com/openobserve/openobserve/blob/6ef3842bb5700da9aa9f1be1df3f1f2975ae95af/src/transform/src/js.rs#L22"
+        },
+        {
+         "repo": "influxdata/telegraf",
+         "language": "starlark",
+         "engine": "Starlark",
+         "scripts_do": "Starlark processors and aggregators transform, filter and summarize collected metrics.",
+         "at": "https://github.com/influxdata/telegraf/blob/d90e59ab2b900efaecc496a803a6428366130238/go.mod#L241"
+        }
+       ]
+      },
+      {
+       "area": "workflow_automation",
+       "count": 9,
+       "examples": [
+        {
+         "repo": "redpanda-data/connect",
+         "language": "javascript",
+         "engine": "goja",
+         "scripts_do": "Runs user JavaScript to transform and filter messages in pipelines",
+         "at": "https://github.com/redpanda-data/connect/blob/89a75fd1b302b80ddd5c8ff5bf6a8782dc75aa5e/internal/impl/javascript/casts.go#L20"
+        },
+        {
+         "repo": "argoproj/argo-events",
+         "language": "lua",
+         "engine": "gopher-lua",
+         "scripts_do": "Filters incoming event data with user-written Lua scripts",
+         "at": "https://github.com/argoproj/argo-events/blob/f16685792382e659ee1e76d1e96c58e169b31525/go.mod#L86"
+        }
+       ]
+      },
+      {
+       "area": "other",
+       "count": 8,
+       "examples": [
+        {
+         "repo": "valhalla/valhalla",
+         "language": "lua",
+         "engine": "Lua C API",
+         "scripts_do": "Runs Lua scripts to transform OSM tags during tile building",
+         "at": "https://github.com/valhalla/valhalla/blob/478164b660488d81d4e1dfbe6dbbbd9bcb06a09b/src/mjolnir/luatagtransform.cc#L48"
+        },
+        {
+         "repo": "rustic-rs/rustic",
+         "language": "rhai",
+         "engine": "Rhai",
+         "scripts_do": "Rhai filter scripts select which files or snapshots to back up",
+         "at": "https://github.com/rustic-rs/rustic/blob/127593f57fd3bbe442e1edd7f6609658f7a85ada/src/filtering.rs#L36"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "traffic_rules",
+     "share": [
+      8.0,
+      6.2,
+      9.9
+     ],
+     "projects": 65,
+     "languages": {
+      "javascript": 36,
+      "lua": 23,
+      "python": 9,
+      "perl": 6
+     },
+     "authors": {
+      "admin_or_operator": 48,
+      "third_party_developer": 15,
+      "end_user": 14
+     },
+     "leaves": [
+      {
+       "area": "proxies_and_web_servers",
+       "count": 35,
+       "examples": [
+        {
+         "repo": "traefik/traefik",
+         "language": "go",
+         "engine": "yaegi",
+         "scripts_do": "Loads Go plugin source via Yaegi to alter HTTP request handling.",
+         "at": "https://github.com/traefik/traefik/blob/65afa7ef5788e1bbbb4f2185d05ab6d473f06ee5/pkg/plugins/yaegiv2.go#L17"
+        },
+        {
+         "repo": "Kong/kong",
+         "language": "lua",
+         "engine": "unclear",
+         "scripts_do": "Lua plugins intercept and modify proxied API requests and responses.",
+         "at": "https://github.com/Kong/kong"
+        }
+       ]
+      },
+      {
+       "area": "communication",
+       "count": 15,
+       "examples": [
+        {
+         "repo": "RocketChat/Rocket.Chat",
+         "language": "javascript",
+         "engine": "isolated-vm",
+         "scripts_do": "Outgoing webhook scripts that transform or route chat messages.",
+         "at": "https://github.com/RocketChat/Rocket.Chat/blob/64bb7433939957c745180a3f40896cb7a2b64858/apps/meteor/package.json#L246"
+        },
+        {
+         "repo": "42wim/matterbridge",
+         "language": "other language",
+         "engine": "Tengo",
+         "scripts_do": "Admin scripts transform or filter messages passing between chat bridges.",
+         "at": "https://github.com/42wim/matterbridge"
+        }
+       ]
+      },
+      {
+       "area": "security_tools",
+       "count": 11,
+       "examples": [
+        {
+         "repo": "bettercap/bettercap",
+         "language": "javascript",
+         "engine": "otto",
+         "scripts_do": "Proxy packet and HTTP traffic handling via user JavaScript plugins.",
+         "at": "https://github.com/bettercap/bettercap/blob/bf6f034fe03b3e127239a61a1687c973389f3853/js/crypto.go#L6"
+        },
+        {
+         "repo": "zaproxy/zaproxy",
+         "language": "javascript",
+         "engine": "javax.script",
+         "scripts_do": "Scripts alter variants, sessions and authentication during scans.",
+         "at": "https://github.com/zaproxy/zaproxy/blob/d41dfe9a27acf49d8852cf7d8765cf6e8fbc3eb7/zap/src/main/java/org/parosproxy/paros/core/scanner/VariantScript.java#L23"
+        }
+       ]
+      },
+      {
+       "area": "developer_tools",
+       "count": 7,
+       "examples": [
+        {
+         "repo": "l0ng-ai/openidea",
+         "language": "javascript",
+         "engine": "QuickJS",
+         "scripts_do": "Pre-request and HTTP scripts run in embedded QuickJS, modifying requests.",
+         "at": "https://github.com/l0ng-ai/openidea/blob/c5668403a9b2352bca90913067aa84b4b1b60647/crates/ide-http/src/script.rs#L148"
+        },
+        {
+         "repo": "massCodeIO/massCode",
+         "language": "javascript",
+         "engine": "QuickJS",
+         "scripts_do": "Pre-request scripts compute variables; response tests run in QuickJS.",
+         "at": "https://github.com/massCodeIO/massCode/blob/15843a1927d4b0249eb40bd329a354a1f22ca0c0/package.json#L141"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "content_extractors",
+     "share": [
+      5.4,
+      3.9,
+      7.0
+     ],
+     "projects": 44,
+     "languages": {
+      "javascript": 36,
+      "python": 8,
+      "lua": 4,
+      "tcl": 1
+     },
+     "authors": {
+      "third_party_developer": 35,
+      "project_itself": 12,
+      "end_user": 3
+     },
+     "leaves": [
+      {
+       "area": "download_and_scraping",
+       "count": 25,
+       "examples": [
+        {
+         "repo": "GopeedLab/gopeed",
+         "language": "javascript",
+         "engine": "goja",
+         "scripts_do": "Extensions add download sources and run bundled ffmpeg merging",
+         "at": "https://github.com/GopeedLab/gopeed/blob/b4d984fedf8f207ee6b24ca003ad0a1110e1c4bf/pkg/download/resource_preview.go#L11"
+        },
+        {
+         "repo": "twobirdsfly/Hentai-Park",
+         "language": "javascript",
+         "engine": "Node vm; QuickJS",
+         "scripts_do": "Per-site plugins that match links and parse content.",
+         "at": "https://github.com/twobirdsfly/Hentai-Park/blob/bdca7958823aeab39e4e64720a172ee7970458c6/tools/source-runner/host.mjs#L178"
+        }
+       ]
+      },
+      {
+       "area": "audio_video",
+       "count": 9,
+       "examples": [
+        {
+         "repo": "Minireel/HGhub",
+         "language": "javascript",
+         "engine": "QuickJS",
+         "scripts_do": "Plugin scripts that fetch listings and resolve playable video streams",
+         "at": "https://github.com/Minireel/HGhub/blob/c8e001cc436796f5855e6a9ab43eb3bd6127b418/src-tauri/crates/hpp/src/runtime.rs#L10"
+        },
+        {
+         "repo": "kknifer7/FreeBox",
+         "language": "javascript",
+         "engine": "GraalVM",
+         "scripts_do": "Per-site video source scripts: browse, search, details, playback URLs",
+         "at": "https://github.com/kknifer7/FreeBox/blob/86ca1aa7a6c40f8867a7170d15b6acd79ab230d4/src/main/java/io/knifer/freebox/controller/SpiderDebuggingController.java#L43"
+        }
+       ]
+      },
+      {
+       "area": "security_tools",
+       "count": 4,
+       "examples": [
+        {
+         "repo": "kpcyrd/sn0int",
+         "language": "lua",
+         "engine": "hlua",
+         "scripts_do": "Lua modules query and parse OSINT sources into stored records.",
+         "at": "https://github.com/kpcyrd/sn0int/blob/80ec55d08d6637df951befa1b79086f3e22c43c1/src/engine/ctx.rs#L461"
+        },
+        {
+         "repo": "knownsec/ksubdomain",
+         "language": "lua",
+         "engine": "gopher-lua",
+         "scripts_do": "Scrapes subdomain-listing websites and APIs for hostnames",
+         "at": "https://github.com/knownsec/ksubdomain/blob/ef8fa609add72af6765a1e6342811dd164f438f7/core/script.go#L6"
+        }
+       ]
+      },
+      {
+       "area": "ai_agents_and_assistants",
+       "count": 4,
+       "examples": [
+        {
+         "repo": "steipete/CodexBar",
+         "language": "javascript",
+         "engine": "QuickJS",
+         "scripts_do": "Local JavaScript/TypeScript plugins define AI provider usage fetchers.",
+         "at": "https://github.com/steipete/CodexBar/blob/902a13f7bd65220f10ad338f5ce1410babb05e67/Scripts/transpile-plugin-ts.mjs#L10"
+        },
+        {
+         "repo": "steipete/CodexBar",
+         "language": "javascript",
+         "engine": "QJSEngine",
+         "scripts_do": "Local JavaScript/TypeScript plugins define AI provider usage fetchers.",
+         "at": "https://github.com/steipete/CodexBar/blob/902a13f7bd65220f10ad338f5ce1410babb05e67/Scripts/transpile-plugin-ts.mjs#L10"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "formulas_expressions",
+     "share": [
+      4.3,
+      3.0,
+      5.8
+     ],
+     "projects": 36,
+     "languages": {
+      "javascript": 20,
+      "python": 8,
+      "groovy": 6,
+      "go": 2
+     },
+     "authors": {
+      "third_party_developer": 14,
+      "admin_or_operator": 14,
+      "end_user": 11
+     },
+     "leaves": [
+      {
+       "area": "workflow_automation",
+       "count": 9,
+       "examples": [
+        {
+         "repo": "conductor-oss/conductor",
+         "language": "javascript",
+         "engine": "GraalVM",
+         "scripts_do": "Evaluates workflow JavaScript expressions with input and console bindings",
+         "at": "https://github.com/conductor-oss/conductor/blob/7619a7da4b06494c849e9c512269bbd34bd2fe38/core/src/main/java/com/netflix/conductor/core/execution/evaluators/PythonEvaluator.java#L17"
+        },
+        {
+         "repo": "conductor-oss/conductor",
+         "language": "python",
+         "engine": "GraalVM",
+         "scripts_do": "Evaluates workflow Python expressions with bound workflow variables",
+         "at": "https://github.com/conductor-oss/conductor"
+        }
+       ]
+      },
+      {
+       "area": "developer_tools",
+       "count": 7,
+       "examples": [
+        {
+         "repo": "apache/camel",
+         "language": "javascript",
+         "engine": "GraalVM",
+         "scripts_do": "Route expressions evaluate JavaScript over exchange, body, and headers.",
+         "at": "https://github.com/apache/camel/blob/b9e800eecd28f24c5c366998f35900213bdbb27c/components/camel-python3/src/main/java/org/apache/camel/language/python3/Python3Helper.java#L19"
+        },
+        {
+         "repo": "apache/camel",
+         "language": "groovy",
+         "engine": "Groovy",
+         "scripts_do": "Route expressions run Groovy scripts via GroovyShell.",
+         "at": "https://github.com/apache/camel/blob/b9e800eecd28f24c5c366998f35900213bdbb27c/components/camel-groovy/src/main/java/org/apache/camel/language/groovy/GroovyLanguage.java#L31"
+        }
+       ]
+      },
+      {
+       "area": "databases",
+       "count": 4,
+       "examples": [
+        {
+         "repo": "apache/pinot",
+         "language": "groovy",
+         "engine": "Groovy",
+         "scripts_do": "Evaluates user-supplied Groovy expressions for ingestion and query functions",
+         "at": "https://github.com/apache/pinot/blob/54eafee9c10a5e50f908132b1112f8a2f2299101/pinot-spi/src/main/java/org/apache/pinot/spi/utils/GroovyTemplateUtils.java#L21"
+        },
+        {
+         "repo": "dotnetcore/SmartSql",
+         "language": "javascript",
+         "engine": "Jint",
+         "scripts_do": "XML map conditions evaluated as JavaScript via Jint for dynamic SQL",
+         "at": "https://github.com/dotnetcore/SmartSql/blob/8234b0a9408f82855baa629ea47216151812f4ec/src/SmartSql.ScriptTag/Script.cs#L3"
+        }
+       ]
+      },
+      {
+       "area": "business_platforms",
+       "count": 4,
+       "examples": [
+        {
+         "repo": "frappe/erpnext",
+         "language": "python",
+         "engine": "RestrictedPython",
+         "scripts_do": "Runs user-written financial report formulas in restricted Python.",
+         "at": "https://github.com/frappe/erpnext/blob/d24959f5756d6f8922cf99a083841611c24a5034/erpnext/accounts/doctype/financial_report_template/financial_report_validation.py#L422"
+        },
+        {
+         "repo": "apache/incubator-kie",
+         "language": "javascript",
+         "engine": "javax.script (JSR223)",
+         "scripts_do": "Evaluates JavaScript expressions as DMN decision logic.",
+         "at": "https://github.com/apache/incubator-kie/blob/26742823759355c4112fc3b83eb576c9683291be/kie-dmn/kie-dmn-core-jsr223/src/main/java/org/kie/dmn/core/jsr223/JSR223ScriptEngineEvaluator.java#L28"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "server_side_logic",
+     "share": [
+      4.0,
+      2.7,
+      5.4
+     ],
+     "projects": 33,
+     "languages": {
+      "javascript": 16,
+      "lua": 14,
+      "python": 4,
+      "perl": 2
+     },
+     "authors": {
+      "third_party_developer": 21,
+      "admin_or_operator": 12,
+      "end_user": 6
+     },
+     "leaves": [
+      {
+       "area": "databases",
+       "count": 28,
+       "examples": [
+        {
+         "repo": "redis/redis",
+         "language": "lua",
+         "engine": "C API",
+         "scripts_do": "Client-uploaded Lua scripts run atomically on server against data",
+         "at": "https://github.com/redis/redis/blob/a4bb3543834eb6a0625fb77f182d424a7a05c1c0/src/script.c#L78"
+        },
+        {
+         "repo": "surrealdb/surrealdb",
+         "language": "javascript",
+         "engine": "QuickJS",
+         "scripts_do": "User-defined functions run JavaScript inside the database, next to data",
+         "at": "https://github.com/surrealdb/surrealdb/blob/1b73f91bc12f462ba6eb9cd792d3e8f3336fb619/surrealdb/expr/src/js/from.rs#L34"
+        }
+       ]
+      },
+      {
+       "area": "other",
+       "count": 3,
+       "examples": [
+        {
+         "repo": "openzfs/zfs",
+         "language": "lua",
+         "engine": "C API",
+         "scripts_do": "Atomic channel programs run ZFS administrative operations inside the kernel.",
+         "at": "https://github.com/openzfs/zfs/blob/29437630c670fdc3afc2dca2ec284bd1f6d33f77/module/zfs/zcp.c#L1057"
+        },
+        {
+         "repo": "tobychui/arozos",
+         "language": "javascript",
+         "engine": "otto",
+         "scripts_do": "Server-side JavaScript apps with file, database and image libraries.",
+         "at": "https://github.com/tobychui/arozos/blob/fbbb7fb893bf053e8c0d7ab16cd48d9a643e72e2/scripts/agidocgen/playground/libws.go#L8"
+        }
+       ]
+      },
+      {
+       "area": "business_platforms",
+       "count": 3,
+       "examples": [
+        {
+         "repo": "daptin/daptin",
+         "language": "javascript",
+         "engine": "goja",
+         "scripts_do": "Schema-defined JS actions and event hooks run beside CRUD data.",
+         "at": "https://github.com/daptin/daptin/blob/4e078d24b2f0d766923a65a96d731af524252237/server/resource/middleware_schema_events.go#L12"
+        },
+        {
+         "repo": "golemcloud/golem",
+         "language": "javascript",
+         "engine": "QuickJS",
+         "scripts_do": "User JavaScript agents run in durable actors handling requests and state.",
+         "at": "https://github.com/golemcloud/golem/blob/80c8738640d7e15b8847ddfda1efa92c1a207a25/golem-size-analysis/src/collect.rs#L62"
+        }
+       ]
+      },
+      {
+       "area": "games_and_engines",
+       "count": 2,
+       "examples": [
+        {
+         "repo": "heroiclabs/nakama",
+         "language": "javascript",
+         "engine": "goja",
+         "scripts_do": "Custom server logic: RPCs, hooks, match handlers in JavaScript",
+         "at": "https://github.com/heroiclabs/nakama/blob/50fa3bfe5bb7e9b254ac559c9ae44672a68d64b2/server/runtime_javascript_init.go#L24"
+        },
+        {
+         "repo": "heroiclabs/nakama",
+         "language": "lua",
+         "engine": "gopher-lua",
+         "scripts_do": "Custom server logic: RPCs, hooks, match handlers in Lua",
+         "at": "https://github.com/heroiclabs/nakama/blob/50fa3bfe5bb7e9b254ac559c9ae44672a68d64b2/server/runtime_lua_match_core.go#L71"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "family": "Run code someone else wrote",
+   "share": [
+    20.6,
+    17.8,
+    23.3
+   ],
+   "kinds": [
+    {
+     "kind": "agent_code",
+     "share": [
+      8.4,
+      6.5,
+      10.3
+     ],
+     "projects": 70,
+     "languages": {
+      "javascript": 50,
+      "python": 25,
+      "starlark": 2,
+      "other language": 1
+     },
+     "authors": {
+      "language_model": 69,
+      "unclear": 4,
+      "third_party_developer": 3
+     },
+     "leaves": [
+      {
+       "area": "ai_agents_and_assistants",
+       "count": 67,
+       "examples": [
+        {
+         "repo": "openai/codex",
+         "language": "javascript",
+         "engine": "V8",
+         "scripts_do": "Runs model-written JavaScript in V8 isolates with memory limits",
+         "at": "https://github.com/openai/codex/blob/ae869789b465aa894bfcfde1cf6b5e9c9e69b30e/codex-rs/code-mode-runtime/src/ui/watchdog_tests.rs#L9"
+        },
+        {
+         "repo": "can1357/oh-my-pi",
+         "language": "javascript",
+         "engine": "Node vm",
+         "scripts_do": "Agent eval cells run JavaScript in Node vm, shared prelude.",
+         "at": "https://github.com/can1357/oh-my-pi/blob/70bed9f7f989981519204c12c1f45591f209ffaf/packages/coding-agent/src/eval/js/context-manager.ts#L186"
+        }
+       ]
+      },
+      {
+       "area": "business_platforms",
+       "count": 2,
+       "examples": [
+        {
+         "repo": "YunaiV/yudao-cloud",
+         "language": "javascript",
+         "engine": "javax.script, Rhino",
+         "scripts_do": "Runs JS for report formulas and AI agent script execution.",
+         "at": "https://github.com/YunaiV/yudao-cloud/blob/3189cd9c32fc7de1cb6df945e1cf07ec4aaa872c/yudao-module-report/yudao-module-report-server/src/main/java/cn/iocoder/yudao/module/report/framework/ajreport/core/script/AjScriptExecutor.java#L14"
+        },
+        {
+         "repo": "erxes/erxes",
+         "language": "javascript",
+         "engine": "QuickJS",
+         "scripts_do": "Runs model-written JavaScript in QuickJS sandbox for API calls",
+         "at": "https://github.com/erxes/erxes/blob/96afcd03e892286826e63a4d3675f608bb5190c1/apps/api/package.json#L80"
+        }
+       ]
+      },
+      {
+       "area": "security_tools",
+       "count": 2,
+       "examples": [
+        {
+         "repo": "vmoranv/jshookmcp",
+         "language": "javascript",
+         "engine": "QuickJS",
+         "scripts_do": "Runs model-written or page JavaScript in sandboxed engines.",
+         "at": "https://github.com/vmoranv/jshookmcp/blob/255bbab7e1db9d4c5e38441b40d22ecef72d7604/package.json#L179"
+        },
+        {
+         "repo": "vmoranv/jshookmcp",
+         "language": "javascript",
+         "engine": "isolated-vm",
+         "scripts_do": "Runs isolated JavaScript snippets in a separate V8 sandbox.",
+         "at": "https://github.com/vmoranv/jshookmcp/blob/255bbab7e1db9d4c5e38441b40d22ecef72d7604/package.json#L179"
+        }
+       ]
+      },
+      {
+       "area": "download_and_scraping",
+       "count": 2,
+       "examples": [
+        {
+         "repo": "spider-rs/spider",
+         "language": "python",
+         "engine": "RustPython",
+         "scripts_do": "Runs Python scripts for agent-driven page processing.",
+         "at": "https://github.com/spider-rs/spider/blob/5fd7f5de545f91b49e18d18fee5006f962cac11f/spider_agent/src/scripting/python.rs#L19"
+        },
+        {
+         "repo": "spider-rs/spider",
+         "language": "javascript",
+         "engine": "Boa",
+         "scripts_do": "Runs JavaScript snippets for agent-driven page processing with Boa.",
+         "at": "https://github.com/spider-rs/spider/blob/5fd7f5de545f91b49e18d18fee5006f962cac11f/spider_agent/src/scripting/js.rs#L19"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "workflow_steps",
+     "share": [
+      6.1,
+      4.5,
+      7.7
+     ],
+     "projects": 49,
+     "languages": {
+      "javascript": 40,
+      "python": 6,
+      "rhai": 2,
+      "C#": 2
+     },
+     "authors": {
+      "end_user": 26,
+      "admin_or_operator": 10,
+      "unclear": 8
+     },
+     "leaves": [
+      {
+       "area": "workflow_automation",
+       "count": 17,
+       "examples": [
+        {
+         "repo": "n8n-io/n8n",
+         "language": "javascript",
+         "engine": "isolated-vm",
+         "scripts_do": "Code nodes running user JavaScript inside workflows, sandboxed.",
+         "at": "https://github.com/n8n-io/n8n/blob/77c4e637e388a0dbe1324257f0ca1df8412c2c99/knip.ts#L74"
+        },
+        {
+         "repo": "directus/directus",
+         "language": "javascript",
+         "engine": "isolated-vm",
+         "scripts_do": "Flow exec operation runs user JavaScript in an isolated V8 sandbox",
+         "at": "https://github.com/directus/directus/blob/7ef25318fc81c6d713b03e8ba2cc78ee1989facf/api/package.json#L145"
+        }
+       ]
+      },
+      {
+       "area": "ai_agents_and_assistants",
+       "count": 16,
+       "examples": [
+        {
+         "repo": "rocketride-org/rocketride-server",
+         "language": "python",
+         "engine": "CPython via pybind11; RestrictedPython sandbox",
+         "scripts_do": "Python-extensible pipeline nodes run inside the C++ engine, sandboxed.",
+         "at": "https://github.com/rocketride-org/rocketride-server/blob/357bc256f84d1b4db22b216c46f276182ae8eb6b/packages/ai/src/ai/common/sandbox.py#L97"
+        },
+        {
+         "repo": "XiaomiMiMo/MiMo-Code",
+         "language": "javascript",
+         "engine": "QuickJS",
+         "scripts_do": "Deterministic JS workflows orchestrate agents in a QuickJS sandbox.",
+         "at": "https://github.com/XiaomiMiMo/MiMo-Code/blob/773f08bb8655411e9523db9e99102bf11f2c24cb/packages/cli/package.json#L174"
+        }
+       ]
+      },
+      {
+       "area": "business_platforms",
+       "count": 5,
+       "examples": [
+        {
+         "repo": "baptisteArno/typebot.io",
+         "language": "javascript",
+         "engine": "isolated-vm",
+         "scripts_do": "Visitor-facing chatbot flows run user JavaScript in an isolated sandbox.",
+         "at": "https://github.com/baptisteArno/typebot.io/blob/921c865a738e369950b055d8f2d20af07159b960/packages/rich-text/src/test-preload.ts#L3"
+        },
+        {
+         "repo": "Activiti/Activiti",
+         "language": "javascript",
+         "engine": "javax.script",
+         "scripts_do": "Run script tasks and listeners inside BPMN workflow steps.",
+         "at": "https://github.com/Activiti/Activiti/blob/7e5d2e302fe0b7a04d3f6e466fb6d7457f298698/activiti-core/activiti-engine/src/main/java/org/activiti/engine/impl/scripting/ScriptingEngines.java#L21"
+        }
+       ]
+      },
+      {
+       "area": "download_and_scraping",
+       "count": 4,
+       "examples": [
+        {
+         "repo": "ssssssss-team/spider-flow",
+         "language": "javascript",
+         "engine": "javax.script",
+         "scripts_do": "Flow nodes run JavaScript snippets to process crawled data",
+         "at": "https://github.com/ssssssss-team/spider-flow/blob/c799cca99c7d064673dc79e6ef06a08bbc0e292d/spider-flow-core/src/main/java/org/spiderflow/core/script/ScriptManager.java#L9"
+        },
+        {
+         "repo": "openbullet/OpenBullet2",
+         "language": "python",
+         "engine": "IronPython",
+         "scripts_do": "Runs Python steps in configs to process requests and responses",
+         "at": "https://github.com/openbullet/OpenBullet2/blob/6b244ac7a58499dc00054d7aef1e1bb400ab2cd9/RuriLib.Tests/Blocks/Interop/InteropBlocksTests.cs#L1"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "user_code_execution",
+     "share": [
+      3.5,
+      2.4,
+      4.8
+     ],
+     "projects": 29,
+     "languages": {
+      "javascript": 12,
+      "python": 12,
+      "lua": 4,
+      "groovy": 3
+     },
+     "authors": {
+      "end_user": 31,
+      "third_party_developer": 6
+     },
+     "leaves": [
+      {
+       "area": "developer_tools",
+       "count": 11,
+       "examples": [
+        {
+         "repo": "expo/expo",
+         "language": "javascript",
+         "engine": "Hermes",
+         "scripts_do": "Runs app JavaScript bundles inside Expo Go and native apps.",
+         "at": "https://github.com/expo/expo/blob/c63d6e96bf5b82b9a09591294b29f1fa6b14dd41/apps/expo-go/ios/Exponent/DevMenu/ProjectSource/EXOnDeviceTransformer.mm#L82"
+        },
+        {
+         "repo": "864381832/xJavaFxTool",
+         "language": "javascript",
+         "engine": "javax.script",
+         "scripts_do": "Debug console runs user-typed JavaScript snippets via javax.script.",
+         "at": "https://github.com/864381832/xJavaFxTool/blob/6625bd93ad60c6866bc0b583692f95f5df9320d8/debugTools/x-ScriptEngineTool/src/main/java/com/xwintop/xJavaFxTool/manager/script/javaScript/JavaScriptEngine.java#L5"
+        }
+       ]
+      },
+      {
+       "area": "databases",
+       "count": 4,
+       "examples": [
+        {
+         "repo": "apache/zeppelin",
+         "language": "groovy",
+         "engine": "Groovy",
+         "scripts_do": "Users run Groovy code in notebook paragraphs for data analysis",
+         "at": "https://github.com/apache/zeppelin/blob/d8cdf85874198894d42250c3283bf5e78ea5f0ee/groovy/src/main/java/org/apache/zeppelin/groovy/GroovyInterpreter.java#L38"
+        },
+        {
+         "repo": "TableProApp/TablePro",
+         "language": "javascript",
+         "engine": "JavaScriptCore",
+         "scripts_do": "Runs user MongoDB shell scripts in JavaScriptCore context",
+         "at": "https://github.com/TableProApp/TablePro/blob/2d575252df1d16b7a5b7f9c23065d21a7b872695/apple/Packages/TableProMacCore/Sources/TableProUtilities/JavaScript/JavaScriptSyntaxChecker.swift#L17"
+        }
+       ]
+      },
+      {
+       "area": "editors_and_ides",
+       "count": 3,
+       "examples": [
+        {
+         "repo": "rstudio/rstudio",
+         "language": "other language",
+         "engine": "R",
+         "scripts_do": "Runs user R code in an embedded R session console.",
+         "at": "https://github.com/rstudio/rstudio/blob/23f6b7f0823b8d332a2c711ccfb12da32e8db31e/src/cpp/r/session/REmbeddedPosix.cpp#L129"
+        },
+        {
+         "repo": "cp-algorithms/cp-algorithms",
+         "language": "python",
+         "engine": "Pyodide",
+         "scripts_do": "Runs reader-written Python in the browser editor via Pyodide.",
+         "at": "https://github.com/cp-algorithms/cp-algorithms/blob/00b7b3fa52cb701bb03fdd29aeee89e19139d55a/src/editor/worker.js#L1"
+        }
+       ]
+      },
+      {
+       "area": "games_and_engines",
+       "count": 3,
+       "examples": [
+        {
+         "repo": "Siv3D/OpenSiv3D",
+         "language": "other language",
+         "engine": "AngelScript",
+         "scripts_do": "Creative-coding programs in AngelScript calling Siv3D graphics and input APIs.",
+         "at": "https://github.com/Siv3D/OpenSiv3D/blob/8458f3d8d5b974eeabbc6c3824d4648b48bf0cfa/Siv3D/src/Siv3D/Script/CScript.cpp#L71"
+        },
+        {
+         "repo": "dan200/ComputerCraft",
+         "language": "lua",
+         "engine": "LuaJ",
+         "scripts_do": "Players write Lua programs that control in-game computers and robots.",
+         "at": "https://github.com/dan200/ComputerCraft/blob/bbe7a4c11c4c0fc5ae3c040c3374cf8a52922b64/src/main/java/dan200/computercraft/core/lua/LuaJLuaMachine.java#L19"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "page_scripts",
+     "share": [
+      2.6,
+      1.5,
+      3.8
+     ],
+     "projects": 22,
+     "languages": {
+      "javascript": 22
+     },
+     "authors": {
+      "third_party_developer": 16,
+      "end_user": 3,
+      "project_itself": 1
+     },
+     "leaves": [
+      {
+       "area": "browsers_and_runtimes",
+       "count": 11,
+       "examples": [
+        {
+         "repo": "mozilla-firefox/firefox",
+         "language": "javascript",
+         "engine": "SpiderMonkey",
+         "scripts_do": "Runs web page scripts and its own browser UI code.",
+         "at": "https://github.com/mozilla-firefox/firefox/blob/7126cdcb52a1a16f49217e9fbaab8791fe364406/netwerk/base/ProxyAutoConfig.cpp#L365"
+        },
+        {
+         "repo": "openkraken/kraken",
+         "language": "javascript",
+         "engine": "QuickJS",
+         "scripts_do": "Runs web page scripts, exposing performance and error APIs to them",
+         "at": "https://github.com/openkraken/kraken/blob/2f4f9716943cd68774d77b2bff612da44d0c8913/bridge/bindings/qjs/executing_context.cc#L63"
+        }
+       ]
+      },
+      {
+       "area": "office_and_documents",
+       "count": 5,
+       "examples": [
+        {
+         "repo": "storytold/pdfcraft",
+         "language": "javascript",
+         "engine": "Boa",
+         "scripts_do": "Runs sandboxed AcroForm form-field scripts inside PDF documents.",
+         "at": "https://github.com/storytold/pdfcraft/blob/a31b313890a6e5587e6a26c10f2681e81eb27f4b/crates/js/src/session.rs#L799"
+        },
+        {
+         "repo": "readest/readest",
+         "language": "javascript",
+         "engine": "QuickJS (rquickjs)",
+         "scripts_do": "Runs page JavaScript in QuickJS inside a Blitz-based webview.",
+         "at": "https://github.com/readest/readest/blob/f1a5861bad1191bf74c77e3e58a43b04144808f9/apps/readest-lite/scripts/intl-names.mjs#L80"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "family": "Drive a world or a machine",
+   "share": [
+    8.6,
+    6.7,
+    10.6
+   ],
+   "kinds": [
+    {
+     "kind": "game_logic",
+     "share": [
+      6.2,
+      4.5,
+      7.9
+     ],
+     "projects": 50,
+     "languages": {
+      "lua": 31,
+      "javascript": 16,
+      "other language": 11,
+      "python": 4
+     },
+     "authors": {
+      "third_party_developer": 32,
+      "project_itself": 18,
+      "end_user": 16
+     },
+     "leaves": [
+      {
+       "area": "games_and_engines",
+       "count": 66,
+       "examples": [
+        {
+         "repo": "godotengine/godot",
+         "language": "other language",
+         "engine": "GDScript",
+         "scripts_do": "Attach scripts to nodes for gameplay and editor plugins",
+         "at": "https://github.com/godotengine/godot/blob/1d0a6fe97e8e19781f4915dafa6f745f795ce73e/modules/gdscript/gdscript_function.h#L347"
+        },
+        {
+         "repo": "luanti-org/luanti",
+         "language": "lua",
+         "engine": "C API",
+         "scripts_do": "Lua mods define game items, entities, nodes, and callbacks.",
+         "at": "https://github.com/luanti-org/luanti"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "device_control",
+     "share": [
+      1.3,
+      0.6,
+      2.2
+     ],
+     "projects": 11,
+     "languages": {
+      "javascript": 7,
+      "lua": 3,
+      "python": 2,
+      "other language": 1
+     },
+     "authors": {
+      "admin_or_operator": 5,
+      "third_party_developer": 3,
+      "project_itself": 3
+     },
+     "leaves": [
+      {
+       "area": "home_and_devices",
+       "count": 10,
+       "examples": [
+        {
+         "repo": "ArduPilot/ardupilot",
+         "language": "lua",
+         "engine": "C API",
+         "scripts_do": "Runs Lua scripts that control vehicle behavior, with switchable script sets.",
+         "at": "https://github.com/ArduPilot/ardupilot/blob/63841147ce29107121c126f03e541c355b178d40/libraries/AP_Scripting/lua_scripts.cpp#L559"
+        },
+        {
+         "repo": "nodemcu/nodemcu-firmware",
+         "language": "lua",
+         "engine": "C API",
+         "scripts_do": "Lua scripts run on the ESP device to control its hardware and behaviour.",
+         "at": "https://github.com/nodemcu/nodemcu-firmware/blob/c8faff28e7e1676c7d14ece13e2cbb293860337e/app/lua53/host/luac.c#L341"
+        }
+       ]
+      },
+      {
+       "area": "security_tools",
+       "count": 2,
+       "examples": [
+        {
+         "repo": "BruceDevices/firmware",
+         "language": "javascript",
+         "engine": "unclear",
+         "scripts_do": "User JavaScript drives BLE, storage, battery and config via device APIs.",
+         "at": "https://github.com/BruceDevices/firmware/blob/2b6ba4d490bfcf94ce2574c6154537dbd5838c3d/src/modules/bjs_interpreter/interpreter.cpp#L83"
+        },
+        {
+         "repo": "RoganDawes/P4wnP1_aloa",
+         "language": "javascript",
+         "engine": "otto",
+         "scripts_do": "HIDScripts emulate keyboard input and read LED states on target",
+         "at": "https://github.com/RoganDawes/P4wnP1_aloa/blob/a56bb4dd136ef3217e8e7a6bf5987a870ee20ddb/hid/controller.go#L7"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "modeling_and_science",
+     "share": [
+      1.1,
+      0.4,
+      1.9
+     ],
+     "projects": 10,
+     "languages": {
+      "python": 5,
+      "javascript": 3,
+      "scheme/lisp": 1,
+      "C#": 1
+     },
+     "authors": {
+      "end_user": 7,
+      "project_itself": 3,
+      "language_model": 1
+     },
+     "leaves": [
+      {
+       "area": "graphics_and_3d",
+       "count": 6,
+       "examples": [
+        {
+         "repo": "FreeCAD/FreeCAD",
+         "language": "python",
+         "engine": "CPython",
+         "scripts_do": "Runs Python macros and workbenches to script CAD modeling.",
+         "at": "https://github.com/FreeCAD/FreeCAD/blob/c1bec82ead63129cc0c34ccffc351e6cd8364fea/src/App/Application.cpp#L2569"
+        },
+        {
+         "repo": "mkeeter/antimony",
+         "language": "python",
+         "engine": "CPython",
+         "scripts_do": "User Python scripts define CAD nodes, inputs and outputs, and shapes.",
+         "at": "https://github.com/mkeeter/antimony/blob/b4b000937376a0ecf7ca1a2e708fb243624e7bdd/lib/fab/inc/fab/fab.h#L22"
+        }
+       ]
+      },
+      {
+       "area": "science_and_engineering",
+       "count": 2,
+       "examples": [
+        {
+         "repo": "CGAL/cgal",
+         "language": "javascript",
+         "engine": "QJSEngine",
+         "scripts_do": "Lab app exposes mesh algorithms to user JavaScript via QJSEngine",
+         "at": "https://github.com/CGAL/cgal/blob/6884afb24ac5937ff067d279b839423b33d61441/Three/include/CGAL/Three/exceptions.h#L72"
+        },
+        {
+         "repo": "jingcheng-chen/rhinomcp",
+         "language": "C#",
+         "engine": "Roslyn",
+         "scripts_do": "Runs AI-written RhinoCommon C# scripts that create and edit geometry",
+         "at": "https://github.com/jingcheng-chen/rhinomcp/blob/7ad67ea0659049a459334624064a752c8c89d37f/plugin/Functions/ExecuteRhinoCommonCSharp.cs#L7"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "family": "Check and build",
+   "share": [
+    4.2,
+    2.9,
+    5.7
+   ],
+   "kinds": [
+    {
+     "kind": "test_scenarios",
+     "share": [
+      3.4,
+      2.3,
+      4.8
+     ],
+     "projects": 27,
+     "languages": {
+      "javascript": 21,
+      "lua": 3,
+      "groovy": 2,
+      "go": 1
+     },
+     "authors": {
+      "end_user": 12,
+      "project_itself": 7,
+      "third_party_developer": 7
+     },
+     "leaves": [
+      {
+       "area": "developer_tools",
+       "count": 13,
+       "examples": [
+        {
+         "repo": "usebruno/bruno",
+         "language": "javascript",
+         "engine": "QuickJS; Node vm",
+         "scripts_do": "Pre-request and test scripts change requests and check responses.",
+         "at": "https://github.com/usebruno/bruno/blob/86b084e506e22e38cb0bb828574b8f6d52380e75/packages/bruno-js/package.json#L38"
+        },
+        {
+         "repo": "grafana/k6",
+         "language": "javascript",
+         "engine": "goja",
+         "scripts_do": "Load test scenarios sending HTTP and browser traffic to targets",
+         "at": "https://github.com/grafana/k6/blob/b1c03a003d43c1ce29e10b65124a2dd504e2955d/internal/js/modules/k6/webcrypto/sobek.go#L80"
+        }
+       ]
+      },
+      {
+       "area": "security_tools",
+       "count": 5,
+       "examples": [
+        {
+         "repo": "projectdiscovery/nuclei",
+         "language": "javascript",
+         "engine": "goja",
+         "scripts_do": "Runs JavaScript protocol steps in YAML vulnerability templates.",
+         "at": "https://github.com/projectdiscovery/nuclei/blob/0051d02fc3976fefd301a8f1451115b521d9d3fc/pkg/js/utils/nucleijs.go#L17"
+        },
+        {
+         "repo": "nmap/nmap",
+         "language": "lua",
+         "engine": "unclear",
+         "scripts_do": "Automate network discovery, probing and vulnerability checks",
+         "at": "https://github.com/nmap/nmap/blob/690fc637e4e232837432caa43e2b92abdd1786ee/nse_main.cc#L969"
+        }
+       ]
+      },
+      {
+       "area": "databases",
+       "count": 4,
+       "examples": [
+        {
+         "repo": "akopytov/sysbench",
+         "language": "lua",
+         "engine": "C API",
+         "scripts_do": "User Lua scripts define benchmark tests and workloads.",
+         "at": "https://github.com/akopytov/sysbench/blob/3ceba0b1e115f8c50d1d045a4574d8ed643bd497/src/sb_lua.c#L653"
+        },
+        {
+         "repo": "mysql/mysql-server",
+         "language": "javascript",
+         "engine": "Duktape",
+         "scripts_do": "Mock server runs JavaScript scripts that return canned query results.",
+         "at": "https://github.com/mysql/mysql-server/blob/4573da3722ad8cb3395b032b06f990226dd2db4d/router/ext/jit-executor-lib/polyglot-nativeapi/src/main/java/module-info.java#L1"
+        }
+       ]
+      },
+      {
+       "area": "observability_and_logs",
+       "count": 3,
+       "examples": [
+        {
+         "repo": "msgbyte/tianji",
+         "language": "javascript",
+         "engine": "isolated-vm",
+         "scripts_do": "Custom monitor scripts compute charted values in a restricted JavaScript sandbox.",
+         "at": "https://github.com/msgbyte/tianji/blob/a88ad52fa98de827255c099974ead4b6bde671a9/package.json#L112"
+        },
+        {
+         "repo": "langfuse/langfuse",
+         "language": "javascript",
+         "engine": "Node vm",
+         "scripts_do": "Runs user-written eval code in Node vm to score traces.",
+         "at": "https://github.com/langfuse/langfuse/blob/d71a88d8b71e84c39b595d0aadefcfd28e167add/packages/shared/src/server/evals/localCodeEvalDispatcher.ts#L47"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "build_definitions",
+     "share": [
+      0.8,
+      0.3,
+      1.4
+     ],
+     "projects": 6,
+     "languages": {
+      "starlark": 4,
+      "lua": 1,
+      "groovy": 1,
+      "own language": 1
+     },
+     "authors": {
+      "end_user": 4,
+      "third_party_developer": 3
+     },
+     "leaves": [
+      {
+       "area": "build_and_deploy",
+       "count": 6,
+       "examples": [
+        {
+         "repo": "xmake-io/xmake",
+         "language": "lua",
+         "engine": "Lua C API",
+         "scripts_do": "Users write build definitions and plugins in Lua.",
+         "at": "https://github.com/xmake-io/xmake/blob/ebc69cad974f1141639be876dc0b30eb63cdcf68/core/src/xmake/engine.c#L1578"
+        },
+        {
+         "repo": "tensorchord/envd",
+         "language": "starlark",
+         "engine": "Starlark",
+         "scripts_do": "Scripts declare dev environment packages, copies, and build steps.",
+         "at": "https://github.com/tensorchord/envd/blob/55b74e81633c8b4cc58f2261d0d37d446432faa4/pkg/util/starlarkutil/stringslice.go#L20"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "family": "Not placed",
+   "share": [
+    8.9,
+    7.0,
+    10.8
+   ],
+   "kinds": [
+    {
+     "kind": "other",
+     "share": [
+      7.2,
+      5.5,
+      8.9
+     ],
+     "projects": 61,
+     "languages": {
+      "javascript": 30,
+      "python": 14,
+      "lua": 8,
+      "rhai": 3
+     },
+     "authors": {
+      "third_party_developer": 32,
+      "project_itself": 10,
+      "end_user": 9
+     },
+     "leaves": [
+      {
+       "area": "developer_tools",
+       "count": 22,
+       "examples": [
+        {
+         "repo": "bang590/JSPatch",
+         "language": "javascript",
+         "engine": "JavaScriptCore",
+         "scripts_do": "Runs JavaScript that replaces app methods at runtime for hotfixes.",
+         "at": "https://github.com/bang590/JSPatch/blob/e80a5573af223936647e5869871804bfd7751d4f/JSPatch/JPEngine.m#L173"
+        },
+        {
+         "repo": "meta/sapling",
+         "language": "python",
+         "engine": "CPython",
+         "scripts_do": "Core Sapling commands and extensions run on embedded CPython.",
+         "at": "https://github.com/meta/sapling/blob/a0b2acf06f3e558b0b121a0f7bd9a771ad26eab6/eden/scm/lib/commands/cmdpy/src/python.rs#L97"
+        }
+       ]
+      },
+      {
+       "area": "other",
+       "count": 8,
+       "examples": [
+        {
+         "repo": "Tencent/Hippy",
+         "language": "javascript",
+         "engine": "V8",
+         "scripts_do": "Render native mobile UI from React or Vue component code",
+         "at": "https://github.com/Tencent/Hippy/blob/a2e69debb54416f92d8018b0e9af48a0e601b0b7/driver/js/include/driver/vm/v8/v8_vm.h#L138"
+        },
+        {
+         "repo": "lxc/incus",
+         "language": "starlark",
+         "engine": "Starlark",
+         "scripts_do": "Admin Starlark scriptlets pick placement and adjust QEMU instance settings.",
+         "at": "https://github.com/lxc/incus/blob/d924c7cff99d68aab232fc29e399a2a66d3d34c9/shared/scriptlet/marshal.go#L9"
+        }
+       ]
+      },
+      {
+       "area": "security_tools",
+       "count": 7,
+       "examples": [
+        {
+         "repo": "apereo/cas",
+         "language": "groovy",
+         "engine": "Groovy",
+         "scripts_do": "Admin Groovy scripts customize attribute release and authentication behavior.",
+         "at": "https://github.com/apereo/cas/blob/da96b788f8c5f217d31afbd87b35a19448ecf49c/core/cas-server-core-scripting/src/main/java/org/apereo/cas/util/scripting/ScriptingUtils.java#L11"
+        },
+        {
+         "repo": "apereo/cas",
+         "language": "javascript",
+         "engine": "GraalVM",
+         "scripts_do": "Runs JavaScript through GraalVM polyglot for policy scripts.",
+         "at": "https://github.com/apereo/cas/blob/da96b788f8c5f217d31afbd87b35a19448ecf49c/gradle/libs.versions.toml#L597"
+        }
+       ]
+      },
+      {
+       "area": "ai_agents_and_assistants",
+       "count": 6,
+       "examples": [
+        {
+         "repo": "microsoft/aici",
+         "language": "javascript",
+         "engine": "QuickJS",
+         "scripts_do": "JavaScript controllers steer LLM token generation per request via QuickJS.",
+         "at": "https://github.com/microsoft/aici/blob/ecc50362fe2c620c3c8487740267f6fae49397d3/controllers/jsctrl/src/jsctrl.rs#L11"
+        },
+        {
+         "repo": "microsoft/aici",
+         "language": "python",
+         "engine": "RustPython",
+         "scripts_do": "Python scripts constrain and steer model output via RustPython each request.",
+         "at": "https://github.com/microsoft/aici/blob/ecc50362fe2c620c3c8487740267f6fae49397d3/controllers/pyctrl/src/pyctrl.rs#L10"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "unclear",
+     "share": [
+      1.7,
+      1.0,
+      2.6
+     ],
+     "projects": 17,
+     "languages": {
+      "javascript": 8,
+      "python": 5,
+      "other language": 3,
+      "ruby": 1
+     },
+     "authors": {
+      "unclear": 11,
+      "admin_or_operator": 4,
+      "third_party_developer": 2
+     },
+     "leaves": [
+      {
+       "area": "ai_agents_and_assistants",
+       "count": 4,
+       "examples": [
+        {
+         "repo": "openBitFun/OpenBitFun",
+         "language": "other language",
+         "engine": "Rune/Koto",
+         "scripts_do": "Embeds Rune and Koto scripting engines; purpose unclear.",
+         "at": "https://github.com/openBitFun/OpenBitFun"
+        },
+        {
+         "repo": "greyhaven-ai/autocontext",
+         "language": "python",
+         "engine": "Monty",
+         "scripts_do": "Runs Python code in a Monty interpreter; purpose unclear from evidence.",
+         "at": "https://github.com/greyhaven-ai/autocontext/blob/f8711194be3d1ba8a408f2fb3698bdd94934c128/autocontext/pyproject.toml#L41"
+        }
+       ]
+      },
+      {
+       "area": "proxies_and_web_servers",
+       "count": 3,
+       "examples": [
+        {
+         "repo": "OpenNJet/OpenNJet",
+         "language": "perl",
+         "engine": "Perl",
+         "scripts_do": "Perl handler code hooked into HTTP request processing.",
+         "at": "https://github.com/OpenNJet/OpenNJet/blob/04c6b39e6e12d9d6d9bb42e47b3e0b423b3923e5/src/http/modules/perl/njt_http_perl_module.c#L593"
+        },
+        {
+         "repo": "OpenNJet/OpenNJet",
+         "language": "python",
+         "engine": "CPython",
+         "scripts_do": "Embedded Python interpreter for module-level scripting.",
+         "at": "https://github.com/OpenNJet/OpenNJet/blob/04c6b39e6e12d9d6d9bb42e47b3e0b423b3923e5/modules/njet-python-module/src/njt_python.c#L879"
+        }
+       ]
+      },
+      {
+       "area": "developer_tools",
+       "count": 2,
+       "examples": [
+        {
+         "repo": "emqx/MQTTX",
+         "language": "javascript",
+         "engine": "Node vm",
+         "scripts_do": "Runs JavaScript in vm2 sandbox; purpose not shown in evidence.",
+         "at": "https://github.com/emqx/MQTTX/blob/2dd631d4b642740dc2aeee70cc40d7e9314f8144/package.json#L102"
+        },
+        {
+         "repo": "coder/xum",
+         "language": "javascript",
+         "engine": "QuickJS",
+         "scripts_do": "Runs embedded JavaScript inside the app; purpose not shown in evidence.",
+         "at": "https://github.com/coder/xum/blob/6c32e10d7e7659a200260e16ab20021f26e49ad6/ios/Xum/Kit/ArtifactTable.swift#L100"
+        }
+       ]
+      },
+      {
+       "area": "games_and_engines",
+       "count": 2,
+       "examples": [
+        {
+         "repo": "TwilitRealm/dusklight",
+         "language": "ruby",
+         "engine": "MRI",
+         "scripts_do": "Starts Ruby interpreter in menu; scripts not identified.",
+         "at": "https://github.com/TwilitRealm/dusklight/blob/cc279a3f3098c91caedced0031e3462bdfa2373b/include/d/d_menu_option.h#L49"
+        },
+        {
+         "repo": "YumeYucca/YumeBox",
+         "language": "javascript",
+         "engine": "Boa",
+         "scripts_do": "Runs JavaScript in native engine; script purpose not shown.",
+         "at": "https://github.com/YumeYucca/YumeBox/blob/45f8ded32f98bcebebfedff8d6c159406c88949f/lib/native/rust/src/engine/js/log.rs#L10"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "cross_platform": [
+  {
+   "family": "Processes and signals",
+   "share": [
+    30.0,
+    28.2,
+    31.8
+   ],
+   "kinds": [
+    {
+     "kind": "processes",
+     "central_in": [
+      45.7,
+      42.7,
+      48.8
+     ],
+     "share": [
+      17.7,
+      16.5,
+      19.0
+     ],
+     "code_per_system": [
+      13.3,
+      11.1,
+      15.3
+     ],
+     "projects": 472,
+     "leaves": [
+      {
+       "approach": "own_platform_layer",
+       "count": 166,
+       "examples": [
+        {
+         "repo": "heygen-com/hyperframes",
+         "does": "AI video editor that renders HTML into deterministic MP4 videos.",
+         "language": "TypeScript",
+         "at": "https://github.com/heygen-com/hyperframes/blob/625fbc792916123b2223e427e01f529629cc2c56/.agents/skills/motion-doctrine/scripts/seam-gate.mjs"
+        },
+        {
+         "repo": "microsoft/playwright",
+         "does": "Browser automation and testing framework driving Chromium, Firefox and WebKit.",
+         "language": "TypeScript",
+         "at": "https://github.com/microsoft/playwright/blob/654e165b8dee1d28636e8bbe5d9443e5fa46a9fd/.claude/skills/playwright-audit-deps/audit-deps.mjs"
+        }
+       ]
+      },
+      {
+       "approach": "portable_language",
+       "count": 123,
+       "examples": [
+        {
+         "repo": "starship/starship",
+         "does": "Customizable cross-shell prompt showing context-aware information at a glance.",
+         "language": "Rust",
+         "at": "https://github.com/starship/starship/blob/05a25d180476c15c0491a51e932f442846ce4693/clippy.toml"
+        },
+        {
+         "repo": "gogs/gogs",
+         "does": "Self-hosted Git service delivered as single binary across platforms.",
+         "language": "Go",
+         "at": "https://github.com/gogs/gogs/blob/43bf2190ee540967c0564fddfd9ae8168a37d0c1/internal/conf/computed.go"
+        }
+       ]
+      },
+      {
+       "approach": "managed_runtime",
+       "count": 102,
+       "examples": [
+        {
+         "repo": "ChromeDevTools/chrome-devtools-mcp",
+         "does": "Lets coding agents control and inspect a live Chrome browser.",
+         "language": "TypeScript",
+         "at": "https://github.com/ChromeDevTools/chrome-devtools-mcp/blob/84b2899cebf8799f2d267a56995d4b8c84f0d84f/scripts/verify-server-json-version.ts"
+        },
+        {
+         "repo": "ocrmypdf/OCRmyPDF",
+         "does": "Adds searchable OCR text layers to scanned PDF files.",
+         "language": "Python",
+         "at": "https://github.com/ocrmypdf/OCRmyPDF/blob/849d26da042f90057c7039a0de4bd1743697e9cc/bin/bump_version.py"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "signals",
+     "central_in": [
+      25.1,
+      22.6,
+      27.7
+     ],
+     "share": [
+      9.6,
+      8.6,
+      10.7
+     ],
+     "code_per_system": [
+      7.4,
+      5.9,
+      8.9
+     ],
+     "projects": 259,
+     "leaves": [
+      {
+       "approach": "own_platform_layer",
+       "count": 107,
+       "examples": [
+        {
+         "repo": "v2ray/v2ray-core",
+         "does": "Platform for building proxies that bypass network restrictions.",
+         "language": "Go",
+         "at": "https://github.com/v2ray/v2ray-core/blob/d80440f3d57b45c829dbf513306f7adf9a0f3f76/main/main.go"
+        },
+        {
+         "repo": "v2fly/v2ray-core",
+         "does": "Builds configurable proxy and network tunnel software for bypassing network restrictions.",
+         "language": "Go",
+         "at": "https://github.com/v2fly/v2ray-core/blob/1d5839f89560ae1fab46679f029f092511660d24/main/commands/all/engineering/socks5ify/parent.go"
+        }
+       ]
+      },
+      {
+       "approach": "portable_language",
+       "count": 90,
+       "examples": [
+        {
+         "repo": "usememos/memos",
+         "does": "Self-hosted note-taking server with timeline, Markdown, and web UI.",
+         "language": "Go",
+         "at": "https://github.com/usememos/memos/blob/b1a94e3808e486e2471346eb57c0b587d4a28d53/cmd/memos/main.go"
+        },
+        {
+         "repo": "derailed/k9s",
+         "does": "Terminal UI for observing and managing Kubernetes clusters",
+         "language": "Go",
+         "at": "https://github.com/derailed/k9s/blob/01a9d87038a149ee81b2e9efe0c0696dcc2e27d2/internal/view/exec.go"
+        }
+       ]
+      },
+      {
+       "approach": "managed_runtime",
+       "count": 51,
+       "examples": [
+        {
+         "repo": "Koenkk/zigbee2mqtt",
+         "does": "Bridges Zigbee devices to MQTT without vendor gateways.",
+         "language": "TypeScript",
+         "at": "https://github.com/Koenkk/zigbee2mqtt/blob/11eb3b11ecf942e1668ffefa250dc039734e30c6/index.js"
+        },
+        {
+         "repo": "Chia-Network/chia-blockchain",
+         "does": "Python full node, farmer, harvester, timelord and wallet for Chia blockchain.",
+         "language": "Python",
+         "at": "https://github.com/Chia-Network/chia-blockchain/blob/1318d9c8a7a6129fd0d871da2bd7e4b0b34f0a22/chia/seeder/dns_server.py"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "services_autostart",
+     "central_in": [
+      7.6,
+      6.1,
+      9.3
+     ],
+     "share": [
+      2.6,
+      2.1,
+      3.2
+     ],
+     "code_per_system": [
+      8.8,
+      7.2,
+      10.6
+     ],
+     "projects": 78,
+     "leaves": [
+      {
+       "approach": "own_platform_layer",
+       "count": 26,
+       "examples": [
+        {
+         "repo": "Homebrew/brew",
+         "does": "Package manager installing and maintaining software on macOS and Linux.",
+         "language": "Ruby",
+         "at": "https://github.com/Homebrew/brew/blob/be6050143c69b0b8a6ce451ad037070dc4f0451d/Library/Homebrew/dev-cmd/generate-zap.rb"
+        },
+        {
+         "repo": "jenkinsci/jenkins",
+         "does": "Java automation server for building, testing and deploying software pipelines.",
+         "language": "Java",
+         "at": "https://github.com/jenkinsci/jenkins/blob/fce429893d59312a3559135b30d5034d070bc32b/core/src/main/java/hudson/lifecycle/SystemdLifecycle.java"
+        }
+       ]
+      },
+      {
+       "approach": "web_shell",
+       "count": 21,
+       "examples": [
+        {
+         "repo": "docmirror/dev-sidecar",
+         "does": "Local HTTPS proxy speeding up GitHub and dev site access.",
+         "language": "Vue",
+         "at": "https://github.com/docmirror/dev-sidecar/blob/052a695e580fd15beba179a390be421bafb85e25/packages/gui/src/bridge/auto-start/backend.js"
+        },
+        {
+         "repo": "databasus/databasus",
+         "does": "Self-hosted PostgreSQL backup tool with storage targets and notifications.",
+         "language": "Go",
+         "at": "https://github.com/databasus/databasus/blob/2dae8f05af93e43a93e5c9055a33842c57834571/scripts/desktop_session_gnome.py"
+        }
+       ]
+      },
+      {
+       "approach": "managed_runtime",
+       "count": 11,
+       "examples": [
+        {
+         "repo": "Jackett/Jackett",
+         "does": "Proxy server translating torrent tracker searches into Torznab-compatible API responses.",
+         "language": "C#",
+         "at": "https://github.com/Jackett/Jackett"
+        },
+        {
+         "repo": "nanocoai/nanoclaw",
+         "does": "Self-hosted AI assistant running agents in isolated Docker containers.",
+         "language": "TypeScript",
+         "at": "https://github.com/nanocoai/nanoclaw/blob/e501c28f824f071f2cf17a58c754f029fd597085/.claude/skills/add-macos-statusbar/add/src/statusbar.swift"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "family": "Files and folders",
+   "share": [
+    17.8,
+    16.4,
+    19.2
+   ],
+   "kinds": [
+    {
+     "kind": "user_paths",
+     "central_in": [
+      29.0,
+      26.3,
+      31.9
+     ],
+     "share": [
+      10.7,
+      9.6,
+      11.8
+     ],
+     "code_per_system": [
+      34.8,
+      31.8,
+      37.6
+     ],
+     "projects": 300,
+     "leaves": [
+      {
+       "approach": "own_platform_layer",
+       "count": 89,
+       "examples": [
+        {
+         "repo": "helm/helm",
+         "does": "Kubernetes package manager that renders and deploys charts to clusters.",
+         "language": "Go",
+         "at": "https://github.com/helm/helm/blob/b7d816c989077db831c8a6b7f80bd7f4fe7fd71b/pkg/helmpath/lazypath_windows.go"
+        },
+        {
+         "repo": "twpayne/chezmoi",
+         "does": "Manages dotfiles across multiple machines, with secrets handling.",
+         "language": "Go",
+         "at": "https://github.com/twpayne/chezmoi/blob/a3c5bc07d5b5fe9ef8da0ffd5844f217d5235353/internal/cmd/config.go"
+        }
+       ]
+      },
+      {
+       "approach": "managed_runtime",
+       "count": 63,
+       "examples": [
+        {
+         "repo": "ruvnet/ruflo",
+         "does": "Agent meta-harness coordinating Claude Code and Codex agents with memory.",
+         "language": "TypeScript",
+         "at": "https://github.com/ruvnet/ruflo/blob/497369ce8b090225285708bc6aaa2e2f89926465/.claude/helpers/session.cjs"
+        },
+        {
+         "repo": "composer/composer",
+         "does": "PHP dependency manager that installs and autoloads project packages",
+         "language": "PHP",
+         "at": "https://github.com/composer/composer/blob/d188823570c1b64623d06a411133076d1ddf38d1/src/Composer/Factory.php"
+        }
+       ]
+      },
+      {
+       "approach": "portable_language",
+       "count": 53,
+       "examples": [
+        {
+         "repo": "sharkdp/bat",
+         "does": "Syntax-highlighting cat clone with Git integration and paging.",
+         "language": "Rust",
+         "at": "https://github.com/sharkdp/bat/blob/61398f0338a76f4d0295ef0abe0b326b514322a9/src/bin/bat/main.rs"
+        },
+        {
+         "repo": "koalaman/shellcheck",
+         "does": "Static analysis linter that warns about bugs in bash and sh scripts.",
+         "language": "Haskell",
+         "at": "https://github.com/koalaman/shellcheck/blob/d41442190ed339cf4b10d13fd3adf65e87c94bd1/shellcheck.hs"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "file_locks_atomic",
+     "central_in": [
+      12.1,
+      10.2,
+      14.1
+     ],
+     "share": [
+      4.3,
+      3.6,
+      5.1
+     ],
+     "code_per_system": [
+      13.2,
+      11.2,
+      15.2
+     ],
+     "projects": 125,
+     "leaves": [
+      {
+       "approach": "own_platform_layer",
+       "count": 60,
+       "examples": [
+        {
+         "repo": "rclone/rclone",
+         "does": "Command-line tool syncing files with many cloud storage providers.",
+         "language": "Go",
+         "at": "https://github.com/rclone/rclone/blob/8c7410122f23cd2f6e4681e5b5a3891a264b9b0a/cmd/bisync/lockfile.go"
+        },
+        {
+         "repo": "alibaba/open-code-review",
+         "does": "AI code review CLI reading Git diffs via LLM agent.",
+         "language": "Go",
+         "at": "https://github.com/alibaba/open-code-review/blob/a5f10efa1469f3e59fde8b6326e674a8eafb448c/internal/session/lock_windows.go"
+        }
+       ]
+      },
+      {
+       "approach": "portable_language",
+       "count": 31,
+       "examples": [
+        {
+         "repo": "danielmiessler/Fabric",
+         "does": "Open-source framework running AI prompt patterns from the command line.",
+         "language": "Go",
+         "at": "https://github.com/danielmiessler/Fabric/blob/eb7dcd30504aefedbfecf35f5f4cd086cf3c7c1c/internal/plugins/db/fsdb/env_lock_windows.go"
+        },
+        {
+         "repo": "Gentleman-Programming/engram",
+         "does": "Persistent memory for AI coding agents, as a single Go binary.",
+         "language": "Go",
+         "at": "https://github.com/Gentleman-Programming/engram/blob/fa4ed0b318abaa13d8002f292297a6e31da1d6ed/internal/identityfile/publish_windows.go"
+        }
+       ]
+      },
+      {
+       "approach": "managed_runtime",
+       "count": 23,
+       "examples": [
+        {
+         "repo": "django/django",
+         "does": "High-level Python web framework for rapid, pragmatic app development.",
+         "language": "Python",
+         "at": "https://github.com/django/django/blob/bb4be85f88aa6535bcebf2cf2f7ea5661d8b45b5/django/core/files/locks.py"
+        },
+        {
+         "repo": "eosphoros-ai/DB-GPT",
+         "does": "Open-source framework for controlled data agents, queries, and analytical reports.",
+         "language": "Python",
+         "at": "https://github.com/eosphoros-ai/DB-GPT/blob/d410e2ee0b065b05cb33d7a5f3655311d0af8a80/packages/dbgpt-serve/src/dbgpt_serve/plugins/installer.py"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "file_watching",
+     "central_in": [
+      6.9,
+      5.4,
+      8.4
+     ],
+     "share": [
+      2.6,
+      2.0,
+      3.2
+     ],
+     "code_per_system": [
+      3.3,
+      2.2,
+      4.5
+     ],
+     "projects": 71,
+     "leaves": [
+      {
+       "approach": "portable_language",
+       "count": 30,
+       "examples": [
+        {
+         "repo": "biomejs/biome",
+         "does": "Rust toolchain that formats and lints web projects via CLI and LSP.",
+         "language": "Rust",
+         "at": "https://github.com/biomejs/biome/blob/fe187124fb362f8e52a74609199a9f3b736f55ec/crates/biome_cli/src/runner/impls/watchers/default.rs"
+        },
+        {
+         "repo": "web-infra-dev/rspack",
+         "does": "Rust-based web bundler with a webpack-compatible API and fast builds.",
+         "language": "Rust",
+         "at": "https://github.com/web-infra-dev/rspack/blob/c0e5477177f761d77cec1c024ac91ae5eab14d6d/crates/rspack_watcher/src/event_source/mod.rs"
+        }
+       ]
+      },
+      {
+       "approach": "own_platform_layer",
+       "count": 20,
+       "examples": [
+        {
+         "repo": "meta/watchman",
+         "does": "Watches files and reports or triggers actions when they change.",
+         "language": "C++",
+         "at": "https://github.com/meta/watchman/blob/998968ac8c6dc7fcbafa1d08abdce15bf9469f2f/watchman/Errors.cpp"
+        },
+        {
+         "repo": "fsnotify/fsnotify",
+         "does": "Go library for cross-platform filesystem change notifications on major OSes.",
+         "language": "Go",
+         "at": "https://github.com/fsnotify/fsnotify/blob/20b1e15ef3c70caeb37ea2bd184f48ef8382669e/shared.go"
+        }
+       ]
+      },
+      {
+       "approach": "managed_runtime",
+       "count": 10,
+       "examples": [
+        {
+         "repo": "ag2ai/ag2",
+         "does": "Open-source framework for building and orchestrating AI agents.",
+         "language": "Python",
+         "at": "https://github.com/ag2ai/ag2/blob/fc0150140989d588ad80df0a8c40fe8f5d46cbae/ag2/knowledge/disk.py"
+        },
+        {
+         "repo": "gradle/gradle",
+         "does": "Build automation tool for Java, Kotlin, and other languages.",
+         "language": "Groovy",
+         "at": "https://github.com/gradle/gradle/blob/f75148de31d34246622a30aa0475f2e57d4bb047/platforms/core-execution/file-watching/src/main/java/org/gradle/internal/watch/vfs/impl/WatchingVirtualFileSys"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "filesystem_semantics",
+     "central_in": [
+      0.4,
+      0.1,
+      0.8
+     ],
+     "share": [
+      0.2,
+      0.0,
+      0.5
+     ],
+     "code_per_system": null,
+     "projects": 4,
+     "leaves": [
+      {
+       "approach": "portable_language",
+       "count": 4,
+       "examples": [
+        {
+         "repo": "s3fs-fuse/s3fs-fuse",
+         "does": "FUSE filesystem that mounts S3 buckets as local directories.",
+         "language": "C++",
+         "at": "https://github.com/s3fs-fuse/s3fs-fuse"
+        },
+        {
+         "repo": "hacdias/webdav",
+         "does": "Standalone WebDAV file server with per-system binaries and Windows name handling.",
+         "language": "Go",
+         "at": "https://github.com/hacdias/webdav"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "family": "Screen, sound and input",
+   "share": [
+    21.9,
+    20.1,
+    23.8
+   ],
+   "kinds": [
+    {
+     "kind": "windowing_ui",
+     "central_in": [
+      22.2,
+      19.7,
+      24.7
+     ],
+     "share": [
+      8.2,
+      7.2,
+      9.2
+     ],
+     "code_per_system": [
+      10.7,
+      8.7,
+      12.9
+     ],
+     "projects": 229,
+     "leaves": [
+      {
+       "approach": "own_platform_layer",
+       "count": 78,
+       "examples": [
+        {
+         "repo": "WerWolv/ImHex",
+         "does": "Cross-platform hex editor for reverse engineering and binary analysis.",
+         "language": "C++",
+         "at": "https://github.com/WerWolv/ImHex/blob/d07e366506766f095d0313b354ee2645e8c9dd53/lib/libimhex/source/helpers/utils_macos.m"
+        },
+        {
+         "repo": "zen-browser/desktop",
+         "does": "Firefox-based desktop web browser focused on productivity features.",
+         "language": "C++",
+         "at": "https://github.com/zen-browser/desktop/blob/05e2b84a651c98e16c7e5d574d32bd69c0efd009/src/zen/zen.globals.mjs"
+        }
+       ]
+      },
+      {
+       "approach": "ui_toolkit",
+       "count": 72,
+       "examples": [
+        {
+         "repo": "flutter/flutter",
+         "does": "Cross-platform SDK for building native-compiled UI apps from one codebase.",
+         "language": "Dart",
+         "at": "https://github.com/flutter/flutter/blob/5aa48fd726ce3346f0c1b7ea39c3310686520116/examples/platform_channel/macos/Runner/MainFlutterWindow.swift"
+        },
+        {
+         "repo": "storytold/photocraft",
+         "does": "Open-source clean-room Photoshop alternative, native Rust photo editor.",
+         "language": "Rust",
+         "at": "https://github.com/storytold/photocraft/blob/27daf5bb780c61197d7b8896650b0762cba1c742/apps/photocraft-web/src/web.rs"
+        }
+       ]
+      },
+      {
+       "approach": "web_shell",
+       "count": 52,
+       "examples": [
+        {
+         "repo": "Kong/insomnia",
+         "does": "Cross-platform API client for REST, GraphQL, WebSocket and gRPC.",
+         "language": "TypeScript",
+         "at": "https://github.com/Kong/insomnia/blob/8278e2f0a0e4973ad3ae0011dfc51ab17a4aa16d/packages/insomnia/send-request/electron/index.js"
+        },
+        {
+         "repo": "qishibo/AnotherRedisDesktopManager",
+         "does": "Cross-platform GUI client for managing Redis databases and keys.",
+         "language": "JavaScript",
+         "at": "https://github.com/qishibo/AnotherRedisDesktopManager/blob/0fcf34277606a2bd52df679ae2f0521e7e0cc208/pack/electron/electron-main.js"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "terminal",
+     "central_in": [
+      10.1,
+      8.3,
+      11.9
+     ],
+     "share": [
+      4.0,
+      3.2,
+      4.8
+     ],
+     "code_per_system": [
+      7.4,
+      6.0,
+      8.9
+     ],
+     "projects": 104,
+     "leaves": [
+      {
+       "approach": "own_platform_layer",
+       "count": 48,
+       "examples": [
+        {
+         "repo": "earendil-works/pi",
+         "does": "Extensible AI coding agent harness with TUI, CLI and SDK.",
+         "language": "TypeScript",
+         "at": "https://github.com/earendil-works/pi/blob/a8cc6173457056878a47b6d2a4119aebb3d639c8/packages/chord/src/node/tui/launcher.ts"
+        },
+        {
+         "repo": "neovim/neovim",
+         "does": "Refactored Vim-based text editor with embeddable API and terminal emulator.",
+         "language": "Vim Script",
+         "at": "https://github.com/neovim/neovim/blob/a6fac94765ed5fa6b8aa4a59a6e75dae969abd0a/src/xxd/xxd.c"
+        }
+       ]
+      },
+      {
+       "approach": "portable_language",
+       "count": 28,
+       "examples": [
+        {
+         "repo": "jqlang/jq",
+         "does": "Command-line JSON processor for slicing, filtering, and transforming data.",
+         "language": "C",
+         "at": "https://github.com/jqlang/jq/blob/5971d496f989aaa88538b61db498e9b4790fe1d2/src/main.c"
+        },
+        {
+         "repo": "gitui-org/gitui",
+         "does": "Terminal interface for git to stage, commit and browse repositories.",
+         "language": "Rust",
+         "at": "https://github.com/gitui-org/gitui/blob/d7214eccb3cac52ce3f8d9ca18f218671821eeee/src/gitui.rs"
+        }
+       ]
+      },
+      {
+       "approach": "managed_runtime",
+       "count": 20,
+       "examples": [
+        {
+         "repo": "httpie/cli",
+         "does": "Command-line HTTP client with colored output, sessions and downloads.",
+         "language": "Python",
+         "at": "https://github.com/httpie/cli/blob/5b604c37c6c67e18e7c3e9aee6c88a8c22b98345/httpie/context.py"
+        },
+        {
+         "repo": "ipython/ipython",
+         "does": "Interactive Python shell and computing environment with a rich terminal interface.",
+         "language": "Python",
+         "at": "https://github.com/ipython/ipython/blob/667da8b0d54dc92a37e1a868350851f9bb6c4ed8/conftest.py"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "clipboard_tray_notify",
+     "central_in": [
+      7.4,
+      5.8,
+      9.1
+     ],
+     "share": [
+      2.6,
+      2.0,
+      3.1
+     ],
+     "code_per_system": [
+      7.1,
+      5.7,
+      8.6
+     ],
+     "projects": 76,
+     "leaves": [
+      {
+       "approach": "own_platform_layer",
+       "count": 21,
+       "examples": [
+        {
+         "repo": "firebase/flutterfire",
+         "does": "Firebase plugins for Flutter apps across mobile, web and desktop.",
+         "language": "Dart",
+         "at": "https://github.com/firebase/flutterfire/blob/1964f136b0a712a751c4a546d6355443d46d919c/packages/firebase_messaging/firebase_messaging/ios/firebase_messaging/Sources/firebase_messaging/include/FLTFi"
+        },
+        {
+         "repo": "guohuiyuan/go-music-dl",
+         "does": "Multi-platform music search and download tool with CLI, web, desktop.",
+         "language": "Go",
+         "at": "https://github.com/guohuiyuan/go-music-dl/blob/c82c5f82bd6bbc05bcaa8e6f90e828177457121f/desktop_go/tray_windows.go"
+        }
+       ]
+      },
+      {
+       "approach": "web_shell",
+       "count": 21,
+       "examples": [
+        {
+         "repo": "Splode/pomotroid",
+         "does": "Pomodoro timer desktop app with statistics and themes.",
+         "language": "Rust",
+         "at": "https://github.com/Splode/pomotroid/blob/dda06e6bf412bebe5ef8668a4357c52d974dc874/src-tauri/src/notifications/mod.rs"
+        },
+        {
+         "repo": "docmirror/dev-sidecar",
+         "does": "Local HTTPS proxy speeding up GitHub and dev site access.",
+         "language": "Vue",
+         "at": "https://github.com/docmirror/dev-sidecar/blob/052a695e580fd15beba179a390be421bafb85e25/packages/gui/src/background.js"
+        }
+       ]
+      },
+      {
+       "approach": "ui_toolkit",
+       "count": 17,
+       "examples": [
+        {
+         "repo": "flet-dev/flet",
+         "does": "Python framework building cross-platform apps over Flutter UI",
+         "language": "Python",
+         "at": "https://github.com/flet-dev/flet/blob/b9e9fb90804a8349b076ba0d90bdd184d1530a1d/sdk/python/templates/build/{{cookiecutter.out_dir}}/ios/Runner/AppDelegate.swift"
+        },
+        {
+         "repo": "dail8859/NotepadNext",
+         "does": "Cross-platform Notepad++ reimplementation text editor built on Qt.",
+         "language": "C++",
+         "at": "https://github.com/dail8859/NotepadNext/blob/594670bc397a7319cded5e95114105576b095af3/src/dialogs/FindReplaceDialog.cpp"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "gpu_graphics",
+     "central_in": [
+      6.6,
+      5.0,
+      8.0
+     ],
+     "share": [
+      2.4,
+      1.9,
+      3.0
+     ],
+     "code_per_system": [
+      4.3,
+      3.0,
+      5.5
+     ],
+     "projects": 68,
+     "leaves": [
+      {
+       "approach": "own_platform_layer",
+       "count": 48,
+       "examples": [
+        {
+         "repo": "huggingface/candle",
+         "does": "Minimalist Rust ML framework with CPU and GPU tensor support.",
+         "language": "Rust",
+         "at": "https://github.com/huggingface/candle/blob/e3e84bdddd7166561f862054a54a82fa49bde1b8/candle-metal-kernels/src/metal/device.rs"
+        },
+        {
+         "repo": "cocos2d/cocos2d-x",
+         "does": "Cross-platform C++ 2D game framework for mobile and desktop.",
+         "language": "C++",
+         "at": "https://github.com/cocos2d/cocos2d-x/blob/7a5282a301a13e467bdcc3466d3cd3883862aadf/cocos/editor-support/spine/v3/SkeletonTwoColorBatch.cpp"
+        }
+       ]
+      },
+      {
+       "approach": "ui_toolkit",
+       "count": 10,
+       "examples": [
+        {
+         "repo": "moonlight-stream/moonlight-qt",
+         "does": "Qt client that streams PC games from NVIDIA GameStream and Sunshine hosts.",
+         "language": "C++",
+         "at": "https://github.com/moonlight-stream/moonlight-qt/blob/552bc3b59a2c9afd863a13d564da19d5f2827192/app/wm.cpp"
+        },
+        {
+         "repo": "gyroflow/gyroflow",
+         "does": "Desktop app stabilizing video using gyroscope motion data, GPU-accelerated.",
+         "language": "Rust",
+         "at": "https://github.com/gyroflow/gyroflow/blob/0534e6aa909246e1d36069886085db9811af0dc9/src/gyroflow.rs"
+        }
+       ]
+      },
+      {
+       "approach": "managed_runtime",
+       "count": 4,
+       "examples": [
+        {
+         "repo": "gephi/gephi",
+         "does": "Desktop platform for visualizing and manipulating large graphs interactively.",
+         "language": "Java",
+         "at": "https://github.com/gephi/gephi/blob/59ff48b3bdf87756ad1e716cebd7ae4db4d2e5f9/modules/VisualizationEngine/src/main/java/jogamp/text/util/AbstractQuadPipeline.java"
+        },
+        {
+         "repo": "graphdeco-inria/gaussian-splatting",
+         "does": "Reference implementation of real-time 3D Gaussian splatting radiance field rendering.",
+         "language": "Python",
+         "at": "https://github.com/graphdeco-inria/gaussian-splatting"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "webview",
+     "central_in": [
+      5.4,
+      4.1,
+      6.9
+     ],
+     "share": [
+      2.0,
+      1.5,
+      2.5
+     ],
+     "code_per_system": [
+      4.2,
+      3.0,
+      5.5
+     ],
+     "projects": 56,
+     "leaves": [
+      {
+       "approach": "web_shell",
+       "count": 37,
+       "examples": [
+        {
+         "repo": "farion1231/cc-switch",
+         "does": "Desktop manager switching API providers and configs for many AI coding tools.",
+         "language": "Rust",
+         "at": "https://github.com/farion1231/cc-switch/blob/2773c2fee01245384f3eafdd8cf0339f2baf7248/src/lib/platform.ts"
+        },
+        {
+         "repo": "Stirling-Tools/Stirling-PDF",
+         "does": "Open-source PDF editor with desktop, browser and self-hosted server.",
+         "language": "TypeScript",
+         "at": "https://github.com/Stirling-Tools/Stirling-PDF/blob/0d61fc372087f659eccd67e75ebbabaac71dabbd/frontend/src-tauri/src/commands/platform.rs"
+        }
+       ]
+      },
+      {
+       "approach": "own_platform_layer",
+       "count": 9,
+       "examples": [
+        {
+         "repo": "tauri-apps/wry",
+         "does": "Renders web content in native webviews across desktop and mobile.",
+         "language": "Rust",
+         "at": "https://github.com/tauri-apps/wry/blob/135609ef42eaa1a8b4a68805447625215b09231a/examples/custom_protocol.rs"
+        },
+        {
+         "repo": "earendil-works/pi",
+         "does": "Extensible AI coding agent harness with TUI, CLI and SDK.",
+         "language": "TypeScript",
+         "at": "https://github.com/earendil-works/pi/blob/a8cc6173457056878a47b6d2a4119aebb3d639c8/apps/roam-mac/PiKit/Sources/Page/WebViewDrags.swift"
+        }
+       ]
+      },
+      {
+       "approach": "ui_toolkit",
+       "count": 6,
+       "examples": [
+        {
+         "repo": "LibationOrg/Libation",
+         "does": "Downloads and removes DRM from your Audible audiobooks, cross-platform.",
+         "language": "C#",
+         "at": "https://github.com/LibationOrg/Libation/blob/9c2ac1e602b93d35f3618b89bfec5b81eb84ea26/Source/LibationAvalonia/Dialogs/Login/AvaloniaLoginChoiceEager.cs"
+        },
+        {
+         "repo": "flutter/packages",
+         "does": "Flutter team's first-party plugins covering platform APIs across mobile and desktop.",
+         "language": "Dart",
+         "at": "https://github.com/flutter/packages/blob/fb89bf6ddd659268cbf695c7f1bd31e5e30ea360/packages/webview_flutter/webview_flutter_wkwebview/lib/src/legacy/wkwebview_cookie_manager.dart"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "audio_video",
+     "central_in": [
+      4.1,
+      2.9,
+      5.2
+     ],
+     "share": [
+      1.4,
+      1.0,
+      1.9
+     ],
+     "code_per_system": [
+      3.1,
+      2.1,
+      4.3
+     ],
+     "projects": 42,
+     "leaves": [
+      {
+       "approach": "own_platform_layer",
+       "count": 24,
+       "examples": [
+        {
+         "repo": "bilibili/ijkplayer",
+         "does": "Android and iOS video player built on FFmpeg with hardware decoding.",
+         "language": "C",
+         "at": "https://github.com/bilibili/ijkplayer/blob/30eb9441945da795079492041a791c121d2b8206/ijkmedia/ijkplayer/ijkavformat/ijklivehook.c"
+        },
+        {
+         "repo": "w-okada/voice-changer",
+         "does": "Realtime voice changer converting microphone audio via custom inference engine.",
+         "language": "Rust",
+         "at": "https://github.com/w-okada/voice-changer/blob/1ba5535af641c67eb415a3cbcccd2536be63def5/src/apps/server-core/src/device.rs"
+        }
+       ]
+      },
+      {
+       "approach": "ui_toolkit",
+       "count": 8,
+       "examples": [
+        {
+         "repo": "LMMS/lmms",
+         "does": "Cross-platform digital audio workstation for music composition and mixing",
+         "language": "C++",
+         "at": "https://github.com/LMMS/lmms/blob/1fe6e87832bfc8fd207c6442345515dd048bb7ca/include/LadspaManager.h"
+        },
+        {
+         "repo": "Xanerix/guoapp",
+         "does": "Flutter app for watching films and series on many devices.",
+         "language": "Dart",
+         "at": "https://github.com/Xanerix/guoapp/blob/a82a327b604cb68e9b80ef14aa0c04c3a447ec06/ios/Runner/AppDelegate.swift"
+        }
+       ]
+      },
+      {
+       "approach": "shared_core_native_shells",
+       "count": 4,
+       "examples": [
+        {
+         "repo": "HandBrake/HandBrake",
+         "does": "Transcodes video files into MP4, MKV, WebM for devices.",
+         "language": "C",
+         "at": "https://github.com/HandBrake/HandBrake/blob/819ecf2331b2907273332a6d1eda68552c4bb199/libhb/scan.c"
+        },
+        {
+         "repo": "k2-fsa/sherpa-onnx",
+         "does": "Offline speech recognition, TTS and audio tools on many platforms.",
+         "language": "C++",
+         "at": "https://github.com/k2-fsa/sherpa-onnx/blob/ad851e937bf70b2f8fa6eb6d94aa52c1989d86e4/ios-swift/SherpaOnnxAsr/SherpaOnnxAsr/ViewController.swift"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "input_devices",
+     "central_in": [
+      3.8,
+      2.6,
+      4.9
+     ],
+     "share": [
+      1.3,
+      0.9,
+      1.8
+     ],
+     "code_per_system": [
+      4.5,
+      3.3,
+      5.7
+     ],
+     "projects": 39,
+     "leaves": [
+      {
+       "approach": "own_platform_layer",
+       "count": 19,
+       "examples": [
+        {
+         "repo": "espanso/espanso",
+         "does": "Cross-platform text expander that replaces typed keywords system-wide.",
+         "language": "Rust",
+         "at": "https://github.com/espanso/espanso/blob/67c06647ed818779f23c2e68c2a91db2b9acf9a4/espanso-inject/build.rs"
+        },
+        {
+         "repo": "go-vgo/robotgo",
+         "does": "Go library automating mouse, keyboard, screen and windows across desktops.",
+         "language": "Go",
+         "at": "https://github.com/go-vgo/robotgo/blob/5b29aa8af18be44f1d64dfe3ee8265fb535b7ac7/libei/keymap.go"
+        }
+       ]
+      },
+      {
+       "approach": "web_shell",
+       "count": 11,
+       "examples": [
+        {
+         "repo": "iflytek/astron-rpa",
+         "does": "Low-code desktop RPA suite automating Windows and Linux apps and web pages.",
+         "language": "Python",
+         "at": "https://github.com/iflytek/astron-rpa/blob/21737748bf00f9807b31efb8da8e2e112a539fce/engine/servers/astronverse-picker/src/astronverse/picker/core/block_overlay.py"
+        },
+        {
+         "repo": "pear-devs/pear-desktop",
+         "does": "Desktop music player wrapper for YouTube Music with plugins.",
+         "language": "TypeScript",
+         "at": "https://github.com/pear-devs/pear-desktop/blob/95f62878aca9852ac80b03c9a1f0ddc94dd2d532/src/plugins/shortcuts/main.ts"
+        }
+       ]
+      },
+      {
+       "approach": "ui_toolkit",
+       "count": 5,
+       "examples": [
+        {
+         "repo": "rustdesk/rustdesk",
+         "does": "Self-hosted remote desktop app, a TeamViewer alternative.",
+         "language": "Rust",
+         "at": "https://github.com/rustdesk/rustdesk/blob/024d2def16a17e120197edcfcf7d0a4df330b253/Cargo.toml"
+        },
+        {
+         "repo": "diasurgical/DevilutionX",
+         "does": "Diablo port with engine fixes, running on modern operating systems.",
+         "language": "C++",
+         "at": "https://github.com/diasurgical/DevilutionX/blob/9c2c9388771be059df9e2ffd4c8fae636cd26199/Source/utils/display.cpp"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "family": "Talking to other programs",
+   "share": [
+    7.9,
+    6.8,
+    9.1
+   ],
+   "kinds": [
+    {
+     "kind": "local_ipc",
+     "central_in": [
+      8.8,
+      7.2,
+      10.6
+     ],
+     "share": [
+      3.1,
+      2.5,
+      3.7
+     ],
+     "code_per_system": [
+      9.8,
+      7.9,
+      11.4
+     ],
+     "projects": 91,
+     "leaves": [
+      {
+       "approach": "own_platform_layer",
+       "count": 44,
+       "examples": [
+        {
+         "repo": "LadybirdBrowser/ladybird",
+         "does": "Independent web browser with a custom engine, multi-process architecture.",
+         "language": "Rust",
+         "at": "https://github.com/LadybirdBrowser/ladybird/blob/64a8055081611a6995b566e4e467b2ac6c5ed9e7/Libraries/LibIPC/Rust/src/transport_socket.rs"
+        },
+        {
+         "repo": "docker/compose",
+         "does": "Runs multi-container Docker applications from a Compose file definition.",
+         "language": "Go",
+         "at": "https://github.com/docker/compose/blob/051fa5e1c71ba3e3e97d99b890c2620ef40b4f0c/internal/memnet/conn_windows.go"
+        }
+       ]
+      },
+      {
+       "approach": "portable_language",
+       "count": 20,
+       "examples": [
+        {
+         "repo": "foundry-rs/foundry",
+         "does": "Ethereum toolkit for compiling, testing and deploying smart contracts.",
+         "language": "Rust",
+         "at": "https://github.com/foundry-rs/foundry/blob/4991e9abf2892e9a3f33222a7312dede79b07b3a/crates/anvil/src/config.rs"
+        },
+        {
+         "repo": "vi/websocat",
+         "does": "Command-line WebSocket client and server, like netcat for ws://.",
+         "language": "Rust",
+         "at": "https://github.com/vi/websocat/blob/c8d9185087cf6b607633147912bb2ccdc103b4b7/src/unix_seqpacket_peer.rs"
+        }
+       ]
+      },
+      {
+       "approach": "managed_runtime",
+       "count": 13,
+       "examples": [
+        {
+         "repo": "python-websockets/websockets",
+         "does": "Builds WebSocket servers and clients in Python with optional compiled speedups.",
+         "language": "Python",
+         "at": "https://github.com/python-websockets/websockets/blob/52b100c233e58fd063a744d3eb0ad642ed2c10cc/src/websockets/utils.py"
+        },
+        {
+         "repo": "ApeWorX/web3.py",
+         "does": "Python library for interacting with Ethereum blockchains and smart contracts.",
+         "language": "Python",
+         "at": "https://github.com/ApeWorX/web3.py/blob/507d31eb1ebf579a6f6866b563adfd5557d81e83/scripts/generate_fixtures/common.py"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "sockets_event_loop",
+     "central_in": [
+      7.8,
+      6.3,
+      9.5
+     ],
+     "share": [
+      2.9,
+      2.3,
+      3.6
+     ],
+     "code_per_system": [
+      6.3,
+      4.7,
+      7.8
+     ],
+     "projects": 81,
+     "leaves": [
+      {
+       "approach": "own_platform_layer",
+       "count": 54,
+       "examples": [
+        {
+         "repo": "redis/redis",
+         "does": "In-memory data structure server, cache, and message broker.",
+         "language": "C",
+         "at": "https://github.com/redis/redis/blob/a4bb3543834eb6a0625fb77f182d424a7a05c1c0/src/ae_kqueue.c"
+        },
+        {
+         "repo": "netty/netty",
+         "does": "Event-driven asynchronous framework for high-performance network servers and clients.",
+         "language": "Java",
+         "at": "https://github.com/netty/netty/blob/a55ec9572cf16652d382f2c64ca797534c0571d9/transport-classes-kqueue/src/main/java/io/netty/channel/kqueue/AbstractKQueueChannel.java"
+        }
+       ]
+      },
+      {
+       "approach": "portable_language",
+       "count": 27,
+       "examples": [
+        {
+         "repo": "ekzhang/bore",
+         "does": "Exposes local TCP ports through a remote server, bypassing NAT.",
+         "language": "Rust",
+         "at": "https://github.com/ekzhang/bore/blob/00a735a89917642df62d84336a90d9476fa175b5/src/server.rs"
+        },
+        {
+         "repo": "shadowsocks/shadowsocks-rust",
+         "does": "Rust implementation of the shadowsocks proxy client and server.",
+         "language": "Rust",
+         "at": "https://github.com/shadowsocks/shadowsocks-rust/blob/5ba1f03a5fc2b5a3d9923322896c0fba3278ff74/crates/shadowsocks-service/src/local/socks/client/socks5/udp_client.rs"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "http_tls",
+     "central_in": [
+      4.6,
+      3.4,
+      6.0
+     ],
+     "share": [
+      1.9,
+      1.4,
+      2.5
+     ],
+     "code_per_system": [
+      1.9,
+      1.2,
+      2.7
+     ],
+     "projects": 48,
+     "leaves": [
+      {
+       "approach": "portable_language",
+       "count": 20,
+       "examples": [
+        {
+         "repo": "ogham/dog",
+         "does": "Command-line DNS client supporting DNS-over-TLS and DNS-over-HTTPS.",
+         "language": "Rust",
+         "at": "https://github.com/ogham/dog/blob/721440b12ef01a812abe5dc6ced69af6e221fad5/dns-transport/src/tls_stream.rs"
+        },
+        {
+         "repo": "serenity-rs/serenity",
+         "does": "Rust library for building Discord bots and clients via the Discord API.",
+         "language": "Rust",
+         "at": "https://github.com/serenity-rs/serenity/blob/215142c17fc1d95f0d590a574717cfbbfe2c0ac1/examples/e15_simple_dashboard/src/main.rs"
+        }
+       ]
+      },
+      {
+       "approach": "own_platform_layer",
+       "count": 16,
+       "examples": [
+        {
+         "repo": "curl/curl",
+         "does": "Command-line tool and C library for transferring data via URLs.",
+         "language": "C",
+         "at": "https://github.com/curl/curl/blob/c31fa548b72deb3c14ad1cdbca149f1a242063f2/include/curl/header.h"
+        },
+        {
+         "repo": "aria2/aria2",
+         "does": "Command-line multi-protocol download utility for HTTP, FTP, SFTP, BitTorrent, Metalink.",
+         "language": "C++",
+         "at": "https://github.com/aria2/aria2/blob/9e7273583f83e881e3ec067b523ba88724088d2f/src/WinTLSContext.cc"
+        }
+       ]
+      },
+      {
+       "approach": "managed_runtime",
+       "count": 4,
+       "examples": [
+        {
+         "repo": "eclipse-vertx/vert.x",
+         "does": "Reactive toolkit for JVM apps with HTTP, TCP, and file access.",
+         "language": "Java",
+         "at": "https://github.com/eclipse-vertx/vert.x/blob/78be7bcc6f9de327b7507fa7cb4b68702af957ab/vertx-core/src/main/generated/io/vertx/core/net/SSLOptionsConverter.java"
+        },
+        {
+         "repo": "lexiforest/curl_cffi",
+         "does": "Python HTTP client that impersonates browser TLS and HTTP/2 fingerprints.",
+         "language": "Python",
+         "at": "https://github.com/lexiforest/curl_cffi/blob/018b619dd2e34fcb574ac904e3d2b81084cbf1c9/ffi/shim.h"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "family": "Libraries, memory and threads",
+   "share": [
+    15.6,
+    14.0,
+    17.2
+   ],
+   "kinds": [
+    {
+     "kind": "dynamic_libraries",
+     "central_in": [
+      19.7,
+      17.2,
+      22.1
+     ],
+     "share": [
+      7.1,
+      6.2,
+      8.1
+     ],
+     "code_per_system": [
+      22.6,
+      20.1,
+      24.9
+     ],
+     "projects": 203,
+     "leaves": [
+      {
+       "approach": "own_platform_layer",
+       "count": 128,
+       "examples": [
+        {
+         "repo": "pytorch/pytorch",
+         "does": "Tensor library and deep learning framework with GPU acceleration and autograd.",
+         "language": "Python",
+         "at": "https://github.com/pytorch/pytorch/blob/16bfae68f42f2b2b0599e64ae79126319f5f5b82/aten/src/ATen/nnapi/nnapi_wrapper.cpp"
+        },
+        {
+         "repo": "opencv/opencv",
+         "does": "Computer vision and image processing library in C++.",
+         "language": "C++",
+         "at": "https://github.com/opencv/opencv/blob/400205aeae4763a0a93a9f5ed947cd2e54fc3a39/modules/core/include/opencv2/core/utils/plugin_loader.private.hpp"
+        }
+       ]
+      },
+      {
+       "approach": "ui_toolkit",
+       "count": 36,
+       "examples": [
+        {
+         "repo": "sqlitebrowser/sqlitebrowser",
+         "does": "Qt desktop GUI for browsing and editing SQLite databases.",
+         "language": "C++",
+         "at": "https://github.com/sqlitebrowser/sqlitebrowser/blob/fabe566421f46e9f1923d03436b0482a5f08c138/src/PreferencesDialog.cpp"
+        },
+        {
+         "repo": "open-ani/animeko",
+         "does": "Anime tracking and streaming app with danmaku and BitTorrent, multiplatform.",
+         "language": "Kotlin",
+         "at": "https://github.com/open-ani/animeko/blob/9f0955fd118e224489b62a11e1f470b0df52c76a/torrent/anitorrent/src/jvmMain/kotlin/AnitorrentLibraryLoader.kt"
+        }
+       ]
+      },
+      {
+       "approach": "portable_language",
+       "count": 16,
+       "examples": [
+        {
+         "repo": "pgdogdev/pgdog",
+         "does": "PostgreSQL connection pooler, load balancer and sharding proxy.",
+         "language": "Rust",
+         "at": "https://github.com/pgdogdev/pgdog/blob/39e49fbbb4b45d62214bde2bcccc2a8858c89e65/pgdog/src/plugin/mod.rs"
+        },
+        {
+         "repo": "run-llama/liteparse",
+         "does": "Fast local PDF parser extracting spatial text with bounding boxes.",
+         "language": "Rust",
+         "at": "https://github.com/run-llama/liteparse/blob/b8ba3d32c2667b0638b46a5ff95480adacd405fd/crates/liteparse/src/ocr/ocria/mod.rs"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "threads_sync",
+     "central_in": [
+      11.6,
+      9.7,
+      13.6
+     ],
+     "share": [
+      4.3,
+      3.6,
+      5.0
+     ],
+     "code_per_system": [
+      10.2,
+      8.2,
+      11.9
+     ],
+     "projects": 120,
+     "leaves": [
+      {
+       "approach": "own_platform_layer",
+       "count": 84,
+       "examples": [
+        {
+         "repo": "meta/zstd",
+         "does": "Fast lossless compression library and command line tool for .zst files.",
+         "language": "C",
+         "at": "https://github.com/meta/zstd/blob/9943ea1f2693dc150750b9b90ab728544431091d/lib/common/threading.h"
+        },
+        {
+         "repo": "lightgbm-org/LightGBM",
+         "does": "Distributed gradient boosting framework for ranking and classification tasks.",
+         "language": "C++",
+         "at": "https://github.com/lightgbm-org/LightGBM/blob/cb69ca3e41bd68336eac76bc87e9a854455db515/include/LightGBM/utils/pipeline_reader.h"
+        }
+       ]
+      },
+      {
+       "approach": "portable_language",
+       "count": 25,
+       "examples": [
+        {
+         "repo": "openMVG/openMVG",
+         "does": "C++ library for structure from motion and multiple view geometry.",
+         "language": "C++",
+         "at": "https://github.com/openMVG/openMVG/blob/64508e39032b9edba649c20e6065b725b77317e9/src/nonFree/sift/vl/generic.c"
+        },
+        {
+         "repo": "rust-lang/futures-rs",
+         "does": "Foundational async traits and combinators for Rust futures.",
+         "language": "Rust",
+         "at": "https://github.com/rust-lang/futures-rs/blob/831a78e179bccc8792934550dc2797eec9c7d74b/futures-task/src/noop_waker.rs"
+        }
+       ]
+      },
+      {
+       "approach": "managed_runtime",
+       "count": 3,
+       "examples": [
+        {
+         "repo": "caronc/apprise",
+         "does": "Sends push notifications to many services through one unified API.",
+         "language": "Python",
+         "at": "https://github.com/caronc/apprise/blob/641555df726b569d318ce3b8c76244a4ccedaab1/apprise/apprise.py"
+        },
+        {
+         "repo": "livekit/agents",
+         "does": "Python framework for building realtime voice and video AI agents on servers.",
+         "language": "Python",
+         "at": "https://github.com/livekit/agents/blob/2a6620530d78f6a34411cb1831a788c22e37dc3c/livekit-plugins/livekit-blockguard/src/blockguard.c"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "virtual_memory",
+     "central_in": [
+      7.3,
+      5.7,
+      8.9
+     ],
+     "share": [
+      2.7,
+      2.1,
+      3.3
+     ],
+     "code_per_system": [
+      9.7,
+      7.9,
+      11.3
+     ],
+     "projects": 75,
+     "leaves": [
+      {
+       "approach": "own_platform_layer",
+       "count": 60,
+       "examples": [
+        {
+         "repo": "shadps4-emu/shadPS4",
+         "does": "PlayStation 4 emulator core, running games without a GUI.",
+         "language": "C++",
+         "at": "https://github.com/shadps4-emu/shadPS4/blob/620a7e1348746cca129265ced1e489e5c127bc5a/src/core/file_sys/devices/dmem_device.cpp"
+        },
+        {
+         "repo": "PCSX2/pcsx2",
+         "does": "PlayStation 2 emulator running PS2 games on desktop computers.",
+         "language": "C++",
+         "at": "https://github.com/PCSX2/pcsx2/blob/1a118cca3c5bded115e0427a6cd2a24da5d8d325/common/Perf.cpp"
+        }
+       ]
+      },
+      {
+       "approach": "portable_language",
+       "count": 9,
+       "examples": [
+        {
+         "repo": "bytedance/sonic",
+         "does": "JIT and SIMD accelerated JSON serialization and deserialization library for Go.",
+         "language": "Go",
+         "at": "https://github.com/bytedance/sonic/blob/c5d26496badb26bed65fb8cfefe9972cbeb06dc4/loader/mmap_windows.go"
+        },
+        {
+         "repo": "luau-lang/luau",
+         "does": "Fast, gradually typed, embeddable Lua-derived scripting language with a runtime.",
+         "language": "C++",
+         "at": "https://github.com/luau-lang/luau/blob/658989e5a686c2983fc47bbf28c20a4733aef232/Analysis/src/TypedAllocator.cpp"
+        }
+       ]
+      },
+      {
+       "approach": "managed_runtime",
+       "count": 5,
+       "examples": [
+        {
+         "repo": "google/guava",
+         "does": "Google's core Java libraries for collections, I/O, concurrency and more.",
+         "language": "Java",
+         "at": "https://github.com/google/guava/blob/8828ed0cfa6f7c2b396982d87648854f5e8fc7a1/guava/src/com/google/common/io/ByteStreams.java"
+        },
+        {
+         "repo": "gaogaotiantian/viztracer",
+         "does": "Traces and visualizes Python code execution for debugging and profiling.",
+         "language": "Python",
+         "at": "https://github.com/gaogaotiantian/viztracer/blob/2b4eb503caa4ed0718ca5c58301a5cf2a8ec87a8/src/viztracer/attach_process/add_code_to_python_process.py"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "toolchains_builds",
+     "central_in": [
+      2.0,
+      1.3,
+      2.9
+     ],
+     "share": [
+      1.4,
+      0.8,
+      2.1
+     ],
+     "code_per_system": null,
+     "projects": 21,
+     "leaves": [
+      {
+       "approach": "portable_language",
+       "count": 9,
+       "examples": [
+        {
+         "repo": "nlohmann/json",
+         "does": "Header-only C++ library for JSON and binary serialization.",
+         "language": "C++",
+         "at": "https://github.com/nlohmann/json"
+        },
+        {
+         "repo": "XIU2/CloudflareSpeedTest",
+         "does": "Tests Cloudflare IP latency and speed to find fastest IPs.",
+         "language": "Go",
+         "at": "https://github.com/XIU2/CloudflareSpeedTest"
+        }
+       ]
+      },
+      {
+       "approach": "own_platform_layer",
+       "count": 8,
+       "examples": [
+        {
+         "repo": "rust-lang/rust",
+         "does": "Rust compiler, standard library and documentation source repository.",
+         "language": "Rust",
+         "at": "https://github.com/rust-lang/rust"
+        },
+        {
+         "repo": "kaldi-asr/kaldi",
+         "does": "Speech recognition and speaker identification toolkit in C++",
+         "language": "Shell",
+         "at": "https://github.com/kaldi-asr/kaldi"
+        }
+       ]
+      },
+      {
+       "approach": "managed_runtime",
+       "count": 4,
+       "examples": [
+        {
+         "repo": "Qiskit/qiskit",
+         "does": "Python SDK with Rust core for quantum circuits, operators and primitives.",
+         "language": "Python",
+         "at": "https://github.com/Qiskit/qiskit"
+        },
+        {
+         "repo": "explosion/spaCy",
+         "does": "Industrial-strength NLP library for tokenization, tagging, parsing, entity recognition.",
+         "language": "Python",
+         "at": "https://github.com/explosion/spaCy"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "family": "The system itself",
+   "share": [
+    6.8,
+    5.8,
+    7.7
+   ],
+   "kinds": [
+    {
+     "kind": "system_info",
+     "central_in": [
+      8.3,
+      6.7,
+      10.1
+     ],
+     "share": [
+      3.0,
+      2.4,
+      3.7
+     ],
+     "code_per_system": [
+      16.8,
+      14.4,
+      19.0
+     ],
+     "projects": 86,
+     "leaves": [
+      {
+       "approach": "own_platform_layer",
+       "count": 42,
+       "examples": [
+        {
+         "repo": "zmap/zmap",
+         "does": "Fast stateless internet-wide network scanner for TCP, ICMP and DNS probes.",
+         "language": "C",
+         "at": "https://github.com/zmap/zmap/blob/cc98770120db25dc10b1361cc98e0aad2830f555/lib/aes128.c"
+        },
+        {
+         "repo": "oshi/oshi",
+         "does": "Cross-platform Java library reading OS, hardware, and process info.",
+         "language": "Java",
+         "at": "https://github.com/oshi/oshi/blob/7df97ab0043d78b08f99279e86076b31bd8a36b6/oshi-demo/src/main/java/oshi/demo/UserComInit.java"
+        }
+       ]
+      },
+      {
+       "approach": "portable_language",
+       "count": 22,
+       "examples": [
+        {
+         "repo": "projectdiscovery/nuclei",
+         "does": "Scans targets for vulnerabilities using YAML-defined templates.",
+         "language": "Go",
+         "at": "https://github.com/projectdiscovery/nuclei/blob/0051d02fc3976fefd301a8f1451115b521d9d3fc/pkg/fuzz/execute.go"
+        },
+        {
+         "repo": "elastic/beats",
+         "does": "Lightweight shippers collecting logs, metrics and network data into Elasticsearch.",
+         "language": "Go",
+         "at": "https://github.com/elastic/beats/blob/9673e4c6988ca1fe1a8bd6c2f15f941aef63f75a/pkg/systemmetrics/report/metrics_file_descriptors.go"
+        }
+       ]
+      },
+      {
+       "approach": "managed_runtime",
+       "count": 18,
+       "examples": [
+        {
+         "repo": "ultralytics/ultralytics",
+         "does": "Trains and runs YOLO models for detection, segmentation, pose, tracking.",
+         "language": "Python",
+         "at": "https://github.com/ultralytics/ultralytics/blob/78a806cae00dd0d28abe33389f1db0f0f06fe914/ultralytics/utils/checks.py"
+        },
+        {
+         "repo": "ruby-concurrency/concurrent-ruby",
+         "does": "Concurrency tools for Ruby: futures, promises, actors, thread pools.",
+         "language": "Ruby",
+         "at": "https://github.com/ruby-concurrency/concurrent-ruby/blob/aa5631378e1599236cc3c729511567831985d88d/lib/concurrent-ruby/concurrent/utility/processor_counter.rb"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "credentials",
+     "central_in": [
+      4.7,
+      3.6,
+      6.1
+     ],
+     "share": [
+      1.7,
+      1.2,
+      2.1
+     ],
+     "code_per_system": [
+      2.9,
+      1.9,
+      4.0
+     ],
+     "projects": 49,
+     "leaves": [
+      {
+       "approach": "web_shell",
+       "count": 21,
+       "examples": [
+        {
+         "repo": "t8y2/dbx",
+         "does": "Cross-platform database client for 100+ databases, with CLI and MCP",
+         "language": "Rust",
+         "at": "https://github.com/t8y2/dbx/blob/89ad4b76ddb1bbc60fdca867f94bb6316fdbfdb2/apps/desktop/src/i18n/index.ts"
+        },
+        {
+         "repo": "bitwarden/clients",
+         "does": "Password manager clients: web vault, browser extension, desktop and CLI.",
+         "language": "TypeScript",
+         "at": "https://github.com/bitwarden/clients/blob/c112c8624f73cd43474a517520fbe4533bc29c25/apps/browser/src/safari/safari/SafariWebExtensionHandler.swift"
+        }
+       ]
+      },
+      {
+       "approach": "own_platform_layer",
+       "count": 12,
+       "examples": [
+        {
+         "repo": "ComposioHQ/composio",
+         "does": "Integration layer for AI agents: toolkits, managed auth, sandboxed execution.",
+         "language": "TypeScript",
+         "at": "https://github.com/ComposioHQ/composio/blob/6ea400b8fea07a4c2d0d5fa0a26142d5eded975e/python/composio/core/models/keyring.py"
+        },
+        {
+         "repo": "moonD4rk/HackBrowserData",
+         "does": "Decrypts and exports passwords, cookies and history from many browsers.",
+         "language": "Go",
+         "at": "https://github.com/moonD4rk/HackBrowserData/blob/ff83af6bc16dc8584b1e693b085918c93c186d5e/internal/masterkey/retriever_linux.go"
+        }
+       ]
+      },
+      {
+       "approach": "portable_language",
+       "count": 7,
+       "examples": [
+        {
+         "repo": "larksuite/cli",
+         "does": "Command-line client for Lark/Feishu business apps, built for humans and AI agents.",
+         "language": "Go",
+         "at": "https://github.com/larksuite/cli/blob/7f640c3ba298099fe0234e110da1b8eab00b5d79/internal/keysigner/signer_keychain_darwin.go"
+        },
+        {
+         "repo": "sigstore/cosign",
+         "does": "Signs and verifies OCI containers and artifacts using Sigstore.",
+         "language": "Go",
+         "at": "https://github.com/sigstore/cosign/blob/f3f035b91096657a55e06b250a0c60218b92c76d/go.mod"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "sandbox_permissions",
+     "central_in": [
+      4.3,
+      3.1,
+      5.5
+     ],
+     "share": [
+      1.5,
+      1.1,
+      1.9
+     ],
+     "code_per_system": [
+      5.6,
+      4.5,
+      7.0
+     ],
+     "projects": 44,
+     "leaves": [
+      {
+       "approach": "own_platform_layer",
+       "count": 20,
+       "examples": [
+        {
+         "repo": "openinterpreter/openinterpreter",
+         "does": "Terminal coding agent running commands in native sandboxes on each OS.",
+         "language": "Rust",
+         "at": "https://github.com/openinterpreter/openinterpreter/blob/60fe0c1209337e5b38000907ee2ea8139923c303/codex-rs/deny.toml"
+        },
+        {
+         "repo": "NixOS/nix",
+         "does": "Purely functional package manager for reproducible, declarative software builds.",
+         "language": "C++",
+         "at": "https://github.com/NixOS/nix/blob/81cffc5dd1b55151731b6733de8f933012ed7ace/src/nix/run.cc"
+        }
+       ]
+      },
+      {
+       "approach": "web_shell",
+       "count": 11,
+       "examples": [
+        {
+         "repo": "deepseek-ai/deepseek-harness",
+         "does": "Plugin-based open-source AI agent harness with local web UI.",
+         "language": "TypeScript",
+         "at": "https://github.com/deepseek-ai/deepseek-harness/blob/e018ed8b99eca2bef24dcd5299146e4e9ab002c4/scripts/build-exe-for-ssh-helper.ts"
+        },
+        {
+         "repo": "HKUDS/DeepCode",
+         "does": "Open-source coding agent that edits code, runs tests, resumes tasks.",
+         "language": "Python",
+         "at": "https://github.com/HKUDS/DeepCode/blob/0040bed64e18c312343f8cf845ee2d70351193fc/core/harness/sandbox.py"
+        }
+       ]
+      },
+      {
+       "approach": "portable_language",
+       "count": 7,
+       "examples": [
+        {
+         "repo": "gvisor/gvisor",
+         "does": "Userspace application kernel that sandboxes containers behind a Linux-like interface.",
+         "language": "Go",
+         "at": "https://github.com/gvisor/gvisor/blob/18e3f2ae58f66138f309ee2e9649b9a19e36e664/pkg/cpuid/cpuid_amd64.go"
+        },
+        {
+         "repo": "ory/hydra",
+         "does": "OAuth2 and OpenID Connect provider server with headless login and consent APIs.",
+         "language": "Go",
+         "at": "https://github.com/ory/hydra/blob/4174065ffb052799890f7480f5360a877a67ffc1/oryx/jsonnetsecure/cmd.go"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "packaging_update",
+     "central_in": [
+      1.3,
+      0.6,
+      1.9
+     ],
+     "share": [
+      0.6,
+      0.3,
+      1.0
+     ],
+     "code_per_system": null,
+     "projects": 13,
+     "leaves": [
+      {
+       "approach": "managed_runtime",
+       "count": 4,
+       "examples": [
+        {
+         "repo": "UnblockNeteaseMusic/server",
+         "does": "Serves unblocked song URLs for Netease Cloud Music via proxy.",
+         "language": "JavaScript",
+         "at": "https://github.com/UnblockNeteaseMusic/server"
+        },
+        {
+         "repo": "gephi/gephi",
+         "does": "Desktop platform for visualizing and manipulating large graphs interactively.",
+         "language": "Java",
+         "at": "https://github.com/gephi/gephi"
+        }
+       ]
+      },
+      {
+       "approach": "web_shell",
+       "count": 3,
+       "examples": [
+        {
+         "repo": "jgraph/drawio-desktop",
+         "does": "Electron desktop diagram editor wrapping the draw.io editor.",
+         "language": "JavaScript",
+         "at": "https://github.com/jgraph/drawio-desktop"
+        },
+        {
+         "repo": "xingkongliang/skills-manager",
+         "does": "Desktop app to manage and sync AI agent skills across coding tools.",
+         "language": "Rust",
+         "at": "https://github.com/xingkongliang/skills-manager"
+        }
+       ]
+      },
+      {
+       "approach": "own_platform_layer",
+       "count": 3,
+       "examples": [
+        {
+         "repo": "elm/compiler",
+         "does": "Compiles Elm source code into JavaScript for reliable web apps.",
+         "language": "Haskell",
+         "at": "https://github.com/elm/compiler"
+        },
+        {
+         "repo": "FFmpeg-Builds/FFmpeg-Builds",
+         "does": "Builds static Windows and Linux FFmpeg binaries daily with release automation.",
+         "language": "Shell",
+         "at": "https://github.com/FFmpeg-Builds/FFmpeg-Builds"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "family": "Not placed",
+   "share": [
+    0.1,
+    0,
+    0.3
+   ],
+   "kinds": [
+    {
+     "kind": "other",
+     "central_in": [
+      0.1,
+      0,
+      0.3
+     ],
+     "share": [
+      0.1,
+      0,
+      0.3
+     ],
+     "code_per_system": null,
+     "projects": 1,
+     "leaves": [
+      {
+       "approach": "ui_toolkit",
+       "count": 1,
+       "examples": [
+        {
+         "repo": "meliorence/react-native-snap-carousel",
+         "does": "React Native swiper carousel component with parallax, layouts and previews.",
+         "language": "JavaScript",
+         "at": "https://github.com/meliorence/react-native-snap-carousel"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
