@@ -1,0 +1,860 @@
+{
+"by": "Claude Opus 5.6, reading the same evidence plus the projects, before any Haiku label was seen. First entry is the preferred answer, later ones are also accepted.",
+"labels": {
+"cocos2d/cocos2d-x": {
+"role": [
+"host"
+],
+"jobs": {
+"lua": [
+"game_logic"
+],
+"javascript": [
+"game_logic"
+]
+}
+},
+"owasp-modsecurity/modsecurity": {
+"role": [
+"host"
+],
+"jobs": {
+"lua": [
+"traffic_rules"
+]
+}
+},
+"j178/prek": {
+"role": [
+"outside_only"
+],
+"jobs": {}
+},
+"chrisant996/clink": {
+"role": [
+"host"
+],
+"jobs": {
+"lua": [
+"plugins",
+"ui_customization",
+"automation_macros"
+]
+}
+},
+"fxsjy/jieba": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"grafana/loki": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"qwenlm/qwen-code": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"agent_code",
+"workflow_steps"
+]
+}
+},
+"librecad/librecad": {
+"role": [
+"host"
+],
+"jobs": {
+"python": [
+"automation_macros",
+"modeling_and_science",
+"plugins"
+]
+}
+},
+"devinvinson/wordpress-plugin-boilerplate": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"caldis/mos": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"jart/cosmopolitan": {
+"role": [
+"host"
+],
+"jobs": {
+"lua": [
+"traffic_rules",
+"server_side_logic"
+]
+}
+},
+"dail8859/notepadnext": {
+"role": [
+"host"
+],
+"jobs": {
+"lua": [
+"plugins",
+"automation_macros"
+]
+}
+},
+"crazy-max/diun": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"qdrant/qdrant": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"k8sgpt-ai/k8sgpt": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"farion1231/cc-switch": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"content_extractors",
+"data_transform",
+"plugins"
+]
+}
+},
+"apache/druid": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"data_transform",
+"formulas_expressions"
+]
+}
+},
+"ccch1mneyyy/dsh-go": {
+"role": [
+"host",
+"unclear",
+"same_language_plugins"
+],
+"jobs": {
+"python": [
+"agent_code",
+"user_code_execution"
+]
+}
+},
+"codebyzach/pace": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"moonlight-stream/moonlight-qt": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"hrydgard/ppsspp": {
+"role": [
+"host"
+],
+"jobs": {
+"lua": [
+"automation_macros"
+]
+}
+},
+"nghttp2/nghttp2": {
+"role": [
+"host"
+],
+"jobs": {
+"ruby": [
+"traffic_rules"
+]
+}
+},
+"n8n-io/n8n": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"workflow_steps"
+],
+"python": [
+"workflow_steps"
+]
+}
+},
+"mlflow/mlflow": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"jenkinsci/jenkins": {
+"role": [
+"host"
+],
+"jobs": {
+"groovy": [
+"automation_macros",
+"build_definitions",
+"configuration"
+]
+}
+},
+"pyo3/maturin": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"qinwf/awesome-r": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"getredash/redash": {
+"role": [
+"host"
+],
+"jobs": {
+"python": [
+"data_transform"
+]
+}
+},
+"get-bb/bb": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"agent_code"
+]
+}
+},
+"decaporg/decap-cms": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"mixmark-io/turndown": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"neovim/nvim-lspconfig": {
+"role": [
+"not_scripting",
+"same_language_plugins"
+],
+"jobs": {}
+},
+"loft-sh/vcluster": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"openmw/openmw": {
+"role": [
+"host"
+],
+"jobs": {
+"lua": [
+"game_logic"
+]
+}
+},
+"garethgeorge/backrest": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"adobe/react-spectrum": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"apache/dolphinscheduler": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"formulas_expressions",
+"workflow_steps"
+]
+}
+},
+"joeyespo/grip": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"permissionlesstech/bitchat": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"cherryhq/cherry-studio": {
+"role": [
+"host"
+],
+"jobs": {
+"python": [
+"user_code_execution",
+"agent_code"
+]
+}
+},
+"apache/tvm": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"evilmartians/lefthook": {
+"role": [
+"outside_only"
+],
+"jobs": {}
+},
+"qiurunze123/miaosha": {
+"role": [
+"not_scripting",
+"host"
+],
+"jobs": {
+"javascript": [
+"formulas_expressions"
+]
+}
+},
+"moment/moment": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"langgenius/dify": {
+"role": [
+"not_scripting",
+"outside_only"
+],
+"jobs": {}
+},
+"mintimate/oh-my-rime": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"mapeditor/tiled": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"plugins",
+"automation_macros"
+],
+"python": [
+"plugins"
+]
+}
+},
+"neovim/neovim": {
+"role": [
+"host"
+],
+"jobs": {
+"lua": [
+"configuration",
+"plugins"
+]
+}
+},
+"f3d-app/f3d": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"cayleygraph/cayley": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"server_side_logic",
+"data_transform"
+]
+}
+},
+"kong/insomnia": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"test_scenarios",
+"workflow_steps",
+"plugins"
+]
+}
+},
+"jestjs/jest": {
+"role": [
+"host",
+"same_language_plugins"
+],
+"jobs": {
+"javascript": [
+"test_scenarios",
+"user_code_execution"
+]
+}
+},
+"apache/airflow": {
+"role": [
+"same_language_plugins",
+"host"
+],
+"jobs": {
+"python": [
+"workflow_steps",
+"agent_code"
+]
+}
+},
+"lively-community/lively": {
+"role": [
+"not_scripting",
+"unclear",
+"outside_only"
+],
+"jobs": {}
+},
+"gperftools/gperftools": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"enso-org/enso": {
+"role": [
+"engine_or_binding",
+"host"
+],
+"jobs": {
+"own_language": [
+"data_transform",
+"user_code_execution",
+"workflow_steps"
+]
+}
+},
+"openresty/lua-nginx-module": {
+"role": [
+"host",
+"engine_or_binding"
+],
+"jobs": {
+"lua": [
+"traffic_rules"
+]
+}
+},
+"nginx/nginx": {
+"role": [
+"host"
+],
+"jobs": {
+"perl": [
+"traffic_rules"
+]
+}
+},
+"ledger/ledger": {
+"role": [
+"host"
+],
+"jobs": {
+"python": [
+"data_transform",
+"automation_macros",
+"formulas_expressions"
+]
+}
+},
+"cython/cython": {
+"role": [
+"engine_or_binding"
+],
+"jobs": {}
+},
+"ai-job-search-dev/ai-job-search": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"osgeo/gdal": {
+"role": [
+"host"
+],
+"jobs": {
+"python": [
+"formulas_expressions",
+"plugins"
+]
+}
+},
+"lionsoul2014/ip2region": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"luanti-org/luanti": {
+"role": [
+"host"
+],
+"jobs": {
+"lua": [
+"game_logic"
+]
+}
+},
+"nvim-lua/kickstart.nvim": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"orcaslicer/orcaslicer": {
+"role": [
+"host"
+],
+"jobs": {
+"python": [
+"plugins"
+]
+}
+},
+"jynew/jynew": {
+"role": [
+"host"
+],
+"jobs": {
+"lua": [
+"game_logic"
+]
+}
+},
+"corentinj/real-time-voice-cloning": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"cortexproject/cortex": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"ntop/ntopng": {
+"role": [
+"host"
+],
+"jobs": {
+"lua": [
+"server_side_logic",
+"plugins",
+"traffic_rules",
+"ui_customization"
+]
+}
+},
+"mamedev/mame": {
+"role": [
+"host"
+],
+"jobs": {
+"lua": [
+"plugins",
+"automation_macros"
+]
+}
+},
+"perryts/perry": {
+"role": [
+"engine_or_binding",
+"not_scripting"
+],
+"jobs": {}
+},
+"diasurgical/devilutionx": {
+"role": [
+"host"
+],
+"jobs": {
+"lua": [
+"game_logic"
+]
+}
+},
+"colorlibhq/adminlte": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"operator-framework/operator-sdk": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"hashicorp/vault": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"86box/86box": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"pmd/pmd": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"lpereira/lwan": {
+"role": [
+"host"
+],
+"jobs": {
+"lua": [
+"traffic_rules",
+"server_side_logic"
+]
+}
+},
+"freecad/freecad": {
+"role": [
+"host"
+],
+"jobs": {
+"python": [
+"modeling_and_science",
+"automation_macros"
+]
+}
+},
+"mobile-dev-inc/maestro": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"test_scenarios"
+]
+}
+},
+"bazelbuild/bazel": {
+"role": [
+"host"
+],
+"jobs": {
+"starlark": [
+"build_definitions"
+]
+}
+},
+"darktable-org/darktable": {
+"role": [
+"host"
+],
+"jobs": {
+"lua": [
+"plugins",
+"automation_macros"
+]
+}
+},
+"indygreg/pyoxidizer": {
+"role": [
+"host",
+"engine_or_binding"
+],
+"jobs": {
+"starlark": [
+"build_definitions"
+]
+}
+},
+"projectdiscovery/httpx": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"alecthomas/chroma": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"rohitg00/ai-engineering-from-scratch": {
+"role": [
+"not_scripting",
+"host"
+],
+"jobs": {
+"python": [
+"user_code_execution"
+]
+}
+},
+"apache/jmeter": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"test_scenarios"
+],
+"groovy": [
+"test_scenarios"
+]
+}
+},
+"lllyasviel/controlnet": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"flet-dev/flet": {
+"role": [
+"host",
+"engine_or_binding",
+"not_scripting"
+],
+"jobs": {
+"python": [
+"user_code_execution",
+"project"
+]
+}
+},
+"hammerjs/hammer.js": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"anchore/grype": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"predis/predis": {
+"role": [
+"not_scripting",
+"outside_only"
+],
+"jobs": {}
+},
+"amix/vimrc": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"actions/actions-runner-controller": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"grafana/grafana": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"projectdiscovery/nuclei": {
+"role": [
+"host"
+],
+"jobs": {
+"javascript": [
+"plugins",
+"test_scenarios",
+"content_extractors"
+]
+}
+},
+"halo-dev/halo": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+},
+"aws/aws-sam-cli": {
+"role": [
+"not_scripting",
+"outside_only"
+],
+"jobs": {}
+},
+"mg-chao/snow-shot": {
+"role": [
+"not_scripting"
+],
+"jobs": {}
+}
+}
+}

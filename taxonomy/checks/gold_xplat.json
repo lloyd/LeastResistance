@@ -1,0 +1,339 @@
+{
+"by": "Claude Opus 5.6, reading the same evidence, before any Haiku label was seen. First entry preferred, later ones also accepted.",
+"labels": {
+"cocos2d/cocos2d-x": [
+"ships_multi"
+],
+"nathom/streamrip": [
+"runtime_only"
+],
+"owasp-modsecurity/modsecurity": [
+"ships_multi"
+],
+"julycoding/the-art-of-programming-by-july-2nd": [
+"not_software"
+],
+"elixir-ecto/ecto": [
+"runtime_only"
+],
+"j178/prek": [
+"ships_multi"
+],
+"reviewdog/reviewdog": [
+"ships_multi"
+],
+"mifi/lossless-cut": [
+"ships_multi"
+],
+"matryer/xbar": [
+"one_system"
+],
+"apache/thrift": [
+"ships_multi"
+],
+"ibanimatable/ibanimatable": [
+"one_system"
+],
+"borntoberoot/networkmanager": [
+"one_system"
+],
+"python/mypy": [
+"ships_multi",
+"runtime_only"
+],
+"ppy/osu": [
+"ships_multi"
+],
+"ktlint/ktlint": [
+"runtime_only",
+"ships_multi"
+],
+"gleitz/howdoi": [
+"runtime_only"
+],
+"golang/tools": [
+"ships_multi",
+"runtime_only",
+"unclear",
+"portable_library"
+],
+"opencontainers/runc": [
+"one_system"
+],
+"kenjihiranabe/the-art-of-linear-algebra": [
+"not_software"
+],
+"react-boilerplate/react-boilerplate": [
+"runtime_only",
+"web_service"
+],
+"file-new-project/eartrumpet": [
+"one_system"
+],
+"alibaba/open-code-review": [
+"ships_multi"
+],
+"chrisant996/clink": [
+"one_system"
+],
+"keycastr/keycastr": [
+"one_system"
+],
+"fxsjy/jieba": [
+"runtime_only"
+],
+"itchyny/lightline.vim": [
+"runtime_only",
+"unclear"
+],
+"asdf-vm/asdf": [
+"ships_multi"
+],
+"hubotio/hubot": [
+"runtime_only"
+],
+"motianhuo/wechat": [
+"one_system"
+],
+"iovisor/bcc": [
+"one_system"
+],
+"arrow-kt/arrow": [
+"ships_multi",
+"runtime_only"
+],
+"grafana/loki": [
+"ships_multi",
+"one_system",
+"web_service"
+],
+"adbar/trafilatura": [
+"runtime_only"
+],
+"macrozheng/mall": [
+"web_service"
+],
+"primer/css": [
+"not_software",
+"runtime_only",
+"web_service"
+],
+"asciinema/asciinema": [
+"ships_multi"
+],
+"qwenlm/qwen-code": [
+"ships_multi"
+],
+"nlog/nlog": [
+"runtime_only",
+"ships_multi"
+],
+"formtastic/formtastic": [
+"runtime_only"
+],
+"librecad/librecad": [
+"ships_multi"
+],
+"bilibili/ijkplayer": [
+"ships_multi"
+],
+"max-sixty/worktrunk": [
+"ships_multi"
+],
+"devinvinson/wordpress-plugin-boilerplate": [
+"runtime_only",
+"not_software",
+"web_service"
+],
+"googlechrome/chrome-extensions-samples": [
+"not_software",
+"runtime_only"
+],
+"koush/androidasync": [
+"one_system"
+],
+"caldis/mos": [
+"one_system"
+],
+"ramensoftware/windhawk": [
+"one_system"
+],
+"jart/cosmopolitan": [
+"ships_multi"
+],
+"php-fig/container": [
+"runtime_only",
+"not_software"
+],
+"dail8859/notepadnext": [
+"ships_multi"
+],
+"quickwit-oss/tantivy": [
+"portable_library",
+"unclear",
+"ships_multi",
+"runtime_only",
+"one_system"
+],
+"aveyo/mediacreationtool.bat": [
+"one_system",
+"not_software"
+],
+"daybreak-u/chineseocr_lite": [
+"ships_multi"
+],
+"crazy-max/diun": [
+"ships_multi"
+],
+"markzhai/androidperformancemonitor": [
+"one_system"
+],
+"light-city/cplusplusthings": [
+"not_software"
+],
+"gathin23/cleanyourtv": [
+"one_system",
+"ships_multi"
+],
+"qdrant/qdrant": [
+"ships_multi"
+],
+"jwilder/dockerize": [
+"ships_multi"
+],
+"k8sgpt-ai/k8sgpt": [
+"ships_multi"
+],
+"danielmiessler/fabric": [
+"ships_multi"
+],
+"freika/dawarich": [
+"web_service"
+],
+"farion1231/cc-switch": [
+"ships_multi"
+],
+"javen205/ijpay": [
+"runtime_only"
+],
+"keras-team/autokeras": [
+"runtime_only"
+],
+"apache/druid": [
+"web_service",
+"one_system",
+"runtime_only"
+],
+"hiyouga/llamafactory": [
+"runtime_only",
+"ships_multi"
+],
+"earendil-works/pi": [
+"ships_multi"
+],
+"mislav/will_paginate": [
+"runtime_only"
+],
+"mementum/backtrader": [
+"runtime_only"
+],
+"nvlabs/stylegan": [
+"runtime_only"
+],
+"duguqiubai/java": [
+"not_software"
+],
+"ccch1mneyyy/dsh-go": [
+"ships_multi"
+],
+"docling-project/docling": [
+"runtime_only",
+"ships_multi"
+],
+"codebyzach/pace": [
+"runtime_only"
+],
+"quii/learn-go-with-tests": [
+"not_software"
+],
+"researchkit/researchkit": [
+"one_system"
+],
+"moonlight-stream/moonlight-qt": [
+"ships_multi"
+],
+"renovatebot/renovate": [
+"runtime_only"
+],
+"hrydgard/ppsspp": [
+"ships_multi"
+],
+"ionic-team/ionicons": [
+"not_software",
+"runtime_only"
+],
+"dmlc/xgboost": [
+"ships_multi"
+],
+"nghttp2/nghttp2": [
+"ships_multi"
+],
+"nvidia/fastphotostyle": [
+"one_system",
+"runtime_only",
+"unclear"
+],
+"maurosoria/dirsearch": [
+"ships_multi",
+"runtime_only"
+],
+"n8n-io/n8n": [
+"web_service"
+],
+"mlflow/mlflow": [
+"runtime_only",
+"web_service"
+],
+"jenkinsci/jenkins": [
+"ships_multi",
+"runtime_only"
+],
+"ggreer/the_silver_searcher": [
+"ships_multi"
+],
+"pyo3/maturin": [
+"ships_multi"
+],
+"qinwf/awesome-r": [
+"not_software"
+],
+"chenyilong/iosinterviewquestions": [
+"not_software"
+],
+"dromara/lamp-cloud": [
+"web_service"
+],
+"iptv-org/iptv": [
+"not_software"
+],
+"ko-build/ko": [
+"ships_multi"
+],
+"getredash/redash": [
+"web_service"
+],
+"marcuswestin/webviewjavascriptbridge": [
+"one_system"
+],
+"mustangym/wechatextension-formac": [
+"one_system"
+],
+"chartist-js/chartist": [
+"runtime_only"
+],
+"kgrzybek/modular-monolith-with-ddd": [
+"web_service",
+"runtime_only"
+]
+}
+}

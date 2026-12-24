@@ -1,0 +1,440 @@
+{
+"by": "Claude Opus 5.6. Drawn at random from projects Haiku called hosts or ships_multi, outside both earlier samples. Haiku job and problem answers were hidden while labeling; its host or ships_multi answer was known.",
+"jobs": {
+"iina/iina": [
+"plugins"
+],
+"rhomobile/rhodes": [
+"other",
+"unclear"
+],
+"apache/pinot": [
+"data_transform",
+"formulas_expressions",
+"server_side_logic"
+],
+"slok/sloth": [
+"plugins",
+"data_transform"
+],
+"microsoft/garnet": [
+"server_side_logic"
+],
+"panda3d/panda3d": [
+"game_logic",
+"other"
+],
+"vim/vim": [
+"automation_macros",
+"plugins"
+],
+"rhysd/vim.wasm": [
+"automation_macros",
+"plugins"
+],
+"openfga/openfga": [
+"formulas_expressions",
+"traffic_rules"
+],
+"nanocodexyz/nanocode": [
+"agent_code"
+],
+"apereo/cas": [
+"other",
+"configuration",
+"data_transform",
+"plugins"
+],
+"civetweb/civetweb": [
+"traffic_rules",
+"other",
+"server_side_logic"
+],
+"sile-typesetter/sile": [
+"plugins",
+"automation_macros",
+"other",
+"configuration"
+],
+"aipexstudio/aipex": [
+"agent_code",
+"plugins"
+],
+"rethinkdb/rethinkdb": [
+"server_side_logic",
+"data_transform"
+],
+"debezium/debezium": [
+"data_transform",
+"traffic_rules"
+],
+"yumeyucca/yumebox": [
+"configuration",
+"traffic_rules",
+"data_transform"
+],
+"ardupilot/missionplanner": [
+"automation_macros",
+"device_control"
+],
+"awesomewm/awesome": [
+"configuration",
+"ui_customization",
+"plugins"
+],
+"wireshark/wireshark": [
+"content_extractors",
+"plugins"
+],
+"snabbco/snabb": [
+"traffic_rules"
+],
+"aurae-runtime/aurae": [
+"automation_macros",
+"configuration",
+"workflow_steps"
+],
+"elsa-workflows/elsa-core": [
+"formulas_expressions",
+"workflow_steps"
+],
+"gnucash/gnucash": [
+"data_transform",
+"other",
+"automation_macros",
+"plugins",
+"formulas_expressions"
+],
+"deepflowio/deepflow": [
+"data_transform",
+"plugins",
+"content_extractors",
+"configuration"
+],
+"latitude-dev/latitude-llm": [
+"test_scenarios",
+"agent_code",
+"user_code_execution",
+"data_transform"
+],
+"outlaws-bai/galaxy": [
+"traffic_rules",
+"data_transform"
+],
+"hibernate/hibernate-validator": [
+"formulas_expressions"
+],
+"musistudio/claude-code-router": [
+"traffic_rules"
+],
+"aaif-goose/goose": [
+"agent_code"
+],
+"nervosnetwork/ckb": [
+"data_transform",
+"formulas_expressions"
+],
+"anomalyco/hex": [
+"automation_macros",
+"plugins"
+],
+"timeplus-io/proton": [
+"server_side_logic",
+"data_transform",
+"formulas_expressions"
+],
+"parcel-bundler/parcel": [
+"plugins",
+"configuration",
+"build_definitions",
+"other"
+],
+"meta/buck2": [
+"build_definitions"
+],
+"gradle/gradle": [
+"build_definitions"
+],
+"google-deepmind/mujoco": [
+"plugins",
+"modeling_and_science",
+"automation_macros"
+],
+"budibase/budibase": [
+"formulas_expressions",
+"workflow_steps",
+"data_transform",
+"automation_macros",
+"plugins"
+],
+"gusmanb/logicanalyzer": [
+"content_extractors",
+"plugins",
+"data_transform"
+],
+"crabrowser/cra": [
+"plugins",
+"data_transform",
+"content_extractors"
+]
+},
+"problems": {
+"ptitseb/box64": [
+"dynamic_libraries",
+"virtual_memory",
+"signals",
+"threads_sync",
+"cpu_simd",
+"system_info",
+"gpu_graphics"
+],
+"panda3d/panda3d": [
+"windowing_ui",
+"gpu_graphics",
+"input_devices",
+"dynamic_libraries",
+"threads_sync",
+"audio_video"
+],
+"vim/vim": [
+"terminal",
+"clipboard_tray_notify",
+"processes",
+"local_ipc",
+"windowing_ui",
+"file_locks_atomic",
+"dynamic_libraries"
+],
+"rust-lang/mdbook": [
+"file_watching",
+"processes",
+"sockets_event_loop"
+],
+"arduino/arduino-cli": [
+"processes",
+"toolchains_builds",
+"terminal",
+"user_paths",
+"file_watching",
+"signals",
+"input_devices"
+],
+"enso-org/enso": [
+"processes",
+"dynamic_libraries",
+"user_paths",
+"file_locks_atomic",
+"webview"
+],
+"rwf2/rocket": [
+"sockets_event_loop",
+"http_tls",
+"signals",
+"local_ipc"
+],
+"openfga/openfga": [
+"signals",
+"file_watching"
+],
+"thumbor/thumbor": [
+"signals"
+],
+"tidyverse/dplyr": [],
+"easytier/easytier": [
+"sockets_event_loop",
+"user_paths",
+"signals",
+"processes",
+"local_ipc",
+"clipboard_tray_notify",
+"webview",
+"services_autostart"
+],
+"plasma-umass/scalene": [
+"dynamic_libraries",
+"virtual_memory",
+"signals",
+"threads_sync",
+"processes",
+"system_info"
+],
+"jely2002/youtube-dl-gui": [
+"processes",
+"webview",
+"services_autostart",
+"credentials",
+"user_paths"
+],
+"jitsi/jitsi-meet": [
+"audio_video",
+"windowing_ui",
+"sandbox_permissions"
+],
+"meta/zstd": [
+"threads_sync",
+"system_info",
+"virtual_memory",
+"dynamic_libraries"
+],
+"acly/krita-ai-diffusion": [
+"processes",
+"user_paths",
+"windowing_ui",
+"http_tls"
+],
+"colmap/colmap": [
+"gpu_graphics",
+"threads_sync",
+"windowing_ui",
+"processes"
+],
+"wolfpld/tracy": [
+"system_info",
+"threads_sync",
+"virtual_memory",
+"gpu_graphics",
+"windowing_ui"
+],
+"rethinkdb/rethinkdb": [
+"sockets_event_loop",
+"threads_sync",
+"processes",
+"file_locks_atomic",
+"signals",
+"services_autostart"
+],
+"alchaincyf/huashu-art-motion": [
+"processes",
+"user_paths",
+"file_locks_atomic"
+],
+"tmux/tmux": [
+"terminal",
+"processes",
+"local_ipc",
+"signals",
+"sockets_event_loop"
+],
+"karakeep-app/karakeep": [
+"processes",
+"signals",
+"user_paths",
+"system_info"
+],
+"meliorence/react-native-snap-carousel": [
+"windowing_ui"
+],
+"saber-notes/saber": [
+"windowing_ui",
+"input_devices",
+"dynamic_libraries",
+"gpu_graphics"
+],
+"wireshark/wireshark": [
+"processes",
+"local_ipc",
+"dynamic_libraries",
+"user_paths",
+"system_info",
+"sandbox_permissions"
+],
+"gelenmedya/rustyfiles": [
+"file_watching",
+"windowing_ui",
+"clipboard_tray_notify",
+"user_paths",
+"local_ipc",
+"dynamic_libraries"
+],
+"sandermertens/flecs": [
+"threads_sync",
+"sockets_event_loop",
+"dynamic_libraries"
+],
+"pear-devs/pear-desktop": [
+"windowing_ui",
+"input_devices",
+"clipboard_tray_notify",
+"webview"
+],
+"wangyu-/udp2raw": [
+"sockets_event_loop",
+"threads_sync",
+"signals"
+],
+"fsnotify/fsnotify": [
+"file_watching",
+"sockets_event_loop"
+],
+"greatscottgadgets/hackrf": [
+"input_devices",
+"signals",
+"processes"
+],
+"python-websockets/websockets": [
+"signals",
+"local_ipc",
+"processes",
+"sockets_event_loop"
+],
+"lvgl/lvgl": [
+"windowing_ui",
+"input_devices",
+"gpu_graphics",
+"threads_sync"
+],
+"n64recomp/n64recomp": [
+"processes"
+],
+"shadowsocks/shadowsocks-rust": [
+"sockets_event_loop",
+"local_ipc",
+"user_paths",
+"signals",
+"http_tls",
+"processes"
+],
+"javaht/claude-desktop-zh-cn": [
+"processes",
+"user_paths",
+"dynamic_libraries",
+"signals"
+],
+"kubernetes-sigs/external-dns": [
+"signals",
+"file_watching"
+],
+"qemu/qemu": [
+"virtual_memory",
+"threads_sync",
+"sockets_event_loop",
+"processes",
+"system_info",
+"signals",
+"input_devices",
+"gpu_graphics"
+],
+"prometheus/client_golang": [
+"virtual_memory",
+"system_info",
+"signals"
+],
+"nearai/ironclaw": [
+"services_autostart",
+"processes",
+"file_locks_atomic",
+"user_paths",
+"credentials",
+"sandbox_permissions",
+"signals"
+]
+},
+"reach_rejected": {
+"meliorence/react-native-snap-carousel": [
+"runtime_only"
+],
+"alchaincyf/huashu-art-motion": [
+"runtime_only"
+]
+}
+}

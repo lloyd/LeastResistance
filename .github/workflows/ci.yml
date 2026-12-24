@@ -8,7 +8,7 @@ jobs:
     permissions: { contents: read, pull-requests: write }
     uses: lloyd/sassy/.github/workflows/sassy.yml@v0.3.3
     with:
-      allow: tasks/ libs/
+      allow: tasks/ libs/ taxonomy/tree.md taxonomy/prompts/ taxonomy/data/frame.txt
       model: gemini-4-carbon
     secrets:
       llm-key: ${{ secrets.SASSY_LLM_KEY }}
