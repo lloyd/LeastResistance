@@ -1,0 +1,268 @@
+{
+ "blind_sample": {
+  "script": {
+   "n": 60,
+   "role_exact": 54,
+   "role_accepted": 57,
+   "host": {
+    "precision": 0.964,
+    "recall": 1.0,
+    "tp": 27,
+    "fp": 1,
+    "fn": 0
+   },
+   "job_checked": 30,
+   "job_ok": 29,
+   "misses": [
+    [
+     "terralang/terra",
+     "host",
+     [
+      "engine_or_binding"
+     ]
+    ],
+    [
+     "kde/kdenlive",
+     "outside_only",
+     [
+      "not_scripting"
+     ]
+    ],
+    [
+     "chakra-ui/chakra-ui",
+     "unclear",
+     [
+      "not_scripting",
+      "same_language_plugins"
+     ]
+    ],
+    [
+     "pachyderm/pachyderm",
+     "starlark:test_scenarios",
+     [
+      "automation_macros",
+      "workflow_steps",
+      "configuration",
+      "other"
+     ]
+    ]
+   ]
+  },
+  "xplat": {
+   "n": 60,
+   "exact": 48,
+   "accepted": 54,
+   "ships_multi": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 10,
+    "fp": 0,
+    "fn": 0
+   },
+   "misses": [
+    [
+     "basketikun/infinite-canvas",
+     "unclear",
+     [
+      "web_service",
+      "ships_multi"
+     ]
+    ],
+    [
+     "modelcontextprotocol/registry",
+     "unclear",
+     [
+      "web_service",
+      "ships_multi"
+     ]
+    ],
+    [
+     "aksonov/react-native-router-flux",
+     "unclear",
+     [
+      "runtime_only",
+      "ships_multi"
+     ]
+    ],
+    [
+     "crater-invoice-inc/crater",
+     "unclear",
+     [
+      "web_service"
+     ]
+    ],
+    [
+     "ohmybash/oh-my-bash",
+     "unclear",
+     [
+      "runtime_only",
+      "not_software",
+      "ships_multi",
+      "one_system"
+     ]
+    ],
+    [
+     "comfy-org/comfyui-manager",
+     "unclear",
+     [
+      "runtime_only"
+     ]
+    ]
+   ]
+  }
+ },
+ "trial_sample": {
+  "script": {
+   "n": 94,
+   "role_exact": 85,
+   "role_accepted": 89,
+   "host": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "tp": 40,
+    "fp": 0,
+    "fn": 0
+   },
+   "job_checked": 44,
+   "job_ok": 39,
+   "misses": [
+    [
+     "farion1231/cc-switch",
+     "javascript:other",
+     [
+      "content_extractors",
+      "data_transform",
+      "plugins"
+     ]
+    ],
+    [
+     "apache/druid",
+     "javascript:server_side_logic",
+     [
+      "data_transform",
+      "formulas_expressions"
+     ]
+    ],
+    [
+     "ccch1mneyyy/dsh-go",
+     "python:other",
+     [
+      "agent_code",
+      "user_code_execution"
+     ]
+    ],
+    [
+     "moonlight-stream/moonlight-qt",
+     "unclear",
+     [
+      "not_scripting"
+     ]
+    ],
+    [
+     "evilmartians/lefthook",
+     "not_scripting",
+     [
+      "outside_only"
+     ]
+    ],
+    [
+     "qiurunze123/miaosha",
+     "unclear",
+     [
+      "not_scripting",
+      "host"
+     ]
+    ],
+    [
+     "mapeditor/tiled",
+     "python:content_extractors",
+     [
+      "plugins"
+     ]
+    ],
+    [
+     "osgeo/gdal",
+     "python:content_extractors",
+     [
+      "formulas_expressions",
+      "plugins"
+     ]
+    ],
+    [
+     "rohitg00/ai-engineering-from-scratch",
+     "unclear",
+     [
+      "not_scripting",
+      "host"
+     ]
+    ],
+    [
+     "amix/vimrc",
+     "same_language_plugins",
+     [
+      "not_scripting"
+     ]
+    ]
+   ]
+  },
+  "xplat": {
+   "n": 100,
+   "exact": 85,
+   "accepted": 94,
+   "ships_multi": {
+    "precision": 0.972,
+    "recall": 0.921,
+    "tp": 35,
+    "fp": 1,
+    "fn": 3
+   },
+   "misses": [
+    [
+     "hubotio/hubot",
+     "unclear",
+     [
+      "runtime_only"
+     ]
+    ],
+    [
+     "grafana/loki",
+     "unclear",
+     [
+      "ships_multi",
+      "one_system",
+      "web_service"
+     ]
+    ],
+    [
+     "gathin23/cleanyourtv",
+     "unclear",
+     [
+      "one_system",
+      "ships_multi"
+     ]
+    ],
+    [
+     "qdrant/qdrant",
+     "portable_code",
+     [
+      "ships_multi"
+     ]
+    ],
+    [
+     "renovatebot/renovate",
+     "ships_multi",
+     [
+      "runtime_only"
+     ]
+    ],
+    [
+     "ggreer/the_silver_searcher",
+     "unclear",
+     [
+      "ships_multi"
+     ]
+    ]
+   ]
+  }
+ }
+}

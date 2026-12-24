@@ -1,0 +1,2224 @@
+{
+ "scripting": {
+  "hosts_any": 844,
+  "hosts": 794,
+  "formula_only": 50,
+  "jobs": {
+   "plugins": [
+    11.3,
+    9.2,
+    13.7
+   ],
+   "data_transform": [
+    9.1,
+    7.1,
+    11.1
+   ],
+   "automation_macros": [
+    8.8,
+    6.9,
+    10.7
+   ],
+   "agent_code": [
+    8.4,
+    6.5,
+    10.3
+   ],
+   "traffic_rules": [
+    8.0,
+    6.2,
+    9.9
+   ],
+   "other": [
+    7.2,
+    5.5,
+    8.9
+   ],
+   "game_logic": [
+    6.2,
+    4.5,
+    7.9
+   ],
+   "workflow_steps": [
+    6.1,
+    4.5,
+    7.7
+   ],
+   "content_extractors": [
+    5.4,
+    3.9,
+    7.0
+   ],
+   "formulas_expressions": [
+    4.3,
+    3.0,
+    5.8
+   ],
+   "server_side_logic": [
+    4.0,
+    2.7,
+    5.4
+   ],
+   "user_code_execution": [
+    3.5,
+    2.4,
+    4.8
+   ],
+   "configuration": [
+    3.5,
+    2.3,
+    4.8
+   ],
+   "test_scenarios": [
+    3.4,
+    2.3,
+    4.8
+   ],
+   "ui_customization": [
+    3.3,
+    2.2,
+    4.6
+   ],
+   "page_scripts": [
+    2.6,
+    1.5,
+    3.8
+   ],
+   "unclear": [
+    1.7,
+    1.0,
+    2.6
+   ],
+   "device_control": [
+    1.3,
+    0.6,
+    2.2
+   ],
+   "modeling_and_science": [
+    1.1,
+    0.4,
+    1.9
+   ],
+   "build_definitions": [
+    0.8,
+    0.3,
+    1.4
+   ]
+  },
+  "families": {
+   "Decide and reshape data": [
+    30.7,
+    27.8,
+    34.0
+   ],
+   "Extend the program": [
+    26.9,
+    23.9,
+    30.0
+   ],
+   "Run code someone else wrote": [
+    20.6,
+    17.8,
+    23.3
+   ],
+   "Not placed": [
+    8.9,
+    7.0,
+    10.8
+   ],
+   "Drive a world or a machine": [
+    8.6,
+    6.7,
+    10.6
+   ],
+   "Check and build": [
+    4.2,
+    2.9,
+    5.7
+   ]
+  },
+  "languages": {
+   "javascript": [
+    56.0,
+    52.6,
+    59.6
+   ],
+   "lua": [
+    24.4,
+    21.4,
+    27.5
+   ],
+   "python": [
+    19.8,
+    17.0,
+    22.5
+   ],
+   "other language": [
+    2.9,
+    1.8,
+    4.2
+   ],
+   "ruby": [
+    2.5,
+    1.5,
+    3.7
+   ],
+   "starlark": [
+    2.5,
+    1.5,
+    3.7
+   ],
+   "groovy": [
+    2.4,
+    1.4,
+    3.5
+   ],
+   "rhai": [
+    1.9,
+    1.0,
+    2.9
+   ],
+   "own language": [
+    1.5,
+    0.8,
+    2.4
+   ],
+   "tcl": [
+    1.4,
+    0.6,
+    2.3
+   ],
+   "go": [
+    1.1,
+    0.5,
+    1.9
+   ],
+   "perl": [
+    1.1,
+    0.5,
+    1.9
+   ],
+   "C#": [
+    0.9,
+    0.3,
+    1.6
+   ],
+   "scheme/lisp": [
+    0.6,
+    0.1,
+    1.3
+   ]
+  },
+  "languages_random_sample": {
+   "javascript": [
+    56.7,
+    51.6,
+    61.8
+   ],
+   "lua": [
+    23.0,
+    18.7,
+    27.3
+   ],
+   "python": [
+    21.1,
+    17.4,
+    25.1
+   ],
+   "starlark": [
+    3.2,
+    1.6,
+    5.1
+   ],
+   "groovy": [
+    2.9,
+    1.3,
+    4.8
+   ],
+   "other language": [
+    2.4,
+    0.8,
+    4.0
+   ],
+   "own language": [
+    1.9,
+    0.5,
+    3.5
+   ],
+   "tcl": [
+    1.3,
+    0.3,
+    2.4
+   ],
+   "rhai": [
+    1.3,
+    0.3,
+    2.7
+   ],
+   "ruby": [
+    1.1,
+    0.3,
+    2.1
+   ],
+   "perl": [
+    1.1,
+    0.3,
+    2.4
+   ],
+   "go": [
+    0.8,
+    0,
+    1.9
+   ],
+   "C#": [
+    0.3,
+    0,
+    0.8
+   ]
+  },
+  "authors": {
+   "third_party_developer": [
+    33.8,
+    30.5,
+    36.9
+   ],
+   "end_user": [
+    26.7,
+    23.7,
+    30.0
+   ],
+   "admin_or_operator": [
+    15.5,
+    13.1,
+    18.0
+   ],
+   "project_itself": [
+    10.5,
+    8.4,
+    12.7
+   ],
+   "language_model": [
+    8.6,
+    6.7,
+    10.5
+   ],
+   "unclear": [
+    5.0,
+    3.5,
+    6.5
+   ]
+  },
+  "domains": {
+   "ai_agents_and_assistants": [
+    13.7,
+    11.5,
+    16.1
+   ],
+   "developer_tools": [
+    10.7,
+    8.7,
+    13.0
+   ],
+   "games_and_engines": [
+    9.4,
+    7.4,
+    11.5
+   ],
+   "databases": [
+    6.4,
+    4.8,
+    8.3
+   ],
+   "other": [
+    6.4,
+    4.8,
+    8.1
+   ],
+   "security_tools": [
+    4.8,
+    3.4,
+    6.3
+   ],
+   "proxies_and_web_servers": [
+    4.8,
+    3.4,
+    6.3
+   ],
+   "workflow_automation": [
+    4.4,
+    3.1,
+    5.9
+   ],
+   "download_and_scraping": [
+    4.2,
+    2.8,
+    5.5
+   ],
+   "audio_video": [
+    3.7,
+    2.4,
+    5.0
+   ],
+   "business_platforms": [
+    3.4,
+    2.1,
+    4.8
+   ],
+   "editors_and_ides": [
+    3.1,
+    2.0,
+    4.4
+   ],
+   "office_and_documents": [
+    3.1,
+    2.0,
+    4.4
+   ],
+   "graphics_and_3d": [
+    2.9,
+    1.8,
+    4.0
+   ],
+   "communication": [
+    2.8,
+    1.8,
+    3.9
+   ],
+   "browsers_and_runtimes": [
+    2.5,
+    1.5,
+    3.7
+   ],
+   "window_managers_and_desktops": [
+    2.5,
+    1.5,
+    3.7
+   ],
+   "observability_and_logs": [
+    2.4,
+    1.4,
+    3.5
+   ],
+   "science_and_engineering": [
+    2.4,
+    1.4,
+    3.5
+   ],
+   "home_and_devices": [
+    1.8,
+    0.9,
+    2.8
+   ],
+   "terminals_and_shells": [
+    1.8,
+    1.0,
+    2.8
+   ],
+   "build_and_deploy": [
+    1.6,
+    0.8,
+    2.5
+   ],
+   "network_analysis": [
+    1.1,
+    0.5,
+    1.9
+   ]
+  },
+  "per_100_popular": {
+   "no": [
+    93.6,
+    93.0,
+    94.2
+   ],
+   "host": [
+    6.4,
+    5.8,
+    7.0
+   ]
+  },
+  "jobs_5000_up": {
+   "automation_macros": 0.09733187134502924,
+   "user_code_execution": 0.03252923976608188,
+   "traffic_rules": 0.08771929824561403,
+   "game_logic": 0.05482456140350876,
+   "data_transform": 0.07894736842105263,
+   "formulas_expressions": 0.04934210526315789,
+   "page_scripts": 0.023464912280701754,
+   "other": 0.06469298245614036,
+   "server_side_logic": 0.0445906432748538,
+   "workflow_steps": 0.06578947368421052,
+   "content_extractors": 0.05043859649122806,
+   "agent_code": 0.08077485380116958,
+   "test_scenarios": 0.03728070175438596,
+   "plugins": 0.11860380116959063,
+   "ui_customization": 0.03399122807017544,
+   "device_control": 0.01425438596491228,
+   "configuration": 0.03508771929824561,
+   "unclear": 0.011695906432748539,
+   "modeling_and_science": 0.01206140350877193,
+   "build_definitions": 0.006578947368421052
+  },
+  "jobs_1000_5000": {
+   "content_extractors": 0.057692307692307696,
+   "test_scenarios": 0.029585798816568046,
+   "agent_code": 0.08875739644970414,
+   "page_scripts": 0.029585798816568046,
+   "automation_macros": 0.07495069033530571,
+   "workflow_steps": 0.05473372781065089,
+   "server_side_logic": 0.03402366863905326,
+   "other": 0.08136094674556213,
+   "ui_customization": 0.03254437869822485,
+   "data_transform": 0.10650887573964497,
+   "formulas_expressions": 0.035009861932938854,
+   "game_logic": 0.0710059171597633,
+   "plugins": 0.10650887573964497,
+   "traffic_rules": 0.0690335305719921,
+   "configuration": 0.034023668639053255,
+   "unclear": 0.02514792899408284,
+   "user_code_execution": 0.038461538461538464,
+   "device_control": 0.011834319526627219,
+   "modeling_and_science": 0.010355029585798817,
+   "build_definitions": 0.008875739644970414
+  },
+  "n_big": 456,
+  "jobs_by_language": {
+   "javascript": {
+    "agent_code": [
+     11.0,
+     8.4,
+     14.1
+    ],
+    "plugins": [
+     9.9,
+     7.5,
+     12.6
+    ],
+    "workflow_steps": [
+     8.8,
+     6.1,
+     11.4
+    ],
+    "data_transform": [
+     8.6,
+     6.0,
+     11.2
+    ],
+    "content_extractors": [
+     7.9,
+     5.3,
+     10.7
+    ],
+    "traffic_rules": [
+     7.9,
+     5.5,
+     10.5
+    ],
+    "other": [
+     6.6,
+     4.5,
+     8.8
+    ],
+    "automation_macros": [
+     6.4,
+     4.2,
+     8.8
+    ],
+    "page_scripts": [
+     4.8,
+     3.0,
+     6.8
+    ],
+    "test_scenarios": [
+     4.6,
+     3.1,
+     6.4
+    ],
+    "formulas_expressions": [
+     4.4,
+     2.6,
+     6.4
+    ],
+    "ui_customization": [
+     3.7,
+     2.0,
+     5.8
+    ],
+    "server_side_logic": [
+     3.5,
+     2.0,
+     5.5
+    ],
+    "game_logic": [
+     3.5,
+     1.8,
+     5.5
+    ],
+    "user_code_execution": [
+     2.6,
+     1.3,
+     4.2
+    ],
+    "configuration": [
+     1.8,
+     0.7,
+     3.1
+    ],
+    "unclear": [
+     1.8,
+     0.7,
+     3.1
+    ],
+    "device_control": [
+     1.5,
+     0.7,
+     2.7
+    ],
+    "modeling_and_science": [
+     0.7,
+     0,
+     1.5
+    ]
+   },
+   "lua": {
+    "game_logic": [
+     16.0,
+     11.3,
+     21.1
+    ],
+    "plugins": [
+     15.5,
+     10.3,
+     20.6
+    ],
+    "automation_macros": [
+     12.4,
+     8.2,
+     17.0
+    ],
+    "traffic_rules": [
+     11.9,
+     7.7,
+     16.5
+    ],
+    "data_transform": [
+     10.8,
+     6.7,
+     14.9
+    ],
+    "configuration": [
+     7.7,
+     4.1,
+     11.9
+    ],
+    "server_side_logic": [
+     7.2,
+     3.6,
+     10.8
+    ],
+    "ui_customization": [
+     4.6,
+     2.1,
+     7.7
+    ],
+    "other": [
+     4.1,
+     1.5,
+     7.2
+    ],
+    "content_extractors": [
+     2.1,
+     0.5,
+     4.6
+    ],
+    "user_code_execution": [
+     2.1,
+     0.5,
+     4.1
+    ],
+    "test_scenarios": [
+     1.5,
+     0,
+     3.6
+    ],
+    "device_control": [
+     1.5,
+     0,
+     3.6
+    ],
+    "workflow_steps": [
+     1.0,
+     0,
+     2.6
+    ],
+    "formulas_expressions": [
+     0.5,
+     0,
+     1.5
+    ],
+    "modeling_and_science": [
+     0.5,
+     0,
+     1.5
+    ],
+    "build_definitions": [
+     0.5,
+     0,
+     1.5
+    ]
+   },
+   "python": {
+    "agent_code": [
+     15.9,
+     10.8,
+     22.3
+    ],
+    "plugins": [
+     14.0,
+     8.3,
+     19.7
+    ],
+    "automation_macros": [
+     13.4,
+     8.3,
+     18.5
+    ],
+    "other": [
+     8.9,
+     5.1,
+     14.0
+    ],
+    "user_code_execution": [
+     7.6,
+     3.8,
+     12.1
+    ],
+    "data_transform": [
+     6.4,
+     3.2,
+     10.2
+    ],
+    "traffic_rules": [
+     5.7,
+     1.9,
+     9.6
+    ],
+    "formulas_expressions": [
+     5.1,
+     1.9,
+     8.9
+    ],
+    "content_extractors": [
+     5.1,
+     1.9,
+     9.6
+    ],
+    "workflow_steps": [
+     3.8,
+     1.3,
+     7.0
+    ],
+    "modeling_and_science": [
+     3.2,
+     0.6,
+     6.4
+    ],
+    "unclear": [
+     3.2,
+     0.6,
+     6.4
+    ],
+    "server_side_logic": [
+     2.5,
+     0.6,
+     5.1
+    ],
+    "game_logic": [
+     2.5,
+     0.6,
+     5.1
+    ],
+    "device_control": [
+     1.3,
+     0,
+     3.2
+    ],
+    "configuration": [
+     0.6,
+     0,
+     1.9
+    ],
+    "ui_customization": [
+     0.6,
+     0,
+     1.9
+    ]
+   }
+  },
+  "n_by_language": {
+   "javascript": 445,
+   "lua": 194,
+   "python": 157,
+   "other language": 23,
+   "ruby": 20,
+   "starlark": 20,
+   "groovy": 19,
+   "rhai": 15,
+   "own language": 12,
+   "tcl": 11,
+   "go": 9,
+   "perl": 9,
+   "C#": 7,
+   "scheme/lisp": 5
+  },
+  "several_languages": 108,
+  "languages_by_program": {
+   "native": {
+    "programs": 460,
+    "javascript": [
+     46.7,
+     42.4,
+     51.1
+    ],
+    "lua": [
+     33.9,
+     29.8,
+     38.3
+    ],
+    "python": [
+     17.6,
+     13.9,
+     21.1
+    ],
+    "other language": [
+     4.6,
+     2.8,
+     6.5
+    ],
+    "starlark": [
+     3.9,
+     2.2,
+     5.9
+    ],
+    "rhai": [
+     3.3,
+     1.7,
+     5.0
+    ],
+    "ruby": [
+     2.6,
+     1.3,
+     4.3
+    ],
+    "own language": [
+     2.0,
+     0.9,
+     3.5
+    ],
+    "go": [
+     2.0,
+     0.9,
+     3.3
+    ],
+    "perl": [
+     2.0,
+     0.9,
+     3.5
+    ],
+    "tcl": [
+     1.7,
+     0.7,
+     2.8
+    ],
+    "scheme/lisp": [
+     1.1,
+     0.2,
+     2.2
+    ]
+   },
+   "jvm_or_dotnet": {
+    "programs": 114,
+    "javascript": [
+     64.9,
+     56.1,
+     73.7
+    ],
+    "python": [
+     22.8,
+     15.8,
+     30.7
+    ],
+    "groovy": [
+     16.7,
+     10.5,
+     23.7
+    ],
+    "lua": [
+     9.6,
+     4.4,
+     15.8
+    ],
+    "C#": [
+     5.3,
+     1.8,
+     9.6
+    ],
+    "ruby": [
+     3.5,
+     0.9,
+     7.0
+    ],
+    "other language": [
+     0.9,
+     0,
+     2.6
+    ],
+    "own language": [
+     0.9,
+     0,
+     2.6
+    ],
+    "starlark": [
+     0.9,
+     0,
+     2.6
+    ]
+   },
+   "javascript_or_typescript": {
+    "programs": 157,
+    "javascript": [
+     91.7,
+     87.3,
+     95.5
+    ],
+    "python": [
+     10.2,
+     5.7,
+     15.3
+    ],
+    "lua": [
+     3.8,
+     1.3,
+     7.0
+    ],
+    "starlark": [
+     0.6,
+     0,
+     1.9
+    ],
+    "own language": [
+     0.6,
+     0,
+     1.9
+    ],
+    "other language": [
+     0.6,
+     0,
+     1.9
+    ]
+   },
+   "python": {
+    "programs": 31,
+    "python": [
+     93.5,
+     83.9,
+     100.0
+    ],
+    "javascript": [
+     6.5,
+     0,
+     16.1
+    ],
+    "lua": [
+     3.2,
+     0,
+     9.7
+    ],
+    "C#": [
+     3.2,
+     0,
+     9.7
+    ]
+   }
+  },
+  "jobs_native": {
+   "plugins": [
+    11.4,
+    8.7,
+    14.2
+   ],
+   "automation_macros": [
+    10.6,
+    8.0,
+    13.4
+   ],
+   "data_transform": [
+    10.1,
+    7.5,
+    12.9
+   ],
+   "traffic_rules": [
+    8.7,
+    6.1,
+    11.4
+   ],
+   "game_logic": [
+    8.6,
+    6.1,
+    11.3
+   ],
+   "other": [
+    8.5,
+    6.1,
+    11.1
+   ],
+   "content_extractors": [
+    5.5,
+    3.6,
+    7.8
+   ],
+   "server_side_logic": [
+    5.0,
+    3.0,
+    7.0
+   ],
+   "ui_customization": [
+    4.2,
+    2.5,
+    6.2
+   ],
+   "agent_code": [
+    4.2,
+    2.5,
+    6.1
+   ],
+   "configuration": [
+    3.9,
+    2.3,
+    5.7
+   ],
+   "workflow_steps": [
+    3.5,
+    2.0,
+    5.2
+   ],
+   "test_scenarios": [
+    3.0,
+    1.5,
+    4.6
+   ],
+   "page_scripts": [
+    2.6,
+    1.3,
+    4.1
+   ],
+   "formulas_expressions": [
+    2.5,
+    1.2,
+    3.9
+   ],
+   "user_code_execution": [
+    2.4,
+    1.2,
+    4.0
+   ],
+   "device_control": [
+    1.6,
+    0.7,
+    2.9
+   ],
+   "modeling_and_science": [
+    1.5,
+    0.4,
+    2.6
+   ],
+   "unclear": [
+    1.5,
+    0.6,
+    2.6
+   ],
+   "build_definitions": [
+    0.7,
+    0,
+    1.5
+   ]
+  }
+ },
+ "cross_platform": {
+  "sampled": 3000,
+  "labeled": 2970,
+  "ships": 1033,
+  "problems_central": {
+   "processes": [
+    45.7,
+    42.7,
+    48.8
+   ],
+   "user_paths": [
+    29.0,
+    26.3,
+    31.9
+   ],
+   "signals": [
+    25.1,
+    22.6,
+    27.7
+   ],
+   "windowing_ui": [
+    22.2,
+    19.7,
+    24.7
+   ],
+   "dynamic_libraries": [
+    19.7,
+    17.2,
+    22.1
+   ],
+   "file_locks_atomic": [
+    12.1,
+    10.2,
+    14.1
+   ],
+   "threads_sync": [
+    11.6,
+    9.7,
+    13.6
+   ],
+   "terminal": [
+    10.1,
+    8.3,
+    11.9
+   ],
+   "local_ipc": [
+    8.8,
+    7.2,
+    10.6
+   ],
+   "system_info": [
+    8.3,
+    6.7,
+    10.1
+   ],
+   "sockets_event_loop": [
+    7.8,
+    6.3,
+    9.5
+   ],
+   "services_autostart": [
+    7.6,
+    6.1,
+    9.3
+   ],
+   "clipboard_tray_notify": [
+    7.4,
+    5.8,
+    9.1
+   ],
+   "virtual_memory": [
+    7.3,
+    5.7,
+    8.9
+   ],
+   "file_watching": [
+    6.9,
+    5.4,
+    8.4
+   ],
+   "gpu_graphics": [
+    6.6,
+    5.0,
+    8.0
+   ],
+   "webview": [
+    5.4,
+    4.1,
+    6.9
+   ],
+   "credentials": [
+    4.7,
+    3.6,
+    6.1
+   ],
+   "http_tls": [
+    4.6,
+    3.4,
+    6.0
+   ],
+   "sandbox_permissions": [
+    4.3,
+    3.1,
+    5.5
+   ],
+   "audio_video": [
+    4.1,
+    2.9,
+    5.2
+   ],
+   "input_devices": [
+    3.8,
+    2.6,
+    4.9
+   ],
+   "toolchains_builds": [
+    2.0,
+    1.3,
+    2.9
+   ],
+   "packaging_update": [
+    1.3,
+    0.6,
+    1.9
+   ],
+   "filesystem_semantics": [
+    0.4,
+    0.1,
+    0.8
+   ],
+   "other": [
+    0.1,
+    0,
+    0.3
+   ]
+  },
+  "problem_share": {
+   "processes": [
+    17.7,
+    16.5,
+    19.0
+   ],
+   "user_paths": [
+    10.7,
+    9.6,
+    11.8
+   ],
+   "signals": [
+    9.6,
+    8.6,
+    10.7
+   ],
+   "windowing_ui": [
+    8.2,
+    7.2,
+    9.2
+   ],
+   "dynamic_libraries": [
+    7.1,
+    6.2,
+    8.1
+   ],
+   "file_locks_atomic": [
+    4.3,
+    3.6,
+    5.1
+   ],
+   "threads_sync": [
+    4.3,
+    3.6,
+    5.0
+   ],
+   "terminal": [
+    4.0,
+    3.2,
+    4.8
+   ],
+   "local_ipc": [
+    3.1,
+    2.5,
+    3.7
+   ],
+   "system_info": [
+    3.0,
+    2.4,
+    3.7
+   ],
+   "sockets_event_loop": [
+    2.9,
+    2.3,
+    3.6
+   ],
+   "virtual_memory": [
+    2.7,
+    2.1,
+    3.3
+   ],
+   "services_autostart": [
+    2.6,
+    2.1,
+    3.2
+   ],
+   "file_watching": [
+    2.6,
+    2.0,
+    3.2
+   ],
+   "clipboard_tray_notify": [
+    2.6,
+    2.0,
+    3.1
+   ],
+   "gpu_graphics": [
+    2.4,
+    1.9,
+    3.0
+   ],
+   "webview": [
+    2.0,
+    1.5,
+    2.5
+   ],
+   "http_tls": [
+    1.9,
+    1.4,
+    2.5
+   ],
+   "credentials": [
+    1.7,
+    1.2,
+    2.1
+   ],
+   "sandbox_permissions": [
+    1.5,
+    1.1,
+    1.9
+   ],
+   "toolchains_builds": [
+    1.4,
+    0.8,
+    2.1
+   ],
+   "audio_video": [
+    1.4,
+    1.0,
+    1.9
+   ],
+   "input_devices": [
+    1.3,
+    0.9,
+    1.8
+   ],
+   "packaging_update": [
+    0.6,
+    0.3,
+    1.0
+   ],
+   "filesystem_semantics": [
+    0.2,
+    0.0,
+    0.5
+   ],
+   "other": [
+    0.1,
+    0,
+    0.3
+   ]
+  },
+  "families": {
+   "Processes and signals": [
+    30.0,
+    28.2,
+    31.8
+   ],
+   "Screen, sound and input": [
+    21.9,
+    20.1,
+    23.8
+   ],
+   "Files and folders": [
+    17.8,
+    16.4,
+    19.2
+   ],
+   "Libraries, memory and threads": [
+    15.6,
+    14.0,
+    17.2
+   ],
+   "Talking to other programs": [
+    7.9,
+    6.8,
+    9.1
+   ],
+   "The system itself": [
+    6.8,
+    5.8,
+    7.7
+   ],
+   "Not placed": [
+    0.1,
+    0,
+    0.3
+   ]
+  },
+  "problems_code_touched": {
+   "processes": [
+    84.2,
+    82.1,
+    86.3
+   ],
+   "signals": [
+    61.5,
+    58.9,
+    64.4
+   ],
+   "user_paths": [
+    58.3,
+    55.2,
+    61.3
+   ],
+   "system_info": [
+    48.7,
+    45.7,
+    51.7
+   ],
+   "threads_sync": [
+    45.4,
+    42.4,
+    48.4
+   ],
+   "dynamic_libraries": [
+    42.5,
+    39.5,
+    45.5
+   ],
+   "file_locks_atomic": [
+    39.4,
+    36.7,
+    42.3
+   ],
+   "terminal": [
+    39.4,
+    36.7,
+    42.4
+   ],
+   "windowing_ui": [
+    37.7,
+    34.8,
+    40.5
+   ],
+   "file_watching": [
+    32.8,
+    30.1,
+    35.8
+   ],
+   "http_tls": [
+    31.9,
+    28.9,
+    34.8
+   ],
+   "local_ipc": [
+    30.5,
+    27.7,
+    33.1
+   ],
+   "sockets_event_loop": [
+    29.5,
+    26.6,
+    32.1
+   ],
+   "clipboard_tray_notify": [
+    27.0,
+    24.2,
+    29.8
+   ],
+   "services_autostart": [
+    25.7,
+    23.3,
+    28.4
+   ],
+   "virtual_memory": [
+    22.2,
+    19.6,
+    24.6
+   ],
+   "sandbox_permissions": [
+    18.7,
+    16.3,
+    20.9
+   ],
+   "audio_video": [
+    17.4,
+    15.3,
+    19.7
+   ],
+   "input_devices": [
+    16.5,
+    14.2,
+    18.8
+   ],
+   "credentials": [
+    15.8,
+    13.6,
+    17.9
+   ],
+   "gpu_graphics": [
+    13.5,
+    11.4,
+    15.5
+   ],
+   "webview": [
+    11.6,
+    9.5,
+    13.7
+   ]
+  },
+  "problems_code_per_system": {
+   "user_paths": [
+    34.8,
+    31.8,
+    37.6
+   ],
+   "dynamic_libraries": [
+    22.6,
+    20.1,
+    24.9
+   ],
+   "system_info": [
+    16.8,
+    14.4,
+    19.0
+   ],
+   "processes": [
+    13.3,
+    11.1,
+    15.3
+   ],
+   "file_locks_atomic": [
+    13.2,
+    11.2,
+    15.2
+   ],
+   "windowing_ui": [
+    10.7,
+    8.7,
+    12.9
+   ],
+   "threads_sync": [
+    10.2,
+    8.2,
+    11.9
+   ],
+   "local_ipc": [
+    9.8,
+    7.9,
+    11.4
+   ],
+   "virtual_memory": [
+    9.7,
+    7.9,
+    11.3
+   ],
+   "services_autostart": [
+    8.8,
+    7.2,
+    10.6
+   ],
+   "terminal": [
+    7.4,
+    6.0,
+    8.9
+   ],
+   "signals": [
+    7.4,
+    5.9,
+    8.9
+   ],
+   "clipboard_tray_notify": [
+    7.1,
+    5.7,
+    8.6
+   ],
+   "sockets_event_loop": [
+    6.3,
+    4.7,
+    7.8
+   ],
+   "sandbox_permissions": [
+    5.6,
+    4.5,
+    7.0
+   ],
+   "input_devices": [
+    4.5,
+    3.3,
+    5.7
+   ],
+   "gpu_graphics": [
+    4.3,
+    3.0,
+    5.5
+   ],
+   "webview": [
+    4.2,
+    3.0,
+    5.5
+   ],
+   "file_watching": [
+    3.3,
+    2.2,
+    4.5
+   ],
+   "audio_video": [
+    3.1,
+    2.1,
+    4.3
+   ],
+   "credentials": [
+    2.9,
+    1.9,
+    4.0
+   ],
+   "http_tls": [
+    1.9,
+    1.2,
+    2.7
+   ]
+  },
+  "reach": {
+   "ships_multi": [
+    34.8,
+    33.1,
+    36.5
+   ],
+   "runtime_only": [
+    25.5,
+    23.9,
+    27.1
+   ],
+   "one_system": [
+    14.0,
+    12.8,
+    15.3
+   ],
+   "web_service": [
+    8.7,
+    7.7,
+    9.6
+   ],
+   "not_software": [
+    7.3,
+    6.4,
+    8.3
+   ],
+   "unclear": [
+    7.1,
+    6.2,
+    7.9
+   ],
+   "portable_code": [
+    2.6,
+    2.1,
+    3.2
+   ]
+  },
+  "approach": {
+   "own_platform_layer": [
+    40.4,
+    37.4,
+    43.5
+   ],
+   "portable_language": [
+    22.7,
+    20.0,
+    25.4
+   ],
+   "managed_runtime": [
+    13.9,
+    11.9,
+    16.0
+   ],
+   "web_shell": [
+    10.2,
+    8.3,
+    12.1
+   ],
+   "ui_toolkit": [
+    9.8,
+    7.9,
+    11.5
+   ],
+   "shared_core_native_shells": [
+    2.6,
+    1.7,
+    3.7
+   ],
+   "unclear": [
+    0.4,
+    0.1,
+    0.9
+   ]
+  },
+  "form": {
+   "gui_app": [
+    26.2,
+    23.6,
+    28.9
+   ],
+   "cli_tool": [
+    24.6,
+    21.9,
+    27.3
+   ],
+   "library": [
+    17.5,
+    15.2,
+    19.7
+   ],
+   "server_or_daemon": [
+    14.2,
+    12.1,
+    16.5
+   ],
+   "framework_or_engine": [
+    8.1,
+    6.6,
+    9.9
+   ],
+   "terminal_app": [
+    3.2,
+    2.1,
+    4.3
+   ],
+   "language_or_runtime": [
+    2.8,
+    1.8,
+    3.9
+   ],
+   "plugin_or_extension": [
+    1.9,
+    1.2,
+    2.8
+   ],
+   "other": [
+    1.4,
+    0.7,
+    2.1
+   ]
+  },
+  "domain": {
+   "developer_tools": [
+    16.5,
+    14.1,
+    18.8
+   ],
+   "networking_and_proxies": [
+    9.0,
+    7.3,
+    10.8
+   ],
+   "ai_and_ml": [
+    7.7,
+    6.2,
+    9.4
+   ],
+   "ai_agents_and_assistants": [
+    7.3,
+    5.7,
+    8.9
+   ],
+   "data_and_databases": [
+    6.1,
+    4.7,
+    7.6
+   ],
+   "other": [
+    5.6,
+    4.3,
+    7.1
+   ],
+   "devops_and_cloud": [
+    4.8,
+    3.6,
+    6.2
+   ],
+   "audio_video": [
+    4.7,
+    3.5,
+    6.1
+   ],
+   "games_and_engines": [
+    4.4,
+    3.1,
+    5.7
+   ],
+   "languages_and_runtimes": [
+    4.2,
+    3.0,
+    5.3
+   ],
+   "security_and_crypto": [
+    3.9,
+    2.8,
+    5.1
+   ],
+   "productivity_and_notes": [
+    3.9,
+    2.7,
+    5.1
+   ],
+   "graphics_and_3d": [
+    3.2,
+    2.1,
+    4.3
+   ],
+   "ui_toolkits": [
+    3.0,
+    2.0,
+    4.2
+   ],
+   "system_utilities": [
+    2.5,
+    1.6,
+    3.5
+   ],
+   "file_sync_and_storage": [
+    2.2,
+    1.4,
+    3.2
+   ],
+   "build_and_packaging": [
+    2.2,
+    1.4,
+    3.1
+   ],
+   "communication": [
+    2.1,
+    1.4,
+    3.0
+   ],
+   "web_frameworks": [
+    1.8,
+    1.1,
+    2.7
+   ],
+   "hardware_and_embedded": [
+    1.8,
+    1.1,
+    2.7
+   ],
+   "science_and_engineering": [
+    1.5,
+    0.9,
+    2.3
+   ],
+   "terminals_and_shells": [
+    1.4,
+    0.7,
+    2.1
+   ],
+   "education": [
+    0.1,
+    0,
+    0.3
+   ]
+  },
+  "languages": {
+   "Go": [
+    18.5,
+    16.3,
+    20.8
+   ],
+   "Rust": [
+    16.1,
+    13.9,
+    18.4
+   ],
+   "C++": [
+    15.2,
+    13.1,
+    17.4
+   ],
+   "Python": [
+    13.6,
+    11.4,
+    15.7
+   ],
+   "TypeScript": [
+    12.1,
+    10.2,
+    14.2
+   ],
+   "C": [
+    6.7,
+    5.2,
+    8.3
+   ],
+   "Java": [
+    3.4,
+    2.4,
+    4.5
+   ],
+   "JavaScript": [
+    3.1,
+    2.1,
+    4.2
+   ],
+   "C#": [
+    2.8,
+    1.9,
+    3.9
+   ],
+   "Dart": [
+    1.9,
+    1.1,
+    2.8
+   ],
+   "Kotlin": [
+    1.3,
+    0.7,
+    2.0
+   ],
+   "Swift": [
+    0.9,
+    0.4,
+    1.5
+   ],
+   "Shell": [
+    0.6,
+    0.2,
+    1.1
+   ],
+   "Haskell": [
+    0.6,
+    0.2,
+    1.1
+   ],
+   "Ruby": [
+    0.5,
+    0.1,
+    1.0
+   ],
+   "Lua": [
+    0.4,
+    0.1,
+    0.8
+   ],
+   "Vue": [
+    0.3,
+    0,
+    0.7
+   ],
+   "Vim Script": [
+    0.2,
+    0,
+    0.5
+   ],
+   "PHP": [
+    0.2,
+    0,
+    0.5
+   ],
+   "GDScript": [
+    0.2,
+    0,
+    0.5
+   ],
+   "Zig": [
+    0.1,
+    0,
+    0.3
+   ],
+   "Emacs Lisp": [
+    0.1,
+    0,
+    0.3
+   ],
+   "R": [
+    0.1,
+    0,
+    0.3
+   ],
+   "Cython": [
+    0.1,
+    0,
+    0.3
+   ],
+   "Pascal": [
+    0.1,
+    0,
+    0.3
+   ],
+   "SWIG": [
+    0.1,
+    0,
+    0.3
+   ],
+   "Crystal": [
+    0.1,
+    0,
+    0.3
+   ],
+   "Clojure": [
+    0.1,
+    0,
+    0.3
+   ],
+   "Objective-C": [
+    0.1,
+    0,
+    0.3
+   ],
+   "Haxe": [
+    0.1,
+    0,
+    0.3
+   ],
+   "Groovy": [
+    0.1,
+    0,
+    0.3
+   ],
+   "Erlang": [
+    0.1,
+    0,
+    0.3
+   ],
+   "Scala": [
+    0.1,
+    0,
+    0.3
+   ],
+   "V": [
+    0.1,
+    0,
+    0.3
+   ],
+   "Svelte": [
+    0.1,
+    0,
+    0.3
+   ],
+   "PowerShell": [
+    0.1,
+    0,
+    0.3
+   ],
+   "Red": [
+    0.1,
+    0,
+    0.3
+   ]
+  },
+  "systems": {
+   "linux": [
+    97.0,
+    95.9,
+    98.1
+   ],
+   "windows": [
+    92.1,
+    90.4,
+    93.7
+   ],
+   "macos": [
+    92.0,
+    90.3,
+    93.6
+   ],
+   "android": [
+    24.1,
+    21.5,
+    26.7
+   ],
+   "ios": [
+    14.9,
+    12.8,
+    16.9
+   ]
+  },
+  "five_systems": 114,
+  "desktop_and_phone": 242,
+  "hosts_scripts": 142,
+  "approach_by_language": {
+   "Go": {
+    "portable_language": 115,
+    "own_platform_layer": 70,
+    "shared_core_native_shells": 2,
+    "web_shell": 2,
+    "ui_toolkit": 2
+   },
+   "Rust": {
+    "portable_language": 87,
+    "own_platform_layer": 49,
+    "web_shell": 15,
+    "ui_toolkit": 11,
+    "shared_core_native_shells": 4
+   },
+   "C++": {
+    "own_platform_layer": 107,
+    "ui_toolkit": 29,
+    "portable_language": 15,
+    "shared_core_native_shells": 4,
+    "managed_runtime": 2
+   },
+   "C": {
+    "own_platform_layer": 62,
+    "portable_language": 4,
+    "shared_core_native_shells": 2,
+    "web_shell": 1
+   },
+   "Python": {
+    "managed_runtime": 66,
+    "own_platform_layer": 44,
+    "ui_toolkit": 14,
+    "web_shell": 7,
+    "shared_core_native_shells": 4,
+    "portable_language": 3,
+    "unclear": 2
+   },
+   "TypeScript": {
+    "web_shell": 57,
+    "managed_runtime": 30,
+    "own_platform_layer": 22,
+    "ui_toolkit": 7,
+    "shared_core_native_shells": 5,
+    "portable_language": 3,
+    "unclear": 1
+   },
+   "JavaScript": {
+    "web_shell": 18,
+    "own_platform_layer": 7,
+    "managed_runtime": 5,
+    "shared_core_native_shells": 1,
+    "ui_toolkit": 1
+   },
+   "Zig": {
+    "own_platform_layer": 1
+   }
+  }
+ },
+ "task_mix": {
+  "scripting_120": {
+   "plugins": 15,
+   "data_transform": 12,
+   "automation_macros": 12,
+   "agent_code": 12,
+   "traffic_rules": 11,
+   "game_logic": 8,
+   "workflow_steps": 8,
+   "content_extractors": 7,
+   "formulas_expressions": 6,
+   "server_side_logic": 5,
+   "user_code_execution": 5,
+   "configuration": 5,
+   "test_scenarios": 5,
+   "ui_customization": 5,
+   "page_scripts": 4
+  },
+  "system_60": {
+   "processes": 12,
+   "user_paths": 7,
+   "signals": 6,
+   "windowing_ui": 5,
+   "dynamic_libraries": 5,
+   "file_locks_atomic": 3,
+   "threads_sync": 3,
+   "terminal": 3,
+   "local_ipc": 2,
+   "system_info": 2,
+   "sockets_event_loop": 2,
+   "virtual_memory": 2,
+   "services_autostart": 2,
+   "file_watching": 2,
+   "clipboard_tray_notify": 2,
+   "gpu_graphics": 1,
+   "webview": 1
+  },
+  "scripting_60": {
+   "plugins": 8,
+   "data_transform": 6,
+   "automation_macros": 6,
+   "agent_code": 6,
+   "traffic_rules": 6,
+   "game_logic": 4,
+   "workflow_steps": 4,
+   "content_extractors": 4,
+   "formulas_expressions": 3,
+   "server_side_logic": 3,
+   "user_code_execution": 2,
+   "configuration": 2,
+   "test_scenarios": 2,
+   "ui_customization": 2,
+   "page_scripts": 2
+  },
+  "system_24_by_area": {
+   "Run a tool and stop everything it started": 9,
+   "Save a session and recover": 6,
+   "Run as an iOS library": 3,
+   "Embed a script engine": 2,
+   "Stream a reply over HTTP": 2,
+   "Talk to a local client": 2
+  },
+  "system_24_by_family": {
+   "Processes and signals": 7,
+   "Screen, sound and input": 5,
+   "Files and folders": 4,
+   "Libraries, memory and threads": 4,
+   "Talking to other programs": 2,
+   "The system itself": 2
+  }
+ },
+ "plan_areas": {
+  "Run a tool and stop everything it started": [
+   55.4,
+   52.2,
+   58.5
+  ],
+  "Save a session and recover": [
+   36.8,
+   33.9,
+   39.5
+  ],
+  "Run as an iOS library": [
+   14.9,
+   12.8,
+   16.9
+  ],
+  "Embed a script engine": [
+   13.7,
+   11.5,
+   15.9
+  ],
+  "Stream a reply over HTTP": [
+   10.9,
+   9.1,
+   13.0
+  ],
+  "Talk to a local client": [
+   8.8,
+   7.2,
+   10.5
+  ]
+ },
+ "outside_plan_areas": {
+  "Windows, graphics, sound and input": [
+   32.1,
+   29.3,
+   35.0
+  ],
+  "Load native libraries": [
+   19.7,
+   17.2,
+   22.0
+  ],
+  "Threads and memory": [
+   16.6,
+   14.2,
+   19.0
+  ],
+  "Services, keys and permissions": [
+   15.6,
+   13.5,
+   17.8
+  ],
+  "Terminal": [
+   10.1,
+   8.3,
+   11.9
+  ],
+  "Watch files": [
+   6.9,
+   5.4,
+   8.4
+  ]
+ }
+}
